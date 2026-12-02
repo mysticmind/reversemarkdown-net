@@ -36,13 +36,9 @@ Choose an output flavor (GitHub, CommonMark, Slack, Pandoc and more) with
 
 ## Features
 
-- **Seven output flavors**: Default, GitHub, CommonMark, Slack, Telegram, MultiMarkdown and Pandoc.
-- **Spec-compliant**: CommonMark and GFM round-trip at 100% against cmark-gfm; MultiMarkdown and Pandoc verified against pandoc.
-- **[HTML preprocessing](https://mysticmind.github.io/reversemarkdown-net/preprocessing)**: a chainable pipeline of 23 helpers to clean up markup before it converts.
-- **Fast**: roughly 2–2.6× faster than v5 with about 2.7× less memory. See the [Performance guide](https://mysticmind.github.io/reversemarkdown-net/guide/performance).
-- **Extensible**: custom readers, tag aliases, and a `Parse`/`Render` Markdown DOM.
-- **[Streaming output](https://mysticmind.github.io/reversemarkdown-net/guide/getting-started#writing-to-a-textwriter)**: write straight to a `TextWriter`, sync or async.
-- **Broad support**: `netstandard2.0` to `net10.0`; [trimming and Native AOT ready](https://mysticmind.github.io/reversemarkdown-net/guide/supported-frameworks#trimming-and-native-aot).
+- **Seven flavors**: Default, GitHub, CommonMark, Slack, Telegram, MultiMarkdown and Pandoc.
+- **Spec-compliant and fast**: 100% CommonMark/GFM round-trips, 2–2.6× faster than v5, Native AOT ready.
+- **Extensible**: [HTML preprocessing](https://mysticmind.github.io/reversemarkdown-net/preprocessing), custom readers and a Markdown DOM.
 
 ## Sponsors
 
