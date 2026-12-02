@@ -260,6 +260,14 @@ namespace ReverseMarkdown.Writers
         public GithubWriter(Config config) : base(config)
         {
         }
+
+        // GitHub renders math written as $...$ and $$...$$. The base \(..\) form is only an
+        // escaped parenthesis in GFM, so the formula would show as plain text.
+        public override void Visit(MdMath node)
+        {
+            var delimiter = node.Display ? "$$" : "$";
+            Buffer.Append(delimiter).Append(node.Literal).Append(delimiter);
+        }
     }
 
     /// <summary>
