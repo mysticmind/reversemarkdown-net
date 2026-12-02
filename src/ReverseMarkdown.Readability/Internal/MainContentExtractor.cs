@@ -171,7 +171,20 @@ internal static class MainContentExtractor
         }
 
         (run.Content, run.Source) = FindContent(body, options);
+
+        // On a listing page the cards are the content, so they are restructured before cleaning
+        // judges them; on an article, trailing card grids are left for cleaning to remove first.
+        var listing = IsListing(run.Content);
+        if (listing)
+        {
+            RestructureCardLinks(run.Content);
+        }
+
         Clean(run, run.Content, options, settings, metadata, keep);
+        if (!listing)
+        {
+            RestructureCardLinks(run.Content);
+        }
         Normalize(run.Content, options, metadata.BaseUrl);
         run.Words = DomUtil.CountWords(DomUtil.Text(run.Content));
         return run;
@@ -238,7 +251,7 @@ internal static class MainContentExtractor
         var scored = FindByParagraphScoring(body);
         if (scored is not null)
         {
-            return (scored, ExtractionSource.Scoring);
+            return (WidenToSiblingProse(scored, body), ExtractionSource.Scoring);
         }
 
         return (body, ExtractionSource.Body);
@@ -335,6 +348,24 @@ internal static class MainContentExtractor
 
         // Matches under 25 words were never candidates, so a short article still wins here.
         return top.Element;
+    }
+
+    // Page builders (Elementor, Divi) split one article across sibling sections, and paragraph
+    // scoring finds only the best of them. Widen to each ancestor that adds real prose, at least
+    // 30% more, without becoming link-heavy. Plain wrappers add nothing and are passed through.
+    private static IElement WidenToSiblingProse(IElement chosen, IElement body)
+    {
+        var best = chosen;
+        for (var ancestor = chosen.ParentElement; ancestor is not null && ancestor != body; ancestor = ancestor.ParentElement)
+        {
+            var added = ProseOutside(ancestor, best);
+            if (added >= DomUtil.CountWords(best) * 0.3 && DomUtil.LinkDensity(ancestor) < 0.35)
+            {
+                best = ancestor;
+            }
+        }
+
+        return best;
     }
 
     // Words of prose inside outer but outside inner: paragraphs and quotes with few links, not in a
@@ -980,6 +1011,44 @@ internal static class MainContentExtractor
             {
                 element.Remove();
             }
+        }
+    }
+
+    // Cards (links wrapping blocks) hold at least half the content's words.
+    private static bool IsListing(IElement content)
+    {
+        var cards = content.QuerySelectorAll("a[href]")
+            .Where(a => a.Children.Any(c => DomUtil.IsBlock(c) || c.LocalName is "h1" or "h2" or "h3" or "h4" or "h5" or "h6"))
+            .Sum(DomUtil.CountWords);
+        return cards > 0 && cards >= DomUtil.CountWords(content) * 0.5;
+    }
+
+    // A card wrapped in one link (<a><h3>Title</h3><p>Summary</p></a>) has no Markdown form: a
+    // link cannot hold blocks. The link moves onto the heading and the rest becomes plain text, as
+    // a reader would see it. Done before cleaning, since a fully linked card scores as navigation.
+    private static void RestructureCardLinks(IElement content)
+    {
+        foreach (var link in content.QuerySelectorAll("a[href]").ToList())
+        {
+            if (link.ParentElement is null || !link.Children.Any(c => DomUtil.IsBlock(c) || c.LocalName is "h1" or "h2" or "h3" or "h4" or "h5" or "h6"))
+            {
+                continue;
+            }
+
+            var heading = link.QuerySelector("h1, h2, h3, h4, h5, h6");
+            if (heading is not null && heading.QuerySelector("a") is null)
+            {
+                var inner = link.Owner!.CreateElement("a");
+                inner.SetAttribute("href", link.GetAttribute("href")!);
+                while (heading.FirstChild is { } child)
+                {
+                    inner.AppendChild(child);
+                }
+
+                heading.AppendChild(inner);
+            }
+
+            DomUtil.Unwrap(link);
         }
     }
 
