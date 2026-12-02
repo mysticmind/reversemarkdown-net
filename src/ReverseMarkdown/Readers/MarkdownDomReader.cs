@@ -144,17 +144,19 @@ namespace ReverseMarkdown.Readers
             }
         }
 
-        public MarkdownDocument Read(IElement root) => Read(root, forceMarkdownInline: false);
+        public MarkdownDocument Read(IElement root) => Read(root, markdownInline: false);
 
         /// <summary>
         /// Reads <paramref name="root"/>'s children into a new document. With
-        /// <paramref name="forceMarkdownInline"/>, inline elements are written as Markdown even in the
-        /// flavors that otherwise keep them as raw HTML (see <see cref="Config.CommonMarkUseHtmlInlineTags"/>).
+        /// <paramref name="markdownInline"/>, inline elements that have a markdown form in the flavor
+        /// (links, emphasis, strikethrough in GFM) are written as markdown even in the flavors that
+        /// otherwise keep them as raw HTML (see <see cref="Config.CommonMarkUseHtmlInlineTags"/>).
+        /// Elements without one, such as <c>sup</c>, <c>sub</c> and <c>kbd</c>, stay HTML.
         /// </summary>
-        public MarkdownDocument Read(IElement root, bool forceMarkdownInline)
+        public MarkdownDocument Read(IElement root, bool markdownInline)
         {
             var document = new MarkdownDocument();
-            var ctx = new ReaderContext(this, document, _config) { ForceMarkdownInline = forceMarkdownInline };
+            var ctx = new ReaderContext(this, document, _config) { PreferMarkdownInline = markdownInline };
             // Read the root's children directly; the root (e.g. <body>) is a structural
             // wrapper, not subject to UnknownTags handling.
             ctx.ReadChildren(root);
@@ -189,6 +191,13 @@ namespace ReverseMarkdown.Readers
         {
             "a", "strong", "b", "em", "i", "del", "ins", "s", "strike",
             "sub", "sup", "span", "abbr", "cite", "mark", "small", "q", "u", "kbd", "samp", "var",
+        };
+
+        // Inline tags with a visible meaning and no markdown form in CommonMark/GFM. They stay raw
+        // HTML under ParseOptions.MarkdownInline rather than being flattened to text.
+        private static readonly HashSet<string> HtmlOnlyInlineTags = new(StringComparer.OrdinalIgnoreCase)
+        {
+            "sub", "sup", "kbd", "mark", "u", "ins", "samp", "var",
         };
 
         // Inline tags with no visible effect of their own (see ReadElement).
@@ -252,6 +261,13 @@ namespace ReverseMarkdown.Readers
             var mmdConvertsInline = _config.Flavor == Config.MarkdownFlavor.MultiMarkdown &&
                                     hasCleanMmdMarkdown && element.Attributes.Length == 0;
             var passthroughTag = InlineHtmlTags.Contains(tag) && !gfmTextOnlyAnchor && !mmdConvertsInline;
+            if (passthroughTag && ctx.PreferMarkdownInline)
+            {
+                // Markdown wherever the flavor has a form for the tag; raw HTML only where it has none.
+                passthroughTag = HtmlOnlyInlineTags.Contains(tag) ||
+                                 (tag is "del" or "s" or "strike" && _config.Flavor != Config.MarkdownFlavor.GitHub);
+            }
+
             if (Config.PreservesInlineRawHtml(_config.Flavor) &&
                 !ctx.ForceMarkdownInline &&
                 _config.CommonMarkUseHtmlInlineTags &&
