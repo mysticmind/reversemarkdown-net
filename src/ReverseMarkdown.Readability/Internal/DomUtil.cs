@@ -217,6 +217,13 @@ internal static class DomUtil
     {
         foreach (var name in ClassAndIdNames(element))
         {
+            // Names tied to a heading level ("h2-related" in Writerside) describe document
+            // structure: the content related to that heading, not "related posts".
+            if (name.Length > 3 && name[0] == 'h' && name[1] is >= '1' and <= '6' && name[2] is '-' or '_')
+            {
+                continue;
+            }
+
             foreach (var phrase in Patterns.ClutterPhrases)
             {
                 if (name.Contains(phrase, StringComparison.Ordinal))
@@ -236,6 +243,23 @@ internal static class DomUtil
 
         return null;
     }
+
+    private static readonly HashSet<string> ArticleWords = new(StringComparer.Ordinal) { "article", "post", "entry", "story", "blog" };
+    private static readonly HashSet<string> BodyWords = new(StringComparer.Ordinal) { "content", "body", "text" };
+
+    // A class or id naming an article's body by its parts: "js-article-content", "article-text",
+    // "post-body", "storyContent" style names, rather than one exact class from a list.
+    public static bool HasArticleBodyName(IElement element) =>
+        (element.GetAttribute("class") ?? "").Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)
+        .Append(element.GetAttribute("id") ?? "")
+        .Where(name => name.Length > 0)
+        .Any(name =>
+        {
+            var parts = System.Text.RegularExpressions.Regex.Split(name, "[-_]+|(?<=[a-z])(?=[A-Z])")
+                .Select(p => p.ToLowerInvariant()).ToList();
+            return parts.Any(ArticleWords.Contains) && parts.Any(BodyWords.Contains) &&
+                   !parts.Any(p => p is "list" or "card" or "cards" or "preview" or "teaser" or "excerpt" or "summary" or "meta" or "footer" or "header");
+        });
 
     public static bool HasContentName(IElement element) =>
         ClassAndIdNames(element).Any(name => name.Split('-', '_').Any(Patterns.ContentSegments.Contains));

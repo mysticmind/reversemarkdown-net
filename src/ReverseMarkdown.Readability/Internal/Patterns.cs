@@ -76,7 +76,7 @@ internal static class Patterns
         "breadcrumb", "breadcrumbs", "pagination", "pager",
         "comment", "comments", "disqus",
         "sidebar", "widget", "widgets", "toolbar", "navbar", "menu", "masthead",
-        "footer", "toc", "bio",
+        "footer", "toc", "bio", "disclaimer",
         "print", "hidden",
     };
 
