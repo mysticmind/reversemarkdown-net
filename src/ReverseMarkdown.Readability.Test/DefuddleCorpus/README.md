@@ -9,10 +9,11 @@ Steph Ango; see `LICENSE` in this folder), the extractor behind Obsidian Web Cli
 
 ## Which fixtures are here
 
-Only the synthetic or anonymized ones. A fixture was left out when its name, URL or any link, image
-or meta tag pointed at a real external site (other than placeholder domains such as `example.com`
-and common library hosts), because those pages carry third-party content that Defuddle's licence
-does not cover. 185 of Defuddle's 250 fixtures qualify.
+All 250 fixtures that have an expected output. Most are synthetic or anonymized. Some are
+snapshots of real pages (for example essays, blog posts, documentation and Wikipedia articles),
+included in Defuddle's repository for testing. Those pages remain the work of their original
+authors and publishers; they are kept here unchanged, as test data only, the same way Defuddle
+uses them.
 
 ## How they are scored
 
