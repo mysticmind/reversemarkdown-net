@@ -4,7 +4,7 @@
     "precision": 0.948,
     "recall": 1,
     "author": true,
-    "published": false,
+    "published": true,
     "title": true
   },
   "author-share-widget": {
@@ -241,7 +241,7 @@
     "precision": 1,
     "recall": 0.994,
     "author": true,
-    "title": true
+    "title": false
   },
   "content-patterns--trailing-related-posts": {
     "f1": 1,
@@ -674,7 +674,7 @@
     "f1": 0.993,
     "precision": 0.987,
     "recall": 1,
-    "published": false,
+    "published": true,
     "title": true
   },
   "general--cp4space-jordan-algebra": {
@@ -690,7 +690,7 @@
     "precision": 0.998,
     "recall": 1,
     "author": false,
-    "published": false,
+    "published": true,
     "title": true
   },
   "general--developer.mozilla.org-en-US-docs-Web-JavaScript-Reference-Global_Objects-Array": {
@@ -728,7 +728,7 @@
     "recall": 0.999,
     "author": true,
     "published": true,
-    "title": true
+    "title": false
   },
   "general--multi-article-portfolio": {
     "f1": 0.995,
@@ -755,7 +755,7 @@
     "precision": 1,
     "recall": 1,
     "author": false,
-    "published": false,
+    "published": true,
     "title": true
   },
   "general--react-streaming-ssr": {
@@ -848,7 +848,7 @@
     "precision": 0.867,
     "recall": 0.986,
     "published": false,
-    "title": false
+    "title": true
   },
   "general--wikipedia-ipa-pronunciation": {
     "f1": 1,
@@ -861,7 +861,7 @@
     "precision": 0.957,
     "recall": 0.95,
     "published": true,
-    "title": false
+    "title": true
   },
   "general--x.com-article": {
     "f1": 1,
@@ -958,7 +958,7 @@
     "f1": 0.979,
     "precision": 0.961,
     "recall": 1,
-    "published": false,
+    "published": true,
     "title": true
   },
   "issues--120-dhammatalks-footnotes": {
@@ -1072,11 +1072,11 @@
     "title": true
   },
   "issues--196-og-title-brand-name": {
-    "f1": 0.91,
-    "precision": 0.835,
+    "f1": 1,
+    "precision": 1,
     "recall": 1,
     "author": true,
-    "title": false
+    "title": true
   },
   "issues--217-writerside-docs": {
     "f1": 0.975,
@@ -1118,7 +1118,7 @@
     "f1": 0.977,
     "precision": 1,
     "recall": 0.956,
-    "title": false
+    "title": true
   },
   "issues--272-x-localized-conversation-timeline": {
     "f1": 0.772,
@@ -1285,10 +1285,10 @@
     "title": true
   },
   "issues--footnote-id-with-quote": {
-    "f1": 1,
+    "f1": 0.993,
     "precision": 1,
-    "recall": 1,
-    "title": true
+    "recall": 0.987,
+    "title": false
   },
   "issues--header-with-subtitle-p": {
     "f1": 1,
@@ -1459,7 +1459,7 @@
     "f1": 1,
     "precision": 1,
     "recall": 1,
-    "author": false,
+    "author": true,
     "title": true
   },
   "metadata--date-adjacent-category-link": {
@@ -1480,7 +1480,7 @@
     "precision": 0.887,
     "recall": 1,
     "author": false,
-    "published": false,
+    "published": true,
     "title": true
   },
   "metadata--multi-script-values": {
@@ -1583,7 +1583,7 @@
     "f1": 0.995,
     "precision": 0.99,
     "recall": 1,
-    "published": false,
+    "published": true,
     "title": true
   },
   "table-layout--paulgraham.com-makersschedule": {
