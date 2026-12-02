@@ -468,9 +468,9 @@
     "title": true
   },
   "footnotes--aside-ol-start": {
-    "f1": 0.779,
+    "f1": 1,
     "precision": 1,
-    "recall": 0.639,
+    "recall": 1,
     "title": true
   },
   "footnotes--bold-sup-trailing": {
@@ -498,9 +498,9 @@
     "title": true
   },
   "footnotes--external-labeled-section": {
-    "f1": 0.666,
+    "f1": 1,
     "precision": 1,
-    "recall": 0.5,
+    "recall": 1,
     "title": true
   },
   "footnotes--google-docs-ftnt": {
@@ -516,9 +516,9 @@
     "title": true
   },
   "footnotes--hidden-aside-data-definition": {
-    "f1": 0.65,
+    "f1": 1,
     "precision": 1,
-    "recall": 0.483,
+    "recall": 1,
     "title": true
   },
   "footnotes--hidden-section": {
@@ -552,9 +552,9 @@
     "title": true
   },
   "footnotes--labeled-section-ol": {
-    "f1": 0.764,
+    "f1": 1,
     "precision": 1,
-    "recall": 0.619,
+    "recall": 1,
     "title": true
   },
   "footnotes--latexml-body": {
@@ -613,8 +613,8 @@
     "title": false
   },
   "footnotes--sidenote-inline-with-list": {
-    "f1": 0.845,
-    "precision": 0.732,
+    "f1": 1,
+    "precision": 1,
     "recall": 1,
     "title": true
   },
@@ -723,9 +723,9 @@
     "title": true
   },
   "general--lesswrong.com-s-N7nDePaNabJdnbXeE-p-vJFdjigzmcXMhNTsx": {
-    "f1": 0.997,
-    "precision": 0.998,
-    "recall": 0.997,
+    "f1": 0.999,
+    "precision": 1,
+    "recall": 0.999,
     "author": true,
     "published": true,
     "title": true
@@ -1005,9 +1005,9 @@
     "title": true
   },
   "issues--144-arxiv-footnote-marks": {
-    "f1": 0.88,
-    "precision": 0.786,
-    "recall": 1,
+    "f1": 0.952,
+    "precision": 1,
+    "recall": 0.909,
     "title": true
   },
   "issues--159-lean-heading-permalink-emoji": {
