@@ -108,6 +108,16 @@ internal static class Patterns
         "leave a reply", "you might also like", "recommended for you",
     ];
 
+    // Calls to action. Unlike the topic words above ("cookie", "advertisement"), which real prose
+    // can be about, these mark a block as boilerplate even when it is a well-formed sentence.
+    public static readonly string[] CallToActionPhrases =
+    [
+        "subscribe to our", "subscribe for free", "subscribe now", "subscribe to get", "subscribe to receive",
+        "sign up for our", "sign up to get", "sign up to receive", "our newsletter", "thanks for reading",
+        "follow us", "share this", "leave a comment", "leave a reply", "you might also like",
+        "recommended for you", "all rights reserved", "skip to content", "back to top",
+    ];
+
     // Block-level elements the low-score pass examines.
     public const string ScoredBlocks = "div, section, ul, ol, p, header, footer, table, dl";
 

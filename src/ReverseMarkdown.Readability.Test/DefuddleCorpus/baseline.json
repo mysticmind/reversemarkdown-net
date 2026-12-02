@@ -454,9 +454,9 @@
     "title": true
   },
   "eyebrow--spans-category": {
-    "f1": 0.923,
-    "precision": 0.995,
-    "recall": 0.861,
+    "f1": 0.998,
+    "precision": 0.996,
+    "recall": 1,
     "published": true,
     "title": true
   },
@@ -643,9 +643,9 @@
     "title": true
   },
   "gated-content--cookie-consent": {
-    "f1": 0.91,
-    "precision": 0.988,
-    "recall": 0.844,
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
     "author": true,
     "title": true
   },
@@ -751,9 +751,9 @@
     "title": true
   },
   "general--obsidian.md-blog-verify-obsidian-sync-encryption": {
-    "f1": 0.961,
-    "precision": 0.974,
-    "recall": 0.949,
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
     "author": false,
     "published": false,
     "title": true

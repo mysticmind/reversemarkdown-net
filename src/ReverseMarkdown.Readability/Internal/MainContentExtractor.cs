@@ -517,12 +517,17 @@ internal static class MainContentExtractor
         var score = DomUtil.CountChar(text, ',');
 
         var lower = text.ToLowerInvariant();
-        foreach (var phrase in Patterns.BoilerplatePhrases)
+        var hits = Patterns.BoilerplatePhrases.Count(phrase => lower.Contains(phrase, StringComparison.Ordinal));
+        var calls = Patterns.CallToActionPhrases.Count(phrase => lower.Contains(phrase, StringComparison.Ordinal));
+
+        // A call to action always counts. Topic words ("advertisements", "terms of service") are
+        // something real prose can be about, so in a sentence-like block they only count when
+        // dense: one per 8 words.
+        var sentenceLike = words >= 10 && DomUtil.LinkDensity(element) < 0.1 && text.IndexOfAny(['.', '!', '?']) >= 0;
+        score -= 10 * calls;
+        if (!sentenceLike || hits * 8 >= words)
         {
-            if (lower.Contains(phrase, StringComparison.Ordinal))
-            {
-                score -= 10;
-            }
+            score -= 10 * hits;
         }
 
         var links = element.QuerySelectorAll("a").Length;
@@ -852,13 +857,48 @@ internal static class MainContentExtractor
     {
         foreach (var element in content.QuerySelectorAll("div, section, p, span, ul, ol, li, header, footer, figure, blockquote").ToList())
         {
-            if (content.Contains(element) && !DomUtil.IsInsideCode(element) &&
-                DomUtil.CollapseWhitespace(element.TextContent).Length == 0 &&
+            // A whitespace-only span is the space between two words ("see<span>&nbsp;</span>it"),
+            // so an inline element counts as empty only when it has no text at all.
+            var empty = element.LocalName == "span"
+                ? element.TextContent.Length == 0
+                : DomUtil.CollapseWhitespace(element.TextContent).Length == 0;
+            if (!empty && element.LocalName == "span" && !DomUtil.IsInsideCode(element) &&
+                element.Children.Length == 0 && element.TextContent.Trim().Length == 0)
+            {
+                if (InRunningText(element))
+                {
+                    // Keep the gap between words, as one plain space: whitespace runs and newlines
+                    // at a line start would otherwise be written as character references.
+                    element.TextContent = " ";
+                }
+                else
+                {
+                    element.Remove(); // whitespace between blocks is not content
+                }
+
+                continue;
+            }
+
+            if (content.Contains(element) && !DomUtil.IsInsideCode(element) && empty &&
                 element.QuerySelector(Patterns.MediaOrStructure + ", br, hr") is null)
             {
                 element.Remove();
             }
         }
+    }
+
+    // Whether an element sits among words: a sibling text node or inline element has text.
+    private static bool InRunningText(IElement element)
+    {
+        var parent = element.ParentElement;
+        if (parent is null)
+        {
+            return false;
+        }
+
+        return parent.ChildNodes.Any(n => n != element &&
+            ((n.NodeType == NodeType.Text && n.TextContent.Trim().Length > 0) ||
+             (n is IElement e && !DomUtil.IsBlock(e) && e.TextContent.Trim().Length > 0)));
     }
 
     // Keeps the markup that carries meaning (links, sources, table spans, code languages) and drops

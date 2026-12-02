@@ -94,6 +94,51 @@ public class ExtractMainContentTests
     }
 
     [Fact]
+    public void A_whitespace_only_span_keeps_the_gap_between_words()
+    {
+        const string html = """
+            <html><body><article><p>Reload the app and the changes appear, though you may need to wait a moment to see<span class="widont">&nbsp;</span>it.</p>
+            <p>A second paragraph gives the article enough ordinary prose to be chosen as the main content.</p></article></body></html>
+            """;
+
+        var result = Converter.ExtractMainContent(html);
+
+        Assert.Contains("to see it.", result.Markdown);
+    }
+
+    [Fact]
+    public void Whitespace_between_blocks_does_not_become_character_references()
+    {
+        const string html = """
+            <html><body><article><span>
+            </span><p>The first paragraph has enough words in it to count as real content for the extractor, with a comma or two.</p>
+            <span>   </span><p>The second paragraph adds more words, so the article clears the minimum length the extractor looks for.</p></article></body></html>
+            """;
+
+        var result = Converter.ExtractMainContent(html);
+
+        Assert.DoesNotContain("&#", result.Markdown);
+        Assert.StartsWith("The first paragraph", result.Markdown);
+    }
+
+    [Fact]
+    public void Prose_about_boilerplate_topics_is_kept_but_calls_to_action_go()
+    {
+        const string html = """
+            <html><body><article>
+            <p>The company on Thursday began removing advertisements from attorneys seeking clients harmed by their product.</p>
+            <p>Lawyers across the country are now seeking new plaintiffs, hoping to bring a class action lawsuit against the firm.</p>
+            <p>Thanks for reading the Example Weekly! Subscribe for free to receive new posts and support my work.</p>
+            </article></body></html>
+            """;
+
+        var result = Converter.ExtractMainContent(html);
+
+        Assert.Contains("removing advertisements", result.Markdown);
+        Assert.DoesNotContain("Subscribe for free", result.Markdown);
+    }
+
+    [Fact]
     public void Diagnostics_are_null_by_default()
     {
         Assert.Null(Converter.ExtractMainContent(Article).Diagnostics);
