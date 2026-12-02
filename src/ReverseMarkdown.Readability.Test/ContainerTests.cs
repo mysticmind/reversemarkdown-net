@@ -103,4 +103,34 @@ public class ContainerTests
         Assert.DoesNotContain("distributed systems", result.Markdown);
         Assert.StartsWith("This paragraph is ordinary article prose", result.Markdown);
     }
+
+    [Fact]
+    public void Listing_cards_keep_their_link_on_the_heading()
+    {
+        var card = "<a href=\"/posts/{0}\"><h3>Post number {0}</h3><p>A summary of post {0} that tells readers what they will find inside it.</p></a>";
+        var html = "<html><body><main><h1>Blog</h1><section>" +
+                   string.Join("", Enumerable.Range(1, 4).Select(i => string.Format(card, i))) +
+                   "</section></main></body></html>";
+
+        var result = GitHub.ExtractMainContent(html, new ExtractOptions { BaseUrl = new Uri("https://example.com/blog") });
+
+        Assert.Contains("### [Post number 1](https://example.com/posts/1)", result.Markdown);
+        Assert.Contains("A summary of post 4", result.Markdown);
+    }
+
+    [Fact]
+    public void Page_builder_sections_are_gathered_into_one_article()
+    {
+        var section = "<div class=\"elementor-element e-con\"><div class=\"elementor-widget-container\"><p>{0} {1}</p></div></div>";
+        var html = "<html><body><div class=\"elementor-7833\">" +
+                   string.Format(section, "Section one opens the guide.", Prose) +
+                   string.Format(section, "Section two covers the details.", Prose + " " + Prose) +
+                   string.Format(section, "Section three wraps it up.", Prose) +
+                   "</div></body></html>";
+
+        var result = GitHub.ExtractMainContent(html);
+
+        Assert.Contains("Section one opens", result.Markdown);
+        Assert.Contains("Section three wraps", result.Markdown);
+    }
 }

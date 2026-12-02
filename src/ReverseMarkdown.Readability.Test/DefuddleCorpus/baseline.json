@@ -262,9 +262,9 @@
     "title": false
   },
   "elementor--archive-page": {
-    "f1": 0.528,
-    "precision": 1,
-    "recall": 0.359,
+    "f1": 0.988,
+    "precision": 0.978,
+    "recall": 1,
     "title": false
   },
   "elements--base64-placeholder-removal": {
@@ -830,9 +830,9 @@
     "title": true
   },
   "general--tailwind-hidden-blog-index": {
-    "f1": 0.865,
+    "f1": 1,
     "precision": 1,
-    "recall": 0.763,
+    "recall": 1,
     "published": false,
     "title": true
   },

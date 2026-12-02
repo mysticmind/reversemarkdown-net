@@ -232,11 +232,19 @@ internal static class DomUtil
                 }
             }
 
-            foreach (var segment in name.Split('-', '_'))
+            var segments = name.Split('-', '_');
+            for (var i = 0; i < segments.Length; i++)
             {
-                if (Patterns.ClutterSegments.Contains(segment))
+                // Page builders name every block "elementor-widget"; a WordPress sidebar widget
+                // starts with the word ("widget", "widget_recent_entries").
+                if (i > 0 && segments[i] is "widget" or "widgets")
                 {
-                    return segment;
+                    continue;
+                }
+
+                if (Patterns.ClutterSegments.Contains(segments[i]))
+                {
+                    return segments[i];
                 }
             }
         }
