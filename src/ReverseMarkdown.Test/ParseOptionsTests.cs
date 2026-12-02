@@ -18,6 +18,29 @@ public class ParseOptionsTests
         Assert.Equal("See [the docs](https://example.com/a) and *this*.", markdown.Trim());
     }
 
+    [Theory]
+    [InlineData(Config.MarkdownFlavor.GitHub, "E = mc<sup>2</sup>, H<sub>2</sub>O, <kbd>Ctrl</kbd> and ~~old~~")]
+    [InlineData(Config.MarkdownFlavor.CommonMark, "E = mc<sup>2</sup>, H<sub>2</sub>O, <kbd>Ctrl</kbd> and <del>old</del>")]
+    public void MarkdownInline_keeps_tags_without_a_markdown_form_as_html(Config.MarkdownFlavor flavor, string expected)
+    {
+        var converter = new Converter(new Config { Flavor = flavor });
+        const string html = "<p>E = mc<sup>2</sup>, H<sub>2</sub>O, <kbd>Ctrl</kbd> and <del>old</del></p>";
+
+        var markdown = converter.Render(converter.Parse(html, new ParseOptions { MarkdownInline = true }));
+
+        Assert.Equal(expected, markdown.Trim());
+    }
+
+    [Fact]
+    public void MarkdownInline_drops_spans_without_meaning()
+    {
+        var converter = new Converter(new Config { Flavor = Config.MarkdownFlavor.GitHub });
+
+        var markdown = converter.Render(converter.Parse("<p>a <span>b</span> c</p>", new ParseOptions { MarkdownInline = true }));
+
+        Assert.Equal("a b c", markdown.Trim());
+    }
+
     [Fact]
     public void Default_options_keep_the_configured_raw_html_behavior()
     {

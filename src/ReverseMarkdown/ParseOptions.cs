@@ -8,9 +8,11 @@ namespace ReverseMarkdown
     public sealed class ParseOptions
     {
         /// <summary>
-        /// Write inline elements (links, emphasis, images, code) as Markdown even in the
-        /// CommonMark-based flavors, where <see cref="Config.CommonMarkUseHtmlInlineTags"/> otherwise
-        /// keeps them as raw HTML for faithful round-trips. Use it when readable Markdown matters
+        /// Write inline elements that have a Markdown form (links, emphasis, strong, and
+        /// strikethrough in GitHub flavor) as Markdown even in the CommonMark-based flavors, where
+        /// <see cref="Config.CommonMarkUseHtmlInlineTags"/> otherwise keeps them as raw HTML for
+        /// faithful round-trips. Elements with no Markdown form, such as <c>sup</c>, <c>sub</c> and
+        /// <c>kbd</c>, stay HTML so their meaning is kept. Use it when readable Markdown matters
         /// more than round-trip fidelity. Default false.
         /// </summary>
         public bool MarkdownInline { get; set; }
