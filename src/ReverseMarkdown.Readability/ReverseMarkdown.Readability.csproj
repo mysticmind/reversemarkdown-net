@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Reader-mode main-content extraction for .NET: get the article from any web page as clean Markdown, with title, author and date. Inspired by Firefox Reader View (Readability) and Defuddle; written from scratch on AngleSharp and ReverseMarkdown.</Description>
+    <VersionPrefix>0.1.0</VersionPrefix>
+    <VersionSuffix>preview</VersionSuffix>
+    <Authors>Babu Annamalai</Authors>
+    <TargetFrameworks>netstandard2.0;net8.0;net9.0;net10.0</TargetFrameworks>
+    <LangVersion>preview</LangVersion>
+    <Nullable>enable</Nullable>
+    <IsAotCompatible Condition="!$(TargetFramework.StartsWith('netstandard'))">true</IsAotCompatible>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <PackageId>ReverseMarkdown.Readability</PackageId>
+    <PackageProjectUrl>https://github.com/mysticmind/reversemarkdown-net</PackageProjectUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageTags>readability;reader-mode;reader-view;content-extraction;article-extraction;main-content;boilerplate-removal;html-to-markdown;html2markdown;markdown;metadata;opengraph;json-ld;llm;rag;web-scraping;anglesharp;reversemarkdown</PackageTags>
+    <PackageIcon>logo.png</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="..\..\assets\logo.png" Pack="true" PackagePath="\" Visible="false" />
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ReverseMarkdown\ReverseMarkdown.csproj" />
+    <PackageReference Include="Polyfill" Version="10.11.2" PrivateAssets="all" />
+  </ItemGroup>
+  <!-- JSON-LD (schema.org) metadata is read with System.Text.Json's JsonDocument, which is
+       reflection-free and AOT-safe. It is in the box from net8.0 on. -->
+  <ItemGroup Condition="$(TargetFramework.StartsWith('netstandard'))">
+    <PackageReference Include="System.Text.Json" Version="10.0.6" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="ReverseMarkdown.Readability.Test" />
+  </ItemGroup>
+  <PropertyGroup>
+    <RepositoryUrl>https://github.com/mysticmind/reversemarkdown-net.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.300" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

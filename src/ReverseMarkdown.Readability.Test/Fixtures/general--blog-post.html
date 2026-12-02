@@ -1,0 +1,92 @@
+<!-- {"url":"https://blog.example.com/2026/03/caching-strategies"} -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Five Caching Strategies That Actually Work | The Example Blog</title>
+  <meta name="description" content="A practical tour of five caching strategies, with the trade-offs of each.">
+  <meta name="author" content="Priya Raman">
+  <meta property="og:site_name" content="The Example Blog">
+  <meta property="og:image" content="/images/caching-cover.png">
+  <meta property="article:published_time" content="2026-03-14T09:30:00Z">
+  <link rel="icon" href="/favicon.png">
+  <script>window.analytics = {};</script>
+  <style>.share-bar { display: flex; }</style>
+</head>
+<body class="single-post">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="logo"><a href="/">The Example Blog</a></div>
+    <nav class="main-menu">
+      <ul><li><a href="/">Home</a></li><li><a href="/archive">Archive</a></li><li><a href="/about">About</a></li></ul>
+    </nav>
+  </header>
+  <div id="cookie-banner" class="cookie-notice">We use cookies to improve your experience. <a href="/privacy">Learn more</a> <button>Accept</button></div>
+  <div class="wrapper">
+    <main id="content">
+      <article class="post">
+        <header class="entry-header">
+          <h1 class="entry-title">Five Caching Strategies That Actually Work</h1>
+          <p class="byline">By <a href="/authors/priya">Priya Raman</a> &middot; <time datetime="2026-03-14">March 14, 2026</time></p>
+        </header>
+        <div class="share-bar">
+          <a href="https://social.example/share?u=1">Share</a>
+          <a href="https://other.example/share?u=1">Post</a>
+          <a href="mailto:?subject=caching">Email</a>
+        </div>
+        <div class="entry-content">
+          <p>Caching is the cheapest performance win most applications never fully use. Done well, it cuts latency, reduces load on your database, and makes traffic spikes boring. Done badly, it serves stale data and hides bugs for weeks.</p>
+          <p>This post walks through five strategies, in the order I usually reach for them, with the trade-offs that decide between them.</p>
+          <h2>1. Cache-aside</h2>
+          <p>The application checks the cache first, and on a miss it reads from the database and writes the result back. It is simple, it fails safe, and it only caches what is actually requested.</p>
+          <pre><code class="language-csharp">var value = await cache.GetAsync(key);
+if (value is null)
+{
+    value = await db.LoadAsync(key);
+    await cache.SetAsync(key, value, TimeSpan.FromMinutes(5));
+}</code></pre>
+          <h2>2. Write-through</h2>
+          <p>Every write goes to the cache and the database together, so reads are always warm. The cost is slower writes, and a cache full of data nobody reads.</p>
+          <figure>
+            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="/images/write-through.png" alt="Write-through flow">
+            <figcaption>Writes update both stores before returning.</figcaption>
+          </figure>
+          <h2>3. Expiry with jitter</h2>
+          <p>Fixed expiry times make every key expire at once after a deploy. Adding a little randomness, say plus or minus ten percent, spreads the reloads out and protects the database.</p>
+          <div class="newsletter-signup">
+            <p>Enjoying this post? Subscribe to our newsletter.</p>
+          </div>
+          <h2>4. Request coalescing</h2>
+          <p>When a popular key expires, hundreds of requests can miss at the same moment. Coalescing lets one request rebuild the value while the others wait for it, which turns a stampede into a single query.</p>
+          <h2>5. Negative caching</h2>
+          <p>Cache the fact that something does not exist, briefly. Lookups for missing records are often the most expensive ones, because nothing stops them from reaching the database.</p>
+          <p>Start with cache-aside, add jitter early, and reach for the others when your metrics tell you to. For more, see <a href="/2025/11/measuring-latency">measuring latency properly</a>.</p>
+        </div>
+        <footer class="entry-footer">
+          <span class="tags">Tags: <a href="/tag/performance">performance</a>, <a href="/tag/caching">caching</a></span>
+        </footer>
+      </article>
+      <section class="related-posts">
+        <h3>Related posts</h3>
+        <ul>
+          <li><a href="/2025/11/measuring-latency">Measuring latency properly</a></li>
+          <li><a href="/2025/08/database-indexes">Database indexes explained</a></li>
+          <li><a href="/2025/05/queues">When to use a queue</a></li>
+        </ul>
+      </section>
+      <div id="comments" class="comments-area">
+        <h3>3 comments</h3>
+        <ol class="comment-list"><li>Great post, thanks!</li><li>What about CDN caching?</li><li>Jitter saved us last year.</li></ol>
+      </div>
+    </main>
+    <aside class="sidebar">
+      <div class="widget"><h3>Popular</h3><ul><li><a href="/a">Post A</a></li><li><a href="/b">Post B</a></li></ul></div>
+      <div class="widget ad"><a href="https://ads.example/click">Try our sponsor's hosting!</a></div>
+    </aside>
+  </div>
+  <footer class="site-footer">
+    <p>&copy; 2026 The Example Blog. All rights reserved.</p>
+    <ul><li><a href="/privacy">Privacy policy</a></li><li><a href="/terms">Terms of service</a></li></ul>
+  </footer>
+</body>
+</html>
