@@ -118,6 +118,12 @@ Silver sponsors and above can choose to have their logo here and on the
 [NuGet package page](https://www.nuget.org/packages/ReverseMarkdown/); Gold and Platinum sponsors are
 also featured on the [docs site](https://mysticmind.github.io/reversemarkdown-net/).
 
+### Founding sponsor
+
+<a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=reversemarkdown_net_github_sponsorship">
+  <img src="https://raw.githubusercontent.com/mysticmind/reversemarkdown-net/master/assets/sponsors/byteful.png" alt="Byteful: ethically sourced proxies, built in the UK. Use code REVERSEMD10 for 10% off." width="600">
+</a>
+
 **Your logo here?** [Become a sponsor](https://github.com/sponsors/mysticmind).
 
 ## Acknowledgements
