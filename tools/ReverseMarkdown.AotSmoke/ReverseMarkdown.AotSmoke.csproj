@@ -17,6 +17,8 @@
          AOT-compiled (NETSDK1207). The pin keeps the AOT publish to a single, valid TFM. -->
     <ProjectReference Include="..\..\src\ReverseMarkdown\ReverseMarkdown.csproj"
                       SetTargetFramework="TargetFramework=net10.0" />
+    <ProjectReference Include="..\..\src\ReverseMarkdown.Readability\ReverseMarkdown.Readability.csproj"
+                      SetTargetFramework="TargetFramework=net10.0" />
   </ItemGroup>
 
 </Project>

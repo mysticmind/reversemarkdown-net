@@ -1,0 +1,44 @@
+<!-- {"url":"https://docs.example.dev/guide/configuration"} -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Configuration | ExampleTool Docs</title>
+  <meta property="og:site_name" content="ExampleTool Docs">
+  <meta name="description" content="How to configure ExampleTool with a file or environment variables.">
+</head>
+<body>
+  <nav class="navbar"><a href="/">ExampleTool</a><a href="/guide/">Guide</a><a href="/api/">API</a><a href="https://github.example/exampletool">Source</a></nav>
+  <div class="layout">
+    <aside class="docs-sidebar">
+      <ul><li><a href="/guide/install">Install</a></li><li><a href="/guide/configuration">Configuration</a></li><li><a href="/guide/cli">CLI</a></li></ul>
+    </aside>
+    <main>
+      <div class="markdown-body">
+        <h1 id="configuration">Configuration</h1>
+        <p>ExampleTool reads its settings from a configuration file, and any setting can be overridden with an environment variable. The file is optional; every setting has a sensible default.</p>
+        <nav class="table-of-contents"><ul><li><a href="#file">The configuration file</a></li><li><a href="#env">Environment variables</a></li></ul></nav>
+        <h2 id="file">The configuration file</h2>
+        <p>Create <code>exampletool.json</code> in your project root:</p>
+        <pre><code class="language-json">{
+  "output": "dist",
+  "minify": true
+}</code></pre>
+        <h2 id="env">Environment variables</h2>
+        <p>Each setting maps to an upper-case variable with an <code>EXAMPLETOOL_</code> prefix<sup id="fnref-1"><a href="#fn-1">1</a></sup>.</p>
+        <table>
+          <thead><tr><th>Setting</th><th>Variable</th><th>Default</th></tr></thead>
+          <tbody>
+            <tr><td>output</td><td>EXAMPLETOOL_OUTPUT</td><td>dist</td></tr>
+            <tr><td>minify</td><td>EXAMPLETOOL_MINIFY</td><td>false</td></tr>
+          </tbody>
+        </table>
+        <section class="footnotes" role="doc-endnotes">
+          <ol><li id="fn-1"><p>Variables take precedence over the file. <a href="#fnref-1">&#8617;</a></p></li></ol>
+        </section>
+      </div>
+      <div class="page-nav"><a href="/guide/install">&larr; Install</a> <a href="/guide/cli">CLI &rarr;</a></div>
+    </main>
+  </div>
+  <footer><p>Released under the MIT License.</p></footer>
+</body>
+</html>

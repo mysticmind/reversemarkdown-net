@@ -47,6 +47,8 @@ jobs:
       # Run the test suite across every test target framework (net8.0/net9.0/net10.0).
       - name: Run tests
         run: dotnet test src/ReverseMarkdown.Test/ReverseMarkdown.Test.csproj -c Release
+      - name: Run Readability tests
+        run: dotnet test src/ReverseMarkdown.Readability.Test/ReverseMarkdown.Readability.Test.csproj -c Release
 
   # Prove the library stays trim/Native-AOT compatible: publish a small app with PublishAot,
   # fail on any trim (IL2xxx) or AOT (IL3xxx) warning, then run the native binary.
