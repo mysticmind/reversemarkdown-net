@@ -17,6 +17,7 @@ namespace ReverseMarkdown.Test
         [Theory]
         [InlineData(Config.MarkdownFlavor.MultiMarkdown, "x \\(a^2\\) y")]
         [InlineData(Config.MarkdownFlavor.Pandoc, "x $a^2$ y")]
+        [InlineData(Config.MarkdownFlavor.GitHub, "x $a^2$ y")]
         public void Inline_math_per_flavor(Config.MarkdownFlavor flavor, string expected)
         {
             // Pandoc-style HTML where the TeX is wrapped in \(..\).
@@ -26,6 +27,7 @@ namespace ReverseMarkdown.Test
         [Theory]
         [InlineData(Config.MarkdownFlavor.MultiMarkdown, "\\[a^2\\]")]
         [InlineData(Config.MarkdownFlavor.Pandoc, "$$a^2$$")]
+        [InlineData(Config.MarkdownFlavor.GitHub, "$$a^2$$")]
         public void Display_math_per_flavor(Config.MarkdownFlavor flavor, string expected)
         {
             Assert.Equal(expected, Render("<p><span class=\"math display\">\\[a^2\\]</span></p>", flavor));
