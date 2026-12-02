@@ -558,9 +558,9 @@
     "title": true
   },
   "footnotes--latexml-body": {
-    "f1": 0.983,
-    "precision": 0.993,
-    "recall": 0.975,
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
     "title": true
   },
   "footnotes--maggieappleton.com-xanadu-patterns": {
@@ -907,8 +907,8 @@
     "title": true
   },
   "headings--inline-content": {
-    "f1": 0.981,
-    "precision": 0.968,
+    "f1": 0.989,
+    "precision": 0.984,
     "recall": 0.996,
     "title": true
   },
@@ -987,8 +987,8 @@
     "title": true
   },
   "issues--141-arxiv-equation-tables": {
-    "f1": 0.84,
-    "precision": 0.725,
+    "f1": 1,
+    "precision": 1,
     "recall": 1,
     "title": true
   },
@@ -1351,46 +1351,46 @@
     "title": true
   },
   "math--empty-elements": {
-    "f1": 0.959,
+    "f1": 1,
     "precision": 1,
-    "recall": 0.922,
+    "recall": 1,
     "title": true
   },
   "math--equation-table-mathml": {
-    "f1": 0.976,
-    "precision": 0.955,
+    "f1": 1,
+    "precision": 1,
     "recall": 1,
     "title": true
   },
   "math--katex": {
-    "f1": 0.703,
-    "precision": 0.543,
+    "f1": 0.952,
+    "precision": 0.909,
     "recall": 1,
     "author": true,
     "title": true
   },
   "math--katex-centraliser": {
-    "f1": 0.821,
-    "precision": 0.697,
+    "f1": 0.995,
+    "precision": 0.991,
     "recall": 1,
     "title": true
   },
   "math--katex-data-math": {
-    "f1": 0.577,
+    "f1": 1,
     "precision": 1,
-    "recall": 0.406,
+    "recall": 1,
     "title": true
   },
   "math--latex-image-services": {
-    "f1": 0.562,
+    "f1": 0.93,
     "precision": 1,
-    "recall": 0.391,
+    "recall": 0.87,
     "title": true
   },
   "math--mathjax": {
-    "f1": 0.746,
-    "precision": 0.944,
-    "recall": 0.618,
+    "f1": 0.833,
+    "precision": 0.915,
+    "recall": 0.765,
     "title": true
   },
   "math--mathjax-chtml-no-assistive": {
@@ -1400,21 +1400,21 @@
     "title": true
   },
   "math--mathjax-svg": {
-    "f1": 0.857,
-    "precision": 0.955,
-    "recall": 0.778,
+    "f1": 0.961,
+    "precision": 1,
+    "recall": 0.926,
     "title": true
   },
   "math--mathjax-tagged-equation": {
-    "f1": 0.957,
+    "f1": 0.991,
     "precision": 1,
-    "recall": 0.918,
+    "recall": 0.984,
     "title": true
   },
   "math--mathjax-tex-scripts": {
-    "f1": 0.644,
+    "f1": 1,
     "precision": 1,
-    "recall": 0.475,
+    "recall": 1,
     "title": true
   },
   "math--raw-latex": {
@@ -1430,14 +1430,14 @@
     "title": true
   },
   "math--temml": {
-    "f1": 0.808,
-    "precision": 0.879,
-    "recall": 0.748,
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
     "title": true
   },
   "math--wikipedia-mathml": {
-    "f1": 0.789,
-    "precision": 0.652,
+    "f1": 0.986,
+    "precision": 0.974,
     "recall": 1,
     "title": false
   },
@@ -1541,9 +1541,9 @@
     "title": true
   },
   "security--math-literal-text": {
-    "f1": 0.923,
-    "precision": 0.889,
-    "recall": 0.96,
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
     "title": true
   },
   "selectors--arm-newsroom": {

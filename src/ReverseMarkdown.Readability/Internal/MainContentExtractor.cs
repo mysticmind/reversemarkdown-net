@@ -143,6 +143,10 @@ internal static class MainContentExtractor
             .SelectMany(s => body.QuerySelectorAll(s))
             .ToList();
 
+        // Before anything is removed: MathJax keeps its TeX in scripts, KaTeX hides its MathML.
+        MathStandardizer.Apply(document);
+        FootnoteStandardizer.Apply(document);
+
         foreach (var element in document.QuerySelectorAll(Patterns.AlwaysRemove).ToList())
         {
             if (!IsKept(element, keep))
@@ -862,10 +866,12 @@ internal static class MainContentExtractor
     {
         foreach (var element in content.QuerySelectorAll("*"))
         {
-            // Code languages (language-x) and footnote markers (footnotes, footnote-ref) are read
-            // by the converter, so those classes stay.
+            // The converter reads code languages (language-x), footnote markers (footnotes,
+            // footnote-ref) and math spans (math inline|display) from classes, so those stay.
+            var className = element.GetAttribute("class") ?? "";
             var keepClass = element.LocalName is "code" or "pre" ||
-                            (element.GetAttribute("class")?.Contains("footnote", StringComparison.OrdinalIgnoreCase) ?? false);
+                            className.Contains("footnote", StringComparison.OrdinalIgnoreCase) ||
+                            (element.LocalName == "span" && className.StartsWith("math ", StringComparison.Ordinal));
             foreach (var attribute in element.Attributes.ToList())
             {
                 if (AllowedAttributes.Contains(attribute.Name) || (keepClass && attribute.Name == "class"))
