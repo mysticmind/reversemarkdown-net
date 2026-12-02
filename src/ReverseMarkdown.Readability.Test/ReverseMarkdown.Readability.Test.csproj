@@ -32,5 +32,6 @@
        be created and reviewed in place. -->
   <ItemGroup>
     <None Remove="Fixtures\**" />
+    <None Remove="DefuddleCorpus\**" />
   </ItemGroup>
 </Project>
