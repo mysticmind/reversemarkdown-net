@@ -15,6 +15,12 @@
     "published": true,
     "title": true
   },
+  "callouts--obsidian-publish-callouts": {
+    "f1": 0.863,
+    "precision": 1,
+    "recall": 0.759,
+    "title": true
+  },
   "code-blocks--chroma-linenums": {
     "f1": 0.913,
     "precision": 0.84,
@@ -26,6 +32,12 @@
     "precision": 0.911,
     "recall": 0.854,
     "title": true
+  },
+  "codeblocks--chatgpt-codemirror": {
+    "f1": 0.795,
+    "precision": 0.868,
+    "recall": 0.733,
+    "title": false
   },
   "codeblocks--chroma-inline-linenums": {
     "f1": 0.819,
@@ -63,6 +75,12 @@
     "recall": 1,
     "title": true
   },
+  "codeblocks--mintlify": {
+    "f1": 0.991,
+    "precision": 0.992,
+    "recall": 0.992,
+    "title": true
+  },
   "codeblocks--pygments-lineno": {
     "f1": 0.846,
     "precision": 0.815,
@@ -88,6 +106,50 @@
     "recall": 0.993,
     "author": true,
     "title": true
+  },
+  "codeblocks--rockthejvm.com-articles-kotlin-101-type-classes": {
+    "f1": 0.886,
+    "precision": 0.996,
+    "recall": 0.799,
+    "author": true,
+    "published": true,
+    "title": true
+  },
+  "codeblocks--rouge-linenums": {
+    "f1": 0.919,
+    "precision": 0.868,
+    "recall": 0.979,
+    "title": true
+  },
+  "codeblocks--stripe": {
+    "f1": 0.909,
+    "precision": 0.834,
+    "recall": 1,
+    "title": true
+  },
+  "comments--mastodon.social-@user-12345678": {
+    "f1": 0.706,
+    "precision": 0.831,
+    "recall": 0.615,
+    "author": false,
+    "published": true,
+    "title": false
+  },
+  "comments--news.ycombinator.com-item-id=12345678": {
+    "f1": 0.772,
+    "precision": 0.723,
+    "recall": 0.83,
+    "author": false,
+    "published": false,
+    "title": true
+  },
+  "comments--old.reddit.com-r-test-comments-abc123-test_post": {
+    "f1": 0.784,
+    "precision": 0.779,
+    "recall": 0.789,
+    "author": false,
+    "published": true,
+    "title": false
   },
   "content-patterns--card-grid-stripped-headings": {
     "f1": 1,
@@ -168,6 +230,12 @@
     "recall": 1,
     "title": true
   },
+  "content-patterns--socket-dev-blog": {
+    "f1": 0.996,
+    "precision": 0.994,
+    "recall": 1,
+    "title": true
+  },
   "content-patterns--table-of-contents": {
     "f1": 0.996,
     "precision": 1,
@@ -191,6 +259,12 @@
     "f1": 1,
     "precision": 1,
     "recall": 1,
+    "title": false
+  },
+  "elementor--archive-page": {
+    "f1": 0.528,
+    "precision": 1,
+    "recall": 0.359,
     "title": false
   },
   "elements--base64-placeholder-removal": {
@@ -222,6 +296,12 @@
     "f1": 1,
     "precision": 1,
     "recall": 1,
+    "title": true
+  },
+  "elements--embedded-videos": {
+    "f1": 0.888,
+    "precision": 1,
+    "recall": 0.8,
     "title": true
   },
   "elements--empty-p-br": {
@@ -279,6 +359,14 @@
     "recall": 1,
     "title": true
   },
+  "elements--lazy-image": {
+    "f1": 0.969,
+    "precision": 0.968,
+    "recall": 0.971,
+    "author": true,
+    "published": true,
+    "title": true
+  },
   "elements--lightbox-image-dedup": {
     "f1": 0.966,
     "precision": 0.935,
@@ -323,6 +411,14 @@
     "recall": 1,
     "title": true
   },
+  "entry-point--js-article-content": {
+    "f1": 0.21,
+    "precision": 0.118,
+    "recall": 1,
+    "author": true,
+    "published": true,
+    "title": true
+  },
   "extractor--bbcode-data": {
     "f1": 0,
     "precision": 0,
@@ -330,6 +426,18 @@
     "author": false,
     "published": true,
     "title": false
+  },
+  "extractor--chatgpt-citations": {
+    "f1": 0.982,
+    "precision": 0.98,
+    "recall": 0.986,
+    "title": true
+  },
+  "extractor--chatgpt-post-thought-content": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
   },
   "eyebrow--linked-category": {
     "f1": 0.993,
@@ -413,6 +521,12 @@
     "recall": 0.483,
     "title": true
   },
+  "footnotes--hidden-section": {
+    "f1": 0.987,
+    "precision": 1,
+    "recall": 0.976,
+    "title": true
+  },
   "footnotes--hr-continuation": {
     "f1": 1,
     "precision": 1,
@@ -431,6 +545,12 @@
     "recall": 1,
     "title": true
   },
+  "footnotes--inline-footnote-span": {
+    "f1": 0.907,
+    "precision": 0.952,
+    "recall": 0.868,
+    "title": true
+  },
   "footnotes--labeled-section-ol": {
     "f1": 0.764,
     "precision": 1,
@@ -441,6 +561,13 @@
     "f1": 0.983,
     "precision": 0.993,
     "recall": 0.975,
+    "title": true
+  },
+  "footnotes--maggieappleton.com-xanadu-patterns": {
+    "f1": 0.975,
+    "precision": 0.986,
+    "recall": 0.965,
+    "published": true,
     "title": true
   },
   "footnotes--named-anchor": {
@@ -497,6 +624,12 @@
     "recall": 0.935,
     "title": true
   },
+  "footnotes--wikipedia-references": {
+    "f1": 0.92,
+    "precision": 0.853,
+    "recall": 1,
+    "title": true
+  },
   "footnotes--word-ftn-ftnref": {
     "f1": 1,
     "precision": 1,
@@ -516,6 +649,21 @@
     "author": true,
     "title": true
   },
+  "general--12gramsofcarbon.com-p-ilyas-30-papers-to-carmack-vlaes": {
+    "f1": 0.999,
+    "precision": 1,
+    "recall": 1,
+    "author": true,
+    "published": true,
+    "title": true
+  },
+  "general--apnews-link-enhancement": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "author": true,
+    "title": true
+  },
   "general--appendix-heading": {
     "f1": 0.982,
     "precision": 1,
@@ -529,6 +677,44 @@
     "published": false,
     "title": true
   },
+  "general--cp4space-jordan-algebra": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "author": true,
+    "published": true,
+    "title": true
+  },
+  "general--daringfireball.net-2025-02-the_iphone_16e": {
+    "f1": 0.998,
+    "precision": 0.998,
+    "recall": 1,
+    "author": false,
+    "published": false,
+    "title": true
+  },
+  "general--developer.mozilla.org-en-US-docs-Web-JavaScript-Reference-Global_Objects-Array": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": false
+  },
+  "general--github.com-issue-56": {
+    "f1": 0.631,
+    "precision": 0.461,
+    "recall": 1,
+    "author": true,
+    "published": true,
+    "title": false
+  },
+  "general--github.com-test-owner-test-repo-pull-42": {
+    "f1": 0.511,
+    "precision": 1,
+    "recall": 0.344,
+    "author": true,
+    "published": false,
+    "title": false
+  },
   "general--inline-comments-and-link-lists": {
     "f1": 0.992,
     "precision": 0.985,
@@ -536,11 +722,41 @@
     "author": true,
     "title": true
   },
+  "general--lesswrong.com-s-N7nDePaNabJdnbXeE-p-vJFdjigzmcXMhNTsx": {
+    "f1": 0.997,
+    "precision": 0.998,
+    "recall": 0.997,
+    "author": true,
+    "published": true,
+    "title": true
+  },
   "general--multi-article-portfolio": {
     "f1": 0.995,
     "precision": 0.99,
     "recall": 1,
     "title": false
+  },
+  "general--news.ycombinator.com-item-id=12345678": {
+    "f1": 0.708,
+    "precision": 0.583,
+    "recall": 0.903,
+    "author": false,
+    "published": false,
+    "title": false
+  },
+  "general--obsidian-publish-cjk": {
+    "f1": 0.809,
+    "precision": 0.68,
+    "recall": 1,
+    "title": true
+  },
+  "general--obsidian.md-blog-verify-obsidian-sync-encryption": {
+    "f1": 0.961,
+    "precision": 0.974,
+    "recall": 0.949,
+    "author": false,
+    "published": false,
+    "title": true
   },
   "general--react-streaming-ssr": {
     "f1": 0.993,
@@ -550,10 +766,53 @@
     "published": true,
     "title": false
   },
+  "general--scp-wiki.wikidot.com-scp-9935": {
+    "f1": 0.993,
+    "precision": 0.988,
+    "recall": 1,
+    "title": true
+  },
   "general--short-page-comments-heading": {
     "f1": 0.964,
     "precision": 0.932,
     "recall": 1,
+    "title": true
+  },
+  "general--stephango.com-buy-wisely": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "author": true,
+    "published": true,
+    "title": true
+  },
+  "general--substack-app": {
+    "f1": 0.095,
+    "precision": 0.311,
+    "recall": 0.057,
+    "author": true,
+    "title": true
+  },
+  "general--substack-custom-domain": {
+    "f1": 0.963,
+    "precision": 0.929,
+    "recall": 1,
+    "author": true,
+    "published": true,
+    "title": true
+  },
+  "general--substack-note": {
+    "f1": 0.904,
+    "precision": 0.826,
+    "recall": 1,
+    "author": false,
+    "title": true
+  },
+  "general--substack-note-permalink": {
+    "f1": 0.414,
+    "precision": 0.262,
+    "recall": 1,
+    "author": false,
     "title": true
   },
   "general--svg-content-preservation": {
@@ -583,6 +842,57 @@
     "recall": 1,
     "author": true,
     "title": true
+  },
+  "general--wikipedia": {
+    "f1": 0.922,
+    "precision": 0.867,
+    "recall": 0.986,
+    "published": false,
+    "title": false
+  },
+  "general--wikipedia-ipa-pronunciation": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": false
+  },
+  "general--www.figma.com-blog-introducing-codex-to-figma": {
+    "f1": 0.953,
+    "precision": 0.957,
+    "recall": 0.95,
+    "published": true,
+    "title": false
+  },
+  "general--x.com-article": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "author": false,
+    "title": false
+  },
+  "general--x.com-article-2026-02-13": {
+    "f1": 0.995,
+    "precision": 0.991,
+    "recall": 1,
+    "author": false,
+    "published": true,
+    "title": false
+  },
+  "general--x.com-status-2026-11-19": {
+    "f1": 0.418,
+    "precision": 0.953,
+    "recall": 0.268,
+    "author": true,
+    "published": true,
+    "title": false
+  },
+  "gmail--mail.google.com-mail-u-0-thread": {
+    "f1": 0.741,
+    "precision": 0.589,
+    "recall": 1,
+    "author": false,
+    "published": false,
+    "title": false
   },
   "headings--footnote-references": {
     "f1": 1,
@@ -651,6 +961,12 @@
     "published": false,
     "title": true
   },
+  "issues--120-dhammatalks-footnotes": {
+    "f1": 0.994,
+    "precision": 0.989,
+    "recall": 1,
+    "title": true
+  },
   "issues--131-category-links": {
     "f1": 1,
     "precision": 1,
@@ -676,6 +992,12 @@
     "recall": 1,
     "title": true
   },
+  "issues--142-arxiv-multi-citations": {
+    "f1": 0.941,
+    "precision": 0.942,
+    "recall": 0.942,
+    "title": true
+  },
   "issues--143-arxiv-cross-references": {
     "f1": 1,
     "precision": 1,
@@ -685,6 +1007,49 @@
   "issues--144-arxiv-footnote-marks": {
     "f1": 0.88,
     "precision": 0.786,
+    "recall": 1,
+    "title": true
+  },
+  "issues--159-lean-heading-permalink-emoji": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--159-lean-verso-code-blocks": {
+    "f1": 0.982,
+    "precision": 0.991,
+    "recall": 0.974,
+    "title": true
+  },
+  "issues--159-lean-verso-empty-line-preserved": {
+    "f1": 0.986,
+    "precision": 1,
+    "recall": 0.974,
+    "title": true
+  },
+  "issues--159-lean-verso-grouped-blocks": {
+    "f1": 0.934,
+    "precision": 0.919,
+    "recall": 0.952,
+    "title": true
+  },
+  "issues--159-lean-verso-missing-section-gap": {
+    "f1": 0.988,
+    "precision": 1,
+    "recall": 0.978,
+    "title": true
+  },
+  "issues--161-x-status-url-author": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "author": false,
+    "title": false
+  },
+  "issues--162-aria-hidden-main-content": {
+    "f1": 0.994,
+    "precision": 0.989,
     "recall": 1,
     "title": true
   },
@@ -747,6 +1112,26 @@
     "f1": 1,
     "precision": 1,
     "recall": 1,
+    "title": true
+  },
+  "issues--263-buttons-in-paragraphs": {
+    "f1": 0.977,
+    "precision": 1,
+    "recall": 0.956,
+    "title": false
+  },
+  "issues--272-x-localized-conversation-timeline": {
+    "f1": 0.772,
+    "precision": 0.85,
+    "recall": 0.708,
+    "author": false,
+    "published": true,
+    "title": false
+  },
+  "issues--280-texinfo-footnotes": {
+    "f1": 0.963,
+    "precision": 0.984,
+    "recall": 0.944,
     "title": true
   },
   "issues--284-table-cell-header-scoring": {
@@ -932,6 +1317,13 @@
     "recall": 1,
     "title": true
   },
+  "issues--psycnet-ft-jump-to-anchor": {
+    "f1": 0.98,
+    "precision": 0.962,
+    "recall": 1,
+    "author": true,
+    "title": true
+  },
   "issues--react-streaming-ssr-colon-id": {
     "f1": 1,
     "precision": 1,
@@ -952,6 +1344,12 @@
     "published": true,
     "title": true
   },
+  "listing--news.ycombinator.com-news": {
+    "f1": 0.9,
+    "precision": 0.818,
+    "recall": 1,
+    "title": true
+  },
   "math--empty-elements": {
     "f1": 0.959,
     "precision": 1,
@@ -964,10 +1362,35 @@
     "recall": 1,
     "title": true
   },
+  "math--katex": {
+    "f1": 0.703,
+    "precision": 0.543,
+    "recall": 1,
+    "author": true,
+    "title": true
+  },
   "math--katex-centraliser": {
     "f1": 0.821,
     "precision": 0.697,
     "recall": 1,
+    "title": true
+  },
+  "math--katex-data-math": {
+    "f1": 0.577,
+    "precision": 1,
+    "recall": 0.406,
+    "title": true
+  },
+  "math--latex-image-services": {
+    "f1": 0.562,
+    "precision": 1,
+    "recall": 0.391,
+    "title": true
+  },
+  "math--mathjax": {
+    "f1": 0.746,
+    "precision": 0.944,
+    "recall": 0.618,
     "title": true
   },
   "math--mathjax-chtml-no-assistive": {
@@ -1011,6 +1434,12 @@
     "precision": 0.879,
     "recall": 0.748,
     "title": true
+  },
+  "math--wikipedia-mathml": {
+    "f1": 0.789,
+    "precision": 0.652,
+    "recall": 1,
+    "title": false
   },
   "metadata--295-header-date-above-title": {
     "f1": 0.959,
@@ -1117,6 +1546,13 @@
     "recall": 0.96,
     "title": true
   },
+  "selectors--arm-newsroom": {
+    "f1": 0.986,
+    "precision": 1,
+    "recall": 0.974,
+    "author": false,
+    "title": true
+  },
   "selectors--data-date-content": {
     "f1": 1,
     "precision": 1,
@@ -1148,6 +1584,12 @@
     "precision": 0.958,
     "recall": 1,
     "published": false,
+    "title": true
+  },
+  "table-layout--paulgraham.com-makersschedule": {
+    "f1": 0.997,
+    "precision": 0.995,
+    "recall": 1,
     "title": true
   },
   "table-layout--peripheral-tables": {
