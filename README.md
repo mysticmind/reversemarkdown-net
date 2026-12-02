@@ -25,28 +25,14 @@ dotnet add package ReverseMarkdown
 ```cs
 var converter = new ReverseMarkdown.Converter();
 
-string html = "This a sample <strong>paragraph</strong> from <a href=\"http://test.com\">my site</a>";
-
-string result = converter.Convert(html);
-// This a sample **paragraph** from [my site](http://test.com)
+string markdown = converter.Convert("<p>This is <strong>bold</strong> and <a href=\"https://example.com\">a link</a>.</p>");
+// This is **bold** and [a link](https://example.com).
 ```
 
-With configuration and a flavor:
-
-```cs
-var config = new ReverseMarkdown.Config
-{
-    Flavor = Config.MarkdownFlavor.GitHub,
-    Formatting = { RemoveComments = true },
-    Links = { SmartHref = true },
-};
-
-var converter = new ReverseMarkdown.Converter(config);
-```
-
-See [Getting Started](https://mysticmind.github.io/reversemarkdown-net/guide/getting-started) for writing to a
-`TextWriter`, and [HTML Preprocessing](https://mysticmind.github.io/reversemarkdown-net/preprocessing) for
-cleaning up real-world HTML before it converts.
+Choose an output flavor (GitHub, CommonMark, Slack, Pandoc and more) with
+`new Converter(new Config { Flavor = Config.MarkdownFlavor.GitHub })`. See
+[Getting Started](https://mysticmind.github.io/reversemarkdown-net/guide/getting-started) for configuration,
+`TextWriter` output and [HTML preprocessing](https://mysticmind.github.io/reversemarkdown-net/preprocessing).
 
 ## Features
 
