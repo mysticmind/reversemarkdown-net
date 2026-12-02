@@ -120,9 +120,14 @@ also featured on the [docs site](https://mysticmind.github.io/reversemarkdown-ne
 
 ### Founding sponsor
 
+ReverseMarkdown is sponsored by [Byteful](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=reversemarkdown_net_github_sponsorship).
+The banner below is their advertisement.
+
 <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=reversemarkdown_net_github_sponsorship">
-  <img src="https://raw.githubusercontent.com/mysticmind/reversemarkdown-net/master/assets/sponsors/byteful.png" alt="Byteful: ethically sourced proxies, built in the UK. Use code REVERSEMD10 for 10% off." width="600">
+  <img src="https://raw.githubusercontent.com/mysticmind/reversemarkdown-net/master/assets/sponsors/byteful.png" alt="Sponsor advertisement: Byteful, ethically sourced proxies, built in the UK. Use code REVERSEMD10 for 10% off." width="600">
 </a>
+
+<sub>Sponsored. Claims in the banner are Byteful's own.</sub>
 
 **Your logo here?** [Become a sponsor](https://github.com/sponsors/mysticmind).
 
