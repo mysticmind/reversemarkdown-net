@@ -128,8 +128,8 @@
     "title": true
   },
   "comments--mastodon.social-@user-12345678": {
-    "f1": 0.706,
-    "precision": 0.831,
+    "f1": 0.732,
+    "precision": 0.908,
     "recall": 0.615,
     "author": false,
     "published": true,
@@ -179,8 +179,8 @@
     "title": true
   },
   "content-patterns--iso-date-and-read-time": {
-    "f1": 0.985,
-    "precision": 0.971,
+    "f1": 0.991,
+    "precision": 0.982,
     "recall": 1,
     "author": true,
     "published": true,
@@ -211,8 +211,8 @@
     "title": true
   },
   "content-patterns--non-semantic-hero-header": {
-    "f1": 0.763,
-    "precision": 0.618,
+    "f1": 1,
+    "precision": 1,
     "recall": 1,
     "author": true,
     "title": true
@@ -268,8 +268,8 @@
     "title": false
   },
   "elements--base64-placeholder-removal": {
-    "f1": 0.948,
-    "precision": 0.948,
+    "f1": 0.96,
+    "precision": 0.973,
     "recall": 0.948,
     "title": true
   },
@@ -348,8 +348,8 @@
     "title": true
   },
   "elements--image-gallery": {
-    "f1": 0.903,
-    "precision": 0.962,
+    "f1": 0.92,
+    "precision": 1,
     "recall": 0.852,
     "title": true
   },
@@ -368,8 +368,8 @@
     "title": true
   },
   "elements--lightbox-image-dedup": {
-    "f1": 0.966,
-    "precision": 0.935,
+    "f1": 1,
+    "precision": 1,
     "recall": 1,
     "title": true
   },
@@ -406,14 +406,14 @@
     "title": true
   },
   "elements--whitespace-newlines": {
-    "f1": 0.981,
-    "precision": 0.964,
+    "f1": 1,
+    "precision": 1,
     "recall": 1,
     "title": true
   },
   "entry-point--js-article-content": {
-    "f1": 0.21,
-    "precision": 0.118,
+    "f1": 1,
+    "precision": 1,
     "recall": 1,
     "author": true,
     "published": true,
@@ -461,8 +461,8 @@
     "title": true
   },
   "eyebrow--wrapper-with-icon": {
-    "f1": 0.992,
-    "precision": 0.985,
+    "f1": 0.996,
+    "precision": 0.992,
     "recall": 1,
     "published": true,
     "title": true
@@ -700,8 +700,8 @@
     "title": false
   },
   "general--github.com-issue-56": {
-    "f1": 0.631,
-    "precision": 0.461,
+    "f1": 0.645,
+    "precision": 0.477,
     "recall": 1,
     "author": true,
     "published": true,
@@ -745,8 +745,8 @@
     "title": false
   },
   "general--obsidian-publish-cjk": {
-    "f1": 0.809,
-    "precision": 0.68,
+    "f1": 0.918,
+    "precision": 0.85,
     "recall": 1,
     "title": true
   },
@@ -802,15 +802,15 @@
     "title": true
   },
   "general--substack-note": {
-    "f1": 0.904,
-    "precision": 0.826,
+    "f1": 1,
+    "precision": 1,
     "recall": 1,
     "author": false,
     "title": true
   },
   "general--substack-note-permalink": {
-    "f1": 0.414,
-    "precision": 0.262,
+    "f1": 0.5,
+    "precision": 0.333,
     "recall": 1,
     "author": false,
     "title": true
@@ -837,8 +837,8 @@
     "title": true
   },
   "general--trailing-cta-newsletter": {
-    "f1": 0.96,
-    "precision": 0.924,
+    "f1": 0.989,
+    "precision": 0.98,
     "recall": 1,
     "author": true,
     "title": true
@@ -879,8 +879,8 @@
     "title": false
   },
   "general--x.com-status-2026-11-19": {
-    "f1": 0.418,
-    "precision": 0.953,
+    "f1": 0.42,
+    "precision": 0.976,
     "recall": 0.268,
     "author": true,
     "published": true,
@@ -955,8 +955,8 @@
     "title": true
   },
   "issues--114-leading-hr": {
-    "f1": 0.966,
-    "precision": 0.936,
+    "f1": 0.979,
+    "precision": 0.961,
     "recall": 1,
     "published": false,
     "title": true
@@ -1079,9 +1079,9 @@
     "title": false
   },
   "issues--217-writerside-docs": {
-    "f1": 0.772,
-    "precision": 0.639,
-    "recall": 0.975,
+    "f1": 0.975,
+    "precision": 0.952,
+    "recall": 1,
     "title": false
   },
   "issues--218-footnote-wrapper-text-lost": {
@@ -1097,9 +1097,9 @@
     "title": true
   },
   "issues--227-noscript-lazy-images": {
-    "f1": 0.943,
-    "precision": 0.954,
-    "recall": 0.934,
+    "f1": 0.955,
+    "precision": 1,
+    "recall": 0.914,
     "title": true
   },
   "issues--232-dismiss-in-hidden-content": {
@@ -1159,8 +1159,8 @@
     "title": true
   },
   "issues--300-nested-layout-tables": {
-    "f1": 0.922,
-    "precision": 0.957,
+    "f1": 0.941,
+    "precision": 1,
     "recall": 0.89,
     "title": true
   },
@@ -1299,8 +1299,8 @@
     "title": true
   },
   "issues--header-wraps-content": {
-    "f1": 0.99,
-    "precision": 0.981,
+    "f1": 0.996,
+    "precision": 0.992,
     "recall": 1,
     "author": true,
     "title": true
@@ -1370,8 +1370,8 @@
     "title": true
   },
   "math--katex-centraliser": {
-    "f1": 0.995,
-    "precision": 0.991,
+    "f1": 1,
+    "precision": 1,
     "recall": 1,
     "title": true
   },
@@ -1442,15 +1442,15 @@
     "title": false
   },
   "metadata--295-header-date-above-title": {
-    "f1": 0.959,
-    "precision": 0.922,
+    "f1": 0.986,
+    "precision": 0.973,
     "recall": 1,
     "published": false,
     "title": true
   },
   "metadata--295-suggested-post-date": {
-    "f1": 0.972,
-    "precision": 0.947,
+    "f1": 1,
+    "precision": 1,
     "recall": 1,
     "published": false,
     "title": true
@@ -1492,8 +1492,8 @@
     "title": true
   },
   "metadata--placeholder-author-and-duplicate-published": {
-    "f1": 0.991,
-    "precision": 0.982,
+    "f1": 1,
+    "precision": 1,
     "recall": 1,
     "published": true,
     "title": true
@@ -1506,8 +1506,8 @@
     "title": true
   },
   "metadata--rel-author-in-bio-container": {
-    "f1": 0.817,
-    "precision": 0.691,
+    "f1": 1,
+    "precision": 1,
     "recall": 1,
     "author": true,
     "published": false,
@@ -1580,8 +1580,8 @@
     "title": true
   },
   "table-layout--blogger-two-column": {
-    "f1": 0.978,
-    "precision": 0.958,
+    "f1": 0.995,
+    "precision": 0.99,
     "recall": 1,
     "published": false,
     "title": true

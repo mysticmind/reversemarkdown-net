@@ -275,6 +275,28 @@ internal static class MainContentExtractor
             }
         }
 
+        // Containers named for an article's body by their parts ("js-article-content",
+        // "article-text"), ranked just above <article>, so the nested-candidate rule below picks
+        // them inside a broader <main> or <article>.
+        var namedPriority = Array.IndexOf(Patterns.ContentContainers, "article") - 1;
+        foreach (var element in body.QuerySelectorAll("div, section, article, main"))
+        {
+            if (seen.Contains(element) || !DomUtil.HasArticleBodyName(element))
+            {
+                continue;
+            }
+
+            var words = DomUtil.CountWords(element);
+            if (words < 25)
+            {
+                continue;
+            }
+
+            seen.Add(element);
+            candidates.Add(new Candidate(element, namedPriority, words,
+                ScoreElement(element) + (Patterns.ContentContainers.Length - namedPriority) * 10));
+        }
+
         if (candidates.Count == 0)
         {
             return null;
@@ -286,13 +308,15 @@ internal static class MainContentExtractor
             .Where(c => c.Priority < top.Priority && c.Element != top.Element &&
                         top.Element.Contains(c.Element) && c.Words > 50)
             .ToList();
-        if (nested.Count > 0)
+        // Most specific first; a candidate is taken only when it is the single match at its level
+        // and narrowing to it would not leave real prose behind (an abstract beside the body).
+        foreach (var level in nested.Select(c => c.Priority).Distinct().OrderBy(p => p))
         {
-            var mostSpecific = nested.Min(c => c.Priority);
-            var matches = nested.Where(c => c.Priority == mostSpecific).ToList();
-            if (matches.Count == 1)
+            var matches = nested.Where(c => c.Priority == level).ToList();
+            if (matches.Count == 1 && ProseOutside(top.Element, matches[0].Element) <= matches[0].Words * 0.3)
             {
                 top = matches[0];
+                break;
             }
         }
 
@@ -300,8 +324,9 @@ internal static class MainContentExtractor
         // candidates themselves: listing cards are often individually short.
         if (top.Element.ParentElement is { } parent && parent != body.ParentElement)
         {
-            var selector = Patterns.ContentContainers[top.Priority];
-            var siblings = parent.Children.Where(c => c.Matches(selector)).ToList();
+            var siblings = top.Priority == namedPriority
+                ? parent.Children.Where(DomUtil.HasArticleBodyName).ToList()
+                : parent.Children.Where(c => c.Matches(Patterns.ContentContainers[top.Priority])).ToList();
             if (siblings.Count >= 3 && top.Words < siblings.Sum(DomUtil.CountWords) * 0.4)
             {
                 return parent;
@@ -310,6 +335,38 @@ internal static class MainContentExtractor
 
         // Matches under 25 words were never candidates, so a short article still wins here.
         return top.Element;
+    }
+
+    // Words of prose inside outer but outside inner: paragraphs and quotes with few links, not in a
+    // block named as clutter.
+    private static int ProseOutside(IElement outer, IElement inner)
+    {
+        var words = 0;
+        foreach (var block in outer.QuerySelectorAll("p, blockquote, li"))
+        {
+            if (inner.Contains(block) || block.QuerySelector("p, blockquote, li") is not null ||
+                DomUtil.LinkDensity(block) >= 0.3)
+            {
+                continue;
+            }
+
+            var clutter = false;
+            for (var ancestor = block; ancestor is not null && ancestor != outer; ancestor = ancestor.ParentElement)
+            {
+                if (DomUtil.FindClutterName(ancestor) is not null || ancestor.LocalName is "nav" or "aside" or "footer" or "form")
+                {
+                    clutter = true;
+                    break;
+                }
+            }
+
+            if (!clutter)
+            {
+                words += DomUtil.CountWords(block);
+            }
+        }
+
+        return words;
     }
 
     // Prose-weighted: words, paragraphs and commas count for an element, links count against it.
@@ -468,6 +525,7 @@ internal static class MainContentExtractor
         if (settings.LowScore)
         {
             RemoveLeadingDateLines(run, content);
+            RemoveLeadingBylineBlocks(run, content);
         }
 
         if (options.RemoveImages)
@@ -606,6 +664,41 @@ internal static class MainContentExtractor
         }
     }
 
+    private const string AuthorMarkup = "[rel=author], address, [itemprop=author], .byline, .author, .authors, .author-list";
+
+    // Front matter before the article: a block carrying author markup (name, photo, bio, date)
+    // ahead of the first real paragraph. Author and date are already returned as metadata.
+    private static void RemoveLeadingBylineBlocks(Run run, IElement content)
+    {
+        var firstProse = content.QuerySelectorAll("p").FirstOrDefault(p =>
+        {
+            var text = DomUtil.CollapseWhitespace(p.TextContent);
+            return DomUtil.CountWords(text) >= 15 && text.IndexOfAny(['.', '!', '?', '\u3002']) >= 0 &&
+                   DomUtil.LinkDensity(p) < 0.3 && p.Closest(AuthorMarkup) is null;
+        });
+        if (firstProse is null)
+        {
+            return;
+        }
+
+        for (var current = firstProse; current is not null && current != content; current = current.ParentElement)
+        {
+            for (var sibling = current.PreviousElementSibling; sibling is not null;)
+            {
+                var previous = sibling.PreviousElementSibling;
+                if (sibling.LocalName is not ("h1" or "h2" or "h3" or "h4" or "h5" or "h6") &&
+                    (sibling.Matches(AuthorMarkup) || sibling.QuerySelector(AuthorMarkup) is not null) &&
+                    DomUtil.CountWords(sibling) < 120 &&
+                    sibling.QuerySelector("h1, h2, h3, h4, h5, h6, pre, table, figure") is null)
+                {
+                    Remove(run, sibling, "byline", "author block before the article");
+                }
+
+                sibling = previous;
+            }
+        }
+    }
+
     private static string TextBefore(IElement content, IElement target)
     {
         var builder = new System.Text.StringBuilder();
@@ -722,6 +815,9 @@ internal static class MainContentExtractor
                 DomUtil.Unwrap(sup);
             }
         }
+
+        RemovePermalinkIcons(content, baseUrl);
+        CollapseWhitespace(content);
 
         // Twice, because emptying a child can leave its parent empty.
         RemoveEmptyBlocks(content);
@@ -883,6 +979,67 @@ internal static class MainContentExtractor
                 element.QuerySelector(Patterns.MediaOrStructure + ", br, hr") is null)
             {
                 element.Remove();
+            }
+        }
+    }
+
+    // Outside <pre>, HTML renders any run of spaces, tabs and newlines as one space. Source
+    // indentation left as is reaches the converter, which escapes it at a line start (&#9;).
+    private static void CollapseWhitespace(IElement content)
+    {
+        var texts = new List<INode>();
+        void Collect(INode node)
+        {
+            foreach (var child in node.ChildNodes)
+            {
+                if (child.NodeType == NodeType.Text)
+                {
+                    texts.Add(child);
+                }
+                else if (child is IElement element && element.LocalName is not ("pre" or "code" or "textarea" or "script" or "style"))
+                {
+                    Collect(element);
+                }
+            }
+        }
+
+        Collect(content);
+        foreach (var text in texts)
+        {
+            var value = text.TextContent;
+            var collapsed = WhitespaceRun.Replace(value, " ");
+            if (!ReferenceEquals(value, collapsed) && collapsed != value)
+            {
+                text.TextContent = collapsed;
+            }
+        }
+    }
+
+    // Spaces, tabs and line breaks; not the non-breaking space, which is deliberate.
+    private static readonly System.Text.RegularExpressions.Regex WhitespaceRun = new("[ \t\r\n\f]+");
+
+    // Heading permalinks: a link to a place on the same page holding only an icon or a mark
+    // (#, ¶, §, 🔗). They are navigation chrome inside the heading text.
+    private static void RemovePermalinkIcons(IElement content, Uri? baseUrl)
+    {
+        foreach (var link in content.QuerySelectorAll("a[href]").ToList())
+        {
+            var href = link.GetAttribute("href")!;
+            var samePage = href.StartsWith("#", StringComparison.Ordinal) ||
+                           (baseUrl is not null && Uri.TryCreate(href, UriKind.Absolute, out var target) &&
+                            target.Fragment.Length > 1 &&
+                            string.Equals(target.GetLeftPart(UriPartial.Path), baseUrl.GetLeftPart(UriPartial.Path), StringComparison.OrdinalIgnoreCase)) ||
+                           (link.ClassList.Any(c => c.Contains("permalink", StringComparison.OrdinalIgnoreCase) ||
+                                                    c.Contains("anchor", StringComparison.OrdinalIgnoreCase)) && href.Contains('#'));
+            if (!samePage || link.QuerySelector("img") is not null)
+            {
+                continue;
+            }
+
+            var text = link.TextContent.Trim();
+            if (text.Length == 0 || text is "#" or "\u00b6" or "\u00a7" or "\ud83d\udd17" or "\u2693" or "link")
+            {
+                link.Remove();
             }
         }
     }

@@ -46,7 +46,12 @@ internal static class CodeStandardizer
             return;
         }
 
-        foreach (var pre in body.QuerySelectorAll("pre").ToList())
+        // Code blocks are usually <pre>; some generators (Writerside) use a div with a language.
+        var blocks = body.QuerySelectorAll("pre")
+            .Concat(body.QuerySelectorAll("div.code-block[data-lang], div.codeblock[data-lang], div[data-lang][class*=code]")
+                .Where(d => d.QuerySelector("pre") is null))
+            .ToList();
+        foreach (var pre in blocks)
         {
             if (!body.Contains(pre) || pre.Closest("[" + Marker + "]") is not null ||
                 IsGutter(pre) || pre.Ancestors<IElement>().Any(IsGutter) || IsNumberColumn(pre))
