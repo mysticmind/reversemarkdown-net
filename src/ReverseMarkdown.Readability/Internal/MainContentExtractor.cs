@@ -526,7 +526,9 @@ internal static class MainContentExtractor
             score -= 15;
         }
 
-        if (DomUtil.FindClutterName(element) is not null)
+        // A clutter-like class name only counts against blocks that do not read as prose: real
+        // paragraphs sometimes sit in wrappers named after a neighbouring ad ("with-ad").
+        if (DomUtil.FindClutterName(element) is not null && !LooksLikeContent(element))
         {
             score -= 8;
         }
