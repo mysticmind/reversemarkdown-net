@@ -211,6 +211,62 @@ public class ExtractMainContentTests
         Assert.Equal(expected, DomUtil.CountWords(text));
     }
 
+    private const string Body =
+        "<p>Some article text that is long enough to be extracted as the main content of the page, really.</p>";
+
+    [Fact]
+    public void A_title_suffix_naming_the_domain_is_trimmed()
+    {
+        var html = $"<html><head><meta property=\"og:title\" content=\"Obsidian (software) - Wikipedia\"></head><body><article>{Body}</article></body></html>";
+
+        var result = Converter.ExtractMainContent(html, new ExtractOptions { BaseUrl = new Uri("https://en.wikipedia.org/wiki/Obsidian") });
+
+        Assert.Equal("Obsidian (software)", result.Title);
+    }
+
+    [Fact]
+    public void A_brand_only_og_title_gives_way_to_the_page_title()
+    {
+        var html = $"<html><head><meta property=\"og:site_name\" content=\"Example AI\"><meta property=\"og:title\" content=\"Example AI\"><title>A Machine That Improves Itself</title></head><body><article>{Body}</article></body></html>";
+
+        Assert.Equal("A Machine That Improves Itself", Converter.ExtractMainContent(html).Title);
+    }
+
+    [Fact]
+    public void A_brand_title_is_kept_when_nothing_better_exists()
+    {
+        var html = $"<html><head><meta property=\"og:site_name\" content=\"The Example Blog\"><title>The Example Blog</title></head><body><main>{Body}</main></body></html>";
+
+        Assert.Equal("The Example Blog", Converter.ExtractMainContent(html).Title);
+    }
+
+    [Fact]
+    public void Byline_and_date_text_near_the_heading_are_read()
+    {
+        var html = $"<html><body><article><h1>Results</h1><p class=\"meta\">By Jane Smith | March 24, 2026</p>{Body}</article></body></html>";
+
+        var result = Converter.ExtractMainContent(html);
+
+        Assert.Equal("Jane Smith", result.Author);
+        Assert.Equal(new DateTime(2026, 3, 24), result.PublishedDate?.Date);
+    }
+
+    [Fact]
+    public void The_time_near_the_heading_beats_one_in_a_sidebar()
+    {
+        var html = $"<html><body><aside><time datetime=\"2026-03-05\">Older post</time></aside><main><h1>News</h1><time datetime=\"2026-05-22\">May 22</time>{Body}</main></body></html>";
+
+        Assert.Equal(new DateTime(2026, 5, 22), Converter.ExtractMainContent(html).PublishedDate?.Date);
+    }
+
+    [Fact]
+    public void A_social_handle_is_only_a_last_resort_for_the_author()
+    {
+        var html = $"<html><head><meta name=\"twitter:creator\" content=\"@jsmith\"></head><body><article><h1>Post</h1><p class=\"byline\">Jane Smith</p>{Body}</article></body></html>";
+
+        Assert.Equal("Jane Smith", Converter.ExtractMainContent(html).Author);
+    }
+
     [Fact]
     public void Published_date_is_parsed()
     {

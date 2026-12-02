@@ -64,28 +64,41 @@ internal static class MetadataExtractor
             Tag(meta, "application-name"),
             Tag(meta, "twitter:site")?.TrimStart('@'));
 
+        // The second-level domain name ("wikipedia" for en.wikipedia.org), to recognize a site
+        // suffix on the title when the page does not name its site.
+        var siteHost = (meta.BaseUrl ?? AbsoluteUri(meta.Url, null))?.Host;
+        var domainLabel = siteHost is null ? null : DomainLabel(siteHost);
+
         // Titles from og:title, twitter:title and JSON-LD are usually just the headline, so only a
-        // part that names the site is trimmed from them. The <title> element usually carries a
-        // " | Site" suffix, so there a short trailing part is trimmed too.
-        var headline = First(
-            Tag(meta, "og:title"),
-            Tag(meta, "twitter:title"),
-            StringAt(article, "headline"),
-            StringAt(article, "name"),
-            Tag(meta, "title"));
+        // part naming the site is trimmed from them. The <title> element usually carries a
+        // " | Site" suffix, so there a short trailing part is trimmed too. A "title" that is only
+        // the brand (og:title = site name) is not a title.
+        var headline = new[]
+            {
+                Tag(meta, "og:title"), Tag(meta, "twitter:title"), StringAt(article, "headline"),
+                StringAt(article, "name"), Tag(meta, "title"),
+            }
+            .Select(t => First(t))
+            .FirstOrDefault(t => t is not null && !IsBrand(t, meta.SiteName, domainLabel));
+        var h1Text = First(document.QuerySelector("h1")?.TextContent) is { } h ? DomUtil.CollapseWhitespace(h) : null;
         if (headline is not null)
         {
-            meta.Title = CleanTitle(DomUtil.CollapseWhitespace(headline), meta.SiteName, trimShortSuffix: false);
+            meta.Title = CleanTitle(DomUtil.CollapseWhitespace(headline), meta.SiteName, trimShortSuffix: false, domainLabel, h1Text);
         }
-        else if (First(document.Title) is { } documentTitle)
+        else if (First(document.Title) is { } documentTitle && !IsBrand(documentTitle, meta.SiteName, domainLabel))
         {
-            meta.Title = CleanTitle(DomUtil.CollapseWhitespace(documentTitle), meta.SiteName, trimShortSuffix: true);
+            meta.Title = CleanTitle(DomUtil.CollapseWhitespace(documentTitle), meta.SiteName, trimShortSuffix: true, domainLabel, h1Text);
         }
-        else if (First(document.QuerySelector("h1")?.TextContent) is { } h1)
+        else if (h1Text is not null)
         {
-            meta.Title = DomUtil.CollapseWhitespace(h1);
+            meta.Title = h1Text;
         }
 
+        // A home or listing page's title is often just the brand, and that is still its title.
+        meta.Title ??= First(Tag(meta, "og:title"), document.Title) is { } brand ? DomUtil.CollapseWhitespace(brand) : null;
+
+        // Visible bylines rank above social handles: "@gruber" is an account, not a name.
+        var handle = Tag(meta, "twitter:creator");
         meta.Author = CleanAuthor(First(
             NotUrl(Tag(meta, "author")),
             NotUrl(Tag(meta, "article:author")),
@@ -94,10 +107,12 @@ internal static class MetadataExtractor
             Tag(meta, "parsely-author"),
             Tag(meta, "dc.creator"),
             Tag(meta, "citation_author"),
-            Tag(meta, "twitter:creator"),
             document.QuerySelector("[rel=author]")?.TextContent,
             ShortText(document.QuerySelector("[itemprop=author]")),
-            ShortText(document.QuerySelector(".byline, .author, .post-author, [class*=byline]"))));
+            ShortText(document.QuerySelector(".byline, .author, .post-author, [class*=byline]")),
+            BylineNearHeading(document),
+            handle is not null && !handle.StartsWith("@", StringComparison.Ordinal) ? handle : null,
+            handle));
 
         meta.Description = First(
             Tag(meta, "og:description"),
@@ -115,7 +130,8 @@ internal static class MetadataExtractor
             Tag(meta, "dc.date"),
             Tag(meta, "citation_publication_date"),
             document.QuerySelector("[itemprop=datePublished]")?.GetAttribute("content"),
-            document.QuerySelector("time[datetime]")?.GetAttribute("datetime"));
+            TimeNearHeading(document),
+            DateTextNearHeading(document));
         meta.PublishedDate = ParseDate(meta.Published);
 
         meta.Language = NormalizeLanguage(First(
@@ -381,6 +397,138 @@ internal static class MetadataExtractor
         return text.Length is > 0 and <= 80 ? text : null;
     }
 
+    private static string DomainLabel(string host)
+    {
+        var parts = host.ToLowerInvariant().Split('.');
+        // example.co.uk -> example; en.wikipedia.org -> wikipedia
+        if (parts.Length >= 3 && parts[parts.Length - 2].Length <= 3 && parts[parts.Length - 1].Length == 2)
+        {
+            return parts[parts.Length - 3];
+        }
+
+        return parts.Length >= 2 ? parts[parts.Length - 2] : parts[0];
+    }
+
+    private static bool IsBrand(string title, string? siteName, string? domainLabel)
+    {
+        var text = Comparable(title);
+        return text.Length > 0 &&
+               ((siteName is not null && text == Comparable(siteName)) ||
+                (domainLabel is not null && text == Comparable(domainLabel)));
+    }
+
+    private static string Comparable(string text) =>
+        new string(text.ToLowerInvariant().Where(char.IsLetterOrDigit).ToArray());
+
+    // The <time> nearest after the article's <h1>, rather than the first in the document, which
+    // can belong to a sidebar of other posts.
+    private static string? TimeNearHeading(IDocument document)
+    {
+        var h1 = document.QuerySelector("article h1, main h1, h1");
+        var times = document.QuerySelectorAll("time[datetime]").ToList();
+        if (times.Count == 0)
+        {
+            return null;
+        }
+
+        if (h1 is not null)
+        {
+            var scope = h1.Closest("article, main, [role=main]") ?? h1.ParentElement;
+            var near = times.FirstOrDefault(t => scope is not null && scope.Contains(t) &&
+                                                 (h1.CompareDocumentPosition(t) & DocumentPositions.Following) != 0);
+            if (near is not null)
+            {
+                return near.GetAttribute("datetime");
+            }
+        }
+
+        return times[0].GetAttribute("datetime");
+    }
+
+    private static readonly System.Text.RegularExpressions.Regex DateInText = new(
+        @"\b(?:\d{1,2}(?:st|nd|rd|th)?\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?,?\s+\d{4}" +
+        @"|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?,?\s+\d{4}" +
+        @"|\d{4}-\d{2}-\d{2})\b",
+        System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
+    // A date written as text in a short line within a few elements of the <h1>, before or after.
+    private static string? DateTextNearHeading(IDocument document)
+    {
+        foreach (var line in LinesNearHeading(document))
+        {
+            var match = DateInText.Match(line);
+            if (match.Success &&
+                DateTimeOffset.TryParse(System.Text.RegularExpressions.Regex.Replace(match.Value, @"(\d)(st|nd|rd|th)", "$1"),
+                    CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var date))
+            {
+                return date.ToString("yyyy-MM-dd'T'HH:mm:ss'+00:00'", CultureInfo.InvariantCulture);
+            }
+        }
+
+        return null;
+    }
+
+    // "By Jane Smith" in a short line near the <h1>.
+    private static string? BylineNearHeading(IDocument document)
+    {
+        foreach (var line in LinesNearHeading(document))
+        {
+            var match = System.Text.RegularExpressions.Regex.Match(line, @"^\s*(?:written\s+)?by\s+(.+?)\s*(?:[|\u00b7\u2022]|\bon\b\s+\w+\s+\d|$)",
+                System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            if (match.Success && DomUtil.CountWords(match.Groups[1].Value) <= 16)
+            {
+                var name = DateInText.Replace(match.Groups[1].Value, "").Trim().TrimEnd(',', '-', '\u2014', '\u2013').Trim();
+                if (name.Length > 0)
+                {
+                    return name;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    // The text of short elements just before and after the article's <h1>: up to three siblings
+    // each way, at the heading's level and its parent's.
+    private static IEnumerable<string> LinesNearHeading(IDocument document)
+    {
+        var h1 = document.QuerySelector("article h1, main h1, h1");
+        if (h1 is null)
+        {
+            yield break;
+        }
+
+        foreach (var anchor in new[] { h1, h1.ParentElement })
+        {
+            if (anchor is null || anchor.LocalName is "body" or "main" or "article")
+            {
+                continue;
+            }
+
+            var after = anchor.NextElementSibling;
+            var before = anchor.PreviousElementSibling;
+            for (var i = 0; i < 3; i++)
+            {
+                foreach (var element in new[] { after, before })
+                {
+                    if (element is null)
+                    {
+                        continue;
+                    }
+
+                    var text = DomUtil.CollapseWhitespace(element.TextContent);
+                    if (text.Length > 0 && DomUtil.CountWords(text) <= 30)
+                    {
+                        yield return text;
+                    }
+                }
+
+                after = after?.NextElementSibling;
+                before = before?.PreviousElementSibling;
+            }
+        }
+    }
+
     private static string? CleanAuthor(string? author)
     {
         if (author is null)
@@ -389,6 +537,8 @@ internal static class MetadataExtractor
         }
 
         author = DomUtil.CollapseWhitespace(author);
+        // "Dr Jane Smith - https://blog.example.com/": the name, not the link.
+        author = System.Text.RegularExpressions.Regex.Replace(author, @"\s*[-\u2013\u2014|,]?\s*https?://\S+", "").Trim();
         foreach (var prefix in new[] { "written by ", "posted by ", "by " })
         {
             if (author.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
@@ -403,7 +553,10 @@ internal static class MetadataExtractor
 
     // "Article Title | Site Name" becomes "Article Title". The site part is recognized by matching
     // the site name, or, failing that, by being much shorter than the rest.
-    internal static string CleanTitle(string title, string? siteName, bool trimShortSuffix)
+    internal static string CleanTitle(string title, string? siteName, bool trimShortSuffix) =>
+        CleanTitle(title, siteName, trimShortSuffix, null, null);
+
+    internal static string CleanTitle(string title, string? siteName, bool trimShortSuffix, string? domainLabel, string? h1)
     {
         foreach (var separator in TitleSeparators)
         {
@@ -431,8 +584,17 @@ internal static class MetadataExtractor
                 }
             }
 
+            // A short trailing part naming the site's domain ("- Wikipedia", "| Figma Blog") is the
+            // site, even on a headline.
+            var afterWords = DomUtil.CountWords(after);
+            if (afterWords <= 3 && domainLabel is not null &&
+                Comparable(after).StartsWith(Comparable(domainLabel), StringComparison.Ordinal))
+            {
+                return before;
+            }
+
             // Without a known site name, only trim a short trailing part off a longer title.
-            if (trimShortSuffix && DomUtil.CountWords(after) <= 3 && DomUtil.CountWords(before) >= 3)
+            if (trimShortSuffix && afterWords <= 3 && DomUtil.CountWords(before) >= 3)
             {
                 return before;
             }
