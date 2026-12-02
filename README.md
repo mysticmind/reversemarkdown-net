@@ -1,4 +1,4 @@
-# <img src="https://raw.githubusercontent.com/mysticmind/reversemarkdown-net/master/assets/logo.png" alt="" width="40"> ReverseMarkdown
+# ![](https://raw.githubusercontent.com/mysticmind/reversemarkdown-net/master/assets/logo-48.png) ReverseMarkdown
 
 [![Build status](https://github.com/mysticmind/reversemarkdown-net/actions/workflows/ci.yaml/badge.svg)](https://github.com/mysticmind/reversemarkdown-net/actions/workflows/ci.yaml) [![NuGet Version](https://badgen.net/nuget/v/reversemarkdown)](https://www.nuget.org/packages/ReverseMarkdown/) [![Docs](https://img.shields.io/badge/docs-vitepress-brightgreen)](https://mysticmind.github.io/reversemarkdown-net/)
 
@@ -45,11 +45,9 @@ and up to date; Silver sponsors and above get their logo here and on NuGet.
 
 ReverseMarkdown is sponsored by [Byteful](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=reversemarkdown_net_github_sponsorship).
 
-<a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=reversemarkdown_net_github_sponsorship">
-  <img src="https://raw.githubusercontent.com/mysticmind/reversemarkdown-net/master/assets/sponsors/byteful.png" alt="Sponsor advertisement: Byteful, ethically sourced proxies, built in the UK. Use code REVERSEMD10 for 10% off." width="600">
-</a>
+[![Sponsor advertisement: Byteful, ethically sourced proxies, built in the UK. Use code REVERSEMD10 for 10% off.](https://raw.githubusercontent.com/mysticmind/reversemarkdown-net/master/assets/sponsors/byteful-728.png)](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=reversemarkdown_net_github_sponsorship)
 
-<sub>Sponsored. Claims in the banner are Byteful's own.</sub>
+*Sponsored. Claims in the banner are Byteful's own.*
 
 **Your logo here?** [Become a sponsor](https://github.com/sponsors/mysticmind).
 
