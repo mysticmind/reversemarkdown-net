@@ -16,33 +16,33 @@
     "title": true
   },
   "callouts--obsidian-publish-callouts": {
-    "f1": 0.863,
+    "f1": 0.925,
     "precision": 1,
-    "recall": 0.759,
+    "recall": 0.861,
     "title": true
   },
   "code-blocks--chroma-linenums": {
-    "f1": 0.913,
-    "precision": 0.84,
+    "f1": 1,
+    "precision": 1,
     "recall": 1,
     "title": true
   },
   "code-blocks--hexo-br": {
-    "f1": 0.881,
-    "precision": 0.911,
-    "recall": 0.854,
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
     "title": true
   },
   "codeblocks--chatgpt-codemirror": {
-    "f1": 0.795,
-    "precision": 0.868,
-    "recall": 0.733,
+    "f1": 0.967,
+    "precision": 0.938,
+    "recall": 1,
     "title": false
   },
   "codeblocks--chroma-inline-linenums": {
-    "f1": 0.819,
-    "precision": 0.773,
-    "recall": 0.872,
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
     "title": true
   },
   "codeblocks--chroma-line-spans": {
@@ -53,14 +53,14 @@
   },
   "codeblocks--code-pre-nesting": {
     "f1": 0.987,
-    "precision": 1,
-    "recall": 0.976,
+    "precision": 0.976,
+    "recall": 1,
     "title": true
   },
   "codeblocks--flex-row-gutter": {
-    "f1": 0.789,
-    "precision": 0.789,
-    "recall": 0.789,
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
     "title": true
   },
   "codeblocks--highlight-table": {
@@ -82,48 +82,48 @@
     "title": true
   },
   "codeblocks--pygments-lineno": {
-    "f1": 0.846,
-    "precision": 0.815,
-    "recall": 0.88,
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
     "title": true
   },
   "codeblocks--react-syntax-highlighter-linenums": {
-    "f1": 0.66,
-    "precision": 0.804,
-    "recall": 0.561,
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
     "title": true
   },
   "codeblocks--rehype-pretty-code": {
-    "f1": 0.996,
+    "f1": 1,
     "precision": 1,
-    "recall": 0.992,
+    "recall": 1,
     "author": true,
     "title": true
   },
   "codeblocks--rehype-pretty-copy": {
-    "f1": 0.996,
+    "f1": 1,
     "precision": 1,
-    "recall": 0.993,
+    "recall": 1,
     "author": true,
     "title": true
   },
   "codeblocks--rockthejvm.com-articles-kotlin-101-type-classes": {
-    "f1": 0.886,
-    "precision": 0.996,
-    "recall": 0.799,
+    "f1": 0.899,
+    "precision": 1,
+    "recall": 0.817,
     "author": true,
     "published": true,
     "title": true
   },
   "codeblocks--rouge-linenums": {
-    "f1": 0.919,
-    "precision": 0.868,
-    "recall": 0.979,
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
     "title": true
   },
   "codeblocks--stripe": {
-    "f1": 0.909,
-    "precision": 0.834,
+    "f1": 0.996,
+    "precision": 0.994,
     "recall": 1,
     "title": true
   },
@@ -871,8 +871,8 @@
     "title": false
   },
   "general--x.com-article-2026-02-13": {
-    "f1": 0.995,
-    "precision": 0.991,
+    "f1": 0.996,
+    "precision": 0.994,
     "recall": 1,
     "author": false,
     "published": true,
@@ -1017,9 +1017,9 @@
     "title": true
   },
   "issues--159-lean-verso-code-blocks": {
-    "f1": 0.982,
-    "precision": 0.991,
-    "recall": 0.974,
+    "f1": 0.995,
+    "precision": 1,
+    "recall": 0.991,
     "title": true
   },
   "issues--159-lean-verso-empty-line-preserved": {
@@ -1029,9 +1029,9 @@
     "title": true
   },
   "issues--159-lean-verso-grouped-blocks": {
-    "f1": 0.934,
-    "precision": 0.919,
-    "recall": 0.952,
+    "f1": 0.953,
+    "precision": 0.921,
+    "recall": 0.988,
     "title": true
   },
   "issues--159-lean-verso-missing-section-gap": {
@@ -1054,9 +1054,9 @@
     "title": true
   },
   "issues--167-partial-selector-inside-code": {
-    "f1": 0.954,
-    "precision": 0.976,
-    "recall": 0.933,
+    "f1": 0.988,
+    "precision": 1,
+    "recall": 0.978,
     "title": true
   },
   "issues--168-links-inside-inline-code": {
@@ -1130,8 +1130,8 @@
   },
   "issues--280-texinfo-footnotes": {
     "f1": 0.963,
-    "precision": 0.984,
-    "recall": 0.944,
+    "precision": 0.987,
+    "recall": 0.941,
     "title": true
   },
   "issues--284-table-cell-header-scoring": {
