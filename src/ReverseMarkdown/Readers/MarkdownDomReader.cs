@@ -144,10 +144,17 @@ namespace ReverseMarkdown.Readers
             }
         }
 
-        public MarkdownDocument Read(IElement root)
+        public MarkdownDocument Read(IElement root) => Read(root, forceMarkdownInline: false);
+
+        /// <summary>
+        /// Reads <paramref name="root"/>'s children into a new document. With
+        /// <paramref name="forceMarkdownInline"/>, inline elements are written as Markdown even in the
+        /// flavors that otherwise keep them as raw HTML (see <see cref="Config.CommonMarkUseHtmlInlineTags"/>).
+        /// </summary>
+        public MarkdownDocument Read(IElement root, bool forceMarkdownInline)
         {
             var document = new MarkdownDocument();
-            var ctx = new ReaderContext(this, document, _config);
+            var ctx = new ReaderContext(this, document, _config) { ForceMarkdownInline = forceMarkdownInline };
             // Read the root's children directly; the root (e.g. <body>) is a structural
             // wrapper, not subject to UnknownTags handling.
             ctx.ReadChildren(root);

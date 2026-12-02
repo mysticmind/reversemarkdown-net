@@ -175,7 +175,21 @@ namespace ReverseMarkdown {
             return Parse(html, collectMetadata: true, alreadyPreprocessed: false);
         }
 
-        private MarkdownDocument Parse(string html, bool collectMetadata, bool alreadyPreprocessed)
+        /// <summary>
+        /// Parse HTML into a <see cref="MarkdownDocument"/>, as <see cref="Parse(string)"/> does, with
+        /// per-call <paramref name="options"/> that leave <see cref="Config"/> untouched.
+        /// </summary>
+        public virtual MarkdownDocument Parse(string html, ParseOptions options)
+        {
+            if (options is null)
+            {
+                throw new ArgumentNullException(nameof(options));
+            }
+
+            return Parse(html, collectMetadata: true, alreadyPreprocessed: false, options.MarkdownInline);
+        }
+
+        private MarkdownDocument Parse(string html, bool collectMetadata, bool alreadyPreprocessed, bool markdownInline = false)
         {
             html = html.ReplaceLineEndings("\n");
             if (!alreadyPreprocessed)
@@ -203,7 +217,7 @@ namespace ReverseMarkdown {
 
             var body = document.Body!;
             ApplyHtmlFilters(body);
-            var markdownDocument = _markdownDomReader.Read(body);
+            var markdownDocument = _markdownDomReader.Read(body, markdownInline);
             if (collectMetadata)
             {
                 CollectMetadata(document, markdownDocument);
