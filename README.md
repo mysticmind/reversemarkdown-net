@@ -110,6 +110,16 @@ The full guide lives at **[mysticmind.github.io/reversemarkdown-net](https://mys
 - [Extending (custom readers, recipes)](https://mysticmind.github.io/reversemarkdown-net/extending)
 - [Migrating from v5](https://mysticmind.github.io/reversemarkdown-net/migration)
 
+## Sponsors
+
+ReverseMarkdown is built and maintained in my spare time. If your company relies on it,
+[sponsoring](https://github.com/sponsors/mysticmind) keeps it fast, correct, and up to date.
+Silver sponsors and above can choose to have their logo here and on the
+[NuGet package page](https://www.nuget.org/packages/ReverseMarkdown/); Gold and Platinum sponsors are
+also featured on the [docs site](https://mysticmind.github.io/reversemarkdown-net/).
+
+**Your logo here?** [Become a sponsor](https://github.com/sponsors/mysticmind).
+
 ## Acknowledgements
 
 This library's initial implementation ideas from the Ruby based Html to Markdown converter [xijo/reverse_markdown](https://github.com/xijo/reverse_markdown).

@@ -45,3 +45,15 @@ features:
     link: /guide/supported-frameworks#trimming-and-native-aot
     linkText: How it works
 ---
+
+<div class="vp-doc" style="max-width: 1152px; margin: 48px auto 0; padding: 0 24px; text-align: center;">
+
+## Sponsors
+
+ReverseMarkdown is built and maintained in my spare time. If your company relies on it,
+[sponsoring on GitHub](https://github.com/sponsors/mysticmind) keeps it fast, correct, and up to date.
+Gold and Platinum sponsors are featured right here.
+
+[Become a sponsor](https://github.com/sponsors/mysticmind)
+
+</div>
