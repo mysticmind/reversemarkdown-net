@@ -53,23 +53,10 @@ cleaning up real-world HTML before it converts.
 - **Seven output flavors**: Default, GitHub, CommonMark, Slack, Telegram, MultiMarkdown and Pandoc.
 - **Spec-compliant**: CommonMark and GFM round-trip at 100% against cmark-gfm; MultiMarkdown and Pandoc verified against pandoc.
 - **[HTML preprocessing](https://mysticmind.github.io/reversemarkdown-net/preprocessing)**: a chainable pipeline of 23 helpers to clean up markup before it converts.
+- **Fast**: roughly 2–2.6× faster than v5 with about 2.7× less memory. See the [Performance guide](https://mysticmind.github.io/reversemarkdown-net/guide/performance).
 - **Extensible**: custom readers, tag aliases, and a `Parse`/`Render` Markdown DOM.
 - **[Streaming output](https://mysticmind.github.io/reversemarkdown-net/guide/getting-started#writing-to-a-textwriter)**: write straight to a `TextWriter`, sync or async.
 - **Broad support**: `netstandard2.0` to `net10.0`; [trimming and Native AOT ready](https://mysticmind.github.io/reversemarkdown-net/guide/supported-frameworks#trimming-and-native-aot).
-
-## Performance
-
-v6 is roughly **2–2.6× faster** than v5 and allocates about **2.7× less memory**
-(BenchmarkDotNet, .NET 9.0, Apple M1; lower is better):
-
-| Fixture         | Mean time v5 → v6                  | Allocated v5 → v6            |
-| --------------- | ---------------------------------- | --------------------------- |
-| 1000 paragraphs | 13.7 → **5.2 ms** (2.6× faster)    | 21 → **7 MB** (2.8× less)   |
-| 10k paragraphs  | 119.1 → **63.1 ms** (1.9× faster)  | 183 → **67 MB** (2.7× less) |
-| huge.html       | 540.6 → **244.3 ms** (2.2× faster) | 779 → **288 MB** (2.7× less)|
-
-See the [Performance guide](https://mysticmind.github.io/reversemarkdown-net/guide/performance) for the
-chart, details, and how to reproduce the benchmark.
 
 ## Sponsors
 
