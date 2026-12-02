@@ -146,6 +146,7 @@ internal static class MainContentExtractor
         // Before anything is removed: MathJax keeps its TeX in scripts, KaTeX hides its MathML.
         MathStandardizer.Apply(document);
         FootnoteStandardizer.Apply(document);
+        CodeStandardizer.Apply(document);
 
         foreach (var element in document.QuerySelectorAll(Patterns.AlwaysRemove).ToList())
         {
@@ -794,7 +795,7 @@ internal static class MainContentExtractor
     {
         foreach (var div in content.QuerySelectorAll("div").Reverse().ToList())
         {
-            if (div.ParentElement is null)
+            if (div.ParentElement is null || DomUtil.IsInsideCode(div))
             {
                 continue;
             }
@@ -851,7 +852,7 @@ internal static class MainContentExtractor
     {
         foreach (var element in content.QuerySelectorAll("div, section, p, span, ul, ol, li, header, footer, figure, blockquote").ToList())
         {
-            if (content.Contains(element) &&
+            if (content.Contains(element) && !DomUtil.IsInsideCode(element) &&
                 DomUtil.CollapseWhitespace(element.TextContent).Length == 0 &&
                 element.QuerySelector(Patterns.MediaOrStructure + ", br, hr") is null)
             {
