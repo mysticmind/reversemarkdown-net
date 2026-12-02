@@ -1,0 +1,1171 @@
+{
+  "author-contact-block": {
+    "f1": 0.973,
+    "precision": 0.948,
+    "recall": 1,
+    "author": true,
+    "published": false,
+    "title": true
+  },
+  "author-share-widget": {
+    "f1": 0.997,
+    "precision": 0.996,
+    "recall": 1,
+    "author": true,
+    "published": true,
+    "title": true
+  },
+  "code-blocks--chroma-linenums": {
+    "f1": 0.913,
+    "precision": 0.84,
+    "recall": 1,
+    "title": true
+  },
+  "code-blocks--hexo-br": {
+    "f1": 0.881,
+    "precision": 0.911,
+    "recall": 0.854,
+    "title": true
+  },
+  "codeblocks--chroma-inline-linenums": {
+    "f1": 0.819,
+    "precision": 0.773,
+    "recall": 0.872,
+    "title": true
+  },
+  "codeblocks--chroma-line-spans": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "codeblocks--code-pre-nesting": {
+    "f1": 0.987,
+    "precision": 1,
+    "recall": 0.976,
+    "title": true
+  },
+  "codeblocks--flex-row-gutter": {
+    "f1": 0.789,
+    "precision": 0.789,
+    "recall": 0.789,
+    "title": true
+  },
+  "codeblocks--highlight-table": {
+    "f1": 0.978,
+    "precision": 1,
+    "recall": 0.958,
+    "title": true
+  },
+  "codeblocks--hljs-header": {
+    "f1": 0.987,
+    "precision": 0.976,
+    "recall": 1,
+    "title": true
+  },
+  "codeblocks--pygments-lineno": {
+    "f1": 0.846,
+    "precision": 0.815,
+    "recall": 0.88,
+    "title": true
+  },
+  "codeblocks--react-syntax-highlighter-linenums": {
+    "f1": 0.66,
+    "precision": 0.804,
+    "recall": 0.561,
+    "title": true
+  },
+  "codeblocks--rehype-pretty-code": {
+    "f1": 0.996,
+    "precision": 1,
+    "recall": 0.992,
+    "author": true,
+    "title": true
+  },
+  "codeblocks--rehype-pretty-copy": {
+    "f1": 0.996,
+    "precision": 1,
+    "recall": 0.993,
+    "author": true,
+    "title": true
+  },
+  "content-patterns--card-grid-stripped-headings": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "author": true,
+    "title": true
+  },
+  "content-patterns--code-block-boilerplate-and-trailing-section": {
+    "f1": 0.995,
+    "precision": 1,
+    "recall": 0.991,
+    "author": true,
+    "title": false
+  },
+  "content-patterns--content-list-with-internal-links": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "author": true,
+    "title": true
+  },
+  "content-patterns--heading-introduced-list": {
+    "f1": 0.988,
+    "precision": 1,
+    "recall": 0.977,
+    "title": true
+  },
+  "content-patterns--iso-date-and-read-time": {
+    "f1": 0.985,
+    "precision": 0.971,
+    "recall": 1,
+    "author": true,
+    "published": true,
+    "title": true
+  },
+  "content-patterns--leading-breadcrumb": {
+    "f1": 0.978,
+    "precision": 0.959,
+    "recall": 1,
+    "title": true
+  },
+  "content-patterns--live-blog-metadata": {
+    "f1": 0.91,
+    "precision": 0.836,
+    "recall": 1,
+    "title": true
+  },
+  "content-patterns--multi-image-row-midarticle": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "content-patterns--nested-list-after-colon": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "content-patterns--non-semantic-hero-header": {
+    "f1": 0.763,
+    "precision": 0.618,
+    "recall": 1,
+    "author": true,
+    "title": true
+  },
+  "content-patterns--social-counter-link": {
+    "f1": 0.993,
+    "precision": 0.987,
+    "recall": 1,
+    "author": true,
+    "title": true
+  },
+  "content-patterns--social-engagement-counter": {
+    "f1": 0.939,
+    "precision": 0.885,
+    "recall": 1,
+    "title": true
+  },
+  "content-patterns--table-of-contents": {
+    "f1": 0.996,
+    "precision": 1,
+    "recall": 0.994,
+    "author": true,
+    "title": true
+  },
+  "content-patterns--trailing-related-posts": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "content-patterns--trailing-subscribe-after-footnotes": {
+    "f1": 0.997,
+    "precision": 0.996,
+    "recall": 1,
+    "title": true
+  },
+  "custom-elements--swiper-carousel": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": false
+  },
+  "elements--base64-placeholder-removal": {
+    "f1": 0.948,
+    "precision": 0.948,
+    "recall": 0.948,
+    "title": true
+  },
+  "elements--bootstrap-alerts": {
+    "f1": 0.918,
+    "precision": 1,
+    "recall": 0.85,
+    "title": true
+  },
+  "elements--br-between-blocks": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "elements--complex-tables": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "author": true,
+    "title": true
+  },
+  "elements--data-table": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "elements--empty-p-br": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "elements--empty-table": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "elements--farsi-zwnj": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "author": true,
+    "title": true
+  },
+  "elements--figcaption-markup": {
+    "f1": 0.959,
+    "precision": 1,
+    "recall": 0.922,
+    "title": true
+  },
+  "elements--figure-content-wrapper": {
+    "f1": 0.906,
+    "precision": 1,
+    "recall": 0.829,
+    "title": true
+  },
+  "elements--hugo-admonitions": {
+    "f1": 0.956,
+    "precision": 1,
+    "recall": 0.917,
+    "title": true
+  },
+  "elements--image-dedup": {
+    "f1": 0.972,
+    "precision": 1,
+    "recall": 0.947,
+    "title": true
+  },
+  "elements--image-gallery": {
+    "f1": 0.903,
+    "precision": 0.962,
+    "recall": 0.852,
+    "title": true
+  },
+  "elements--javascript-links": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "elements--lightbox-image-dedup": {
+    "f1": 0.966,
+    "precision": 0.935,
+    "recall": 1,
+    "title": true
+  },
+  "elements--list-item-blocks": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "elements--nbsp-handling": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "elements--srcset-normalization": {
+    "f1": 0.962,
+    "precision": 1,
+    "recall": 0.929,
+    "title": true
+  },
+  "elements--svg-placeholder-lazy-image": {
+    "f1": 0.991,
+    "precision": 0.984,
+    "recall": 1,
+    "author": true,
+    "published": true,
+    "title": true
+  },
+  "elements--table-cell-breaks": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "elements--whitespace-newlines": {
+    "f1": 0.981,
+    "precision": 0.964,
+    "recall": 1,
+    "title": true
+  },
+  "extractor--bbcode-data": {
+    "f1": 0,
+    "precision": 0,
+    "recall": 0,
+    "author": false,
+    "published": true,
+    "title": false
+  },
+  "eyebrow--linked-category": {
+    "f1": 0.993,
+    "precision": 0.986,
+    "recall": 1,
+    "published": true,
+    "title": true
+  },
+  "eyebrow--paragraph-label": {
+    "f1": 0.995,
+    "precision": 0.991,
+    "recall": 1,
+    "published": true,
+    "title": true
+  },
+  "eyebrow--spans-category": {
+    "f1": 0.923,
+    "precision": 0.995,
+    "recall": 0.861,
+    "published": true,
+    "title": true
+  },
+  "eyebrow--wrapper-with-icon": {
+    "f1": 0.992,
+    "precision": 0.985,
+    "recall": 1,
+    "published": true,
+    "title": true
+  },
+  "footnotes--aside-ol-start": {
+    "f1": 0.779,
+    "precision": 1,
+    "recall": 0.639,
+    "title": true
+  },
+  "footnotes--bold-sup-trailing": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "footnotes--br-separated-named-anchors": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "footnotes--child-anchor-id": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "footnotes--easy-footnotes-wrapper": {
+    "f1": 0.997,
+    "precision": 0.994,
+    "recall": 1,
+    "title": true
+  },
+  "footnotes--external-labeled-section": {
+    "f1": 0.666,
+    "precision": 1,
+    "recall": 0.5,
+    "title": true
+  },
+  "footnotes--google-docs-ftnt": {
+    "f1": 0.996,
+    "precision": 0.993,
+    "recall": 1,
+    "title": true
+  },
+  "footnotes--heading-notes": {
+    "f1": 0.982,
+    "precision": 0.966,
+    "recall": 1,
+    "title": true
+  },
+  "footnotes--hidden-aside-data-definition": {
+    "f1": 0.65,
+    "precision": 1,
+    "recall": 0.483,
+    "title": true
+  },
+  "footnotes--hr-continuation": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "footnotes--hr-strong-numbered": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "footnotes--hr-sup-numbered": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "footnotes--labeled-section-ol": {
+    "f1": 0.764,
+    "precision": 1,
+    "recall": 0.619,
+    "title": true
+  },
+  "footnotes--latexml-body": {
+    "f1": 0.983,
+    "precision": 0.993,
+    "recall": 0.975,
+    "title": true
+  },
+  "footnotes--named-anchor": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "footnotes--nested-prose": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "footnotes--no-false-positive-equation-refs": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "footnotes--numeric-anchor-id": {
+    "f1": 0.994,
+    "precision": 0.99,
+    "recall": 1,
+    "title": true
+  },
+  "footnotes--orgmode-css-sidenotes": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "footnotes--p-class-footnote": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "footnotes--pulldown-cmark-footnote-definition": {
+    "f1": 0.977,
+    "precision": 0.955,
+    "recall": 1,
+    "title": false
+  },
+  "footnotes--sidenote-inline-with-list": {
+    "f1": 0.845,
+    "precision": 0.732,
+    "recall": 1,
+    "title": true
+  },
+  "footnotes--span-fnref-colon": {
+    "f1": 0.905,
+    "precision": 0.878,
+    "recall": 0.935,
+    "title": true
+  },
+  "footnotes--word-ftn-ftnref": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "footnotes--wp-block-footnotes": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "gated-content--cookie-consent": {
+    "f1": 0.91,
+    "precision": 0.988,
+    "recall": 0.844,
+    "author": true,
+    "title": true
+  },
+  "general--appendix-heading": {
+    "f1": 0.982,
+    "precision": 1,
+    "recall": 0.966,
+    "title": true
+  },
+  "general--back-nav-link": {
+    "f1": 0.993,
+    "precision": 0.987,
+    "recall": 1,
+    "published": false,
+    "title": true
+  },
+  "general--inline-comments-and-link-lists": {
+    "f1": 0.992,
+    "precision": 0.985,
+    "recall": 1,
+    "author": true,
+    "title": true
+  },
+  "general--multi-article-portfolio": {
+    "f1": 0.995,
+    "precision": 0.99,
+    "recall": 1,
+    "title": false
+  },
+  "general--react-streaming-ssr": {
+    "f1": 0.993,
+    "precision": 1,
+    "recall": 0.987,
+    "author": true,
+    "published": true,
+    "title": false
+  },
+  "general--short-page-comments-heading": {
+    "f1": 0.964,
+    "precision": 0.932,
+    "recall": 1,
+    "title": true
+  },
+  "general--svg-content-preservation": {
+    "f1": 0.865,
+    "precision": 0.813,
+    "recall": 0.925,
+    "author": true,
+    "title": true
+  },
+  "general--svg-external-css-fallback": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "author": true,
+    "title": true
+  },
+  "general--tailwind-hidden-blog-index": {
+    "f1": 0.865,
+    "precision": 1,
+    "recall": 0.763,
+    "published": false,
+    "title": true
+  },
+  "general--trailing-cta-newsletter": {
+    "f1": 0.96,
+    "precision": 0.924,
+    "recall": 1,
+    "author": true,
+    "title": true
+  },
+  "headings--footnote-references": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "headings--fragment-url-not-permalink": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "headings--inline-content": {
+    "f1": 0.981,
+    "precision": 0.968,
+    "recall": 0.996,
+    "title": true
+  },
+  "headings--permalink-title-match": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "headings--tailwind-arbitrary-values": {
+    "f1": 0.972,
+    "precision": 0.947,
+    "recall": 1,
+    "title": true
+  },
+  "headings--testid-article-header": {
+    "f1": 0.99,
+    "precision": 1,
+    "recall": 0.981,
+    "title": true
+  },
+  "hidden--empty-variant": {
+    "f1": 0.992,
+    "precision": 0.993,
+    "recall": 0.993,
+    "title": true
+  },
+  "hidden--nodes": {
+    "f1": 0.986,
+    "precision": 0.974,
+    "recall": 1,
+    "title": true
+  },
+  "hidden--visibility": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--106-menu-id": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--114-leading-hr": {
+    "f1": 0.966,
+    "precision": 0.936,
+    "recall": 1,
+    "published": false,
+    "title": true
+  },
+  "issues--131-category-links": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--132-hero-class": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--136-time-element": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "published": true,
+    "title": true
+  },
+  "issues--141-arxiv-equation-tables": {
+    "f1": 0.84,
+    "precision": 0.725,
+    "recall": 1,
+    "title": true
+  },
+  "issues--143-arxiv-cross-references": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--144-arxiv-footnote-marks": {
+    "f1": 0.88,
+    "precision": 0.786,
+    "recall": 1,
+    "title": true
+  },
+  "issues--167-partial-selector-inside-code": {
+    "f1": 0.954,
+    "precision": 0.976,
+    "recall": 0.933,
+    "title": true
+  },
+  "issues--168-links-inside-inline-code": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--169-svg-classname-crash": {
+    "f1": 0.994,
+    "precision": 0.988,
+    "recall": 1,
+    "title": true
+  },
+  "issues--196-og-title-brand-name": {
+    "f1": 0.91,
+    "precision": 0.835,
+    "recall": 1,
+    "author": true,
+    "title": false
+  },
+  "issues--217-writerside-docs": {
+    "f1": 0.772,
+    "precision": 0.639,
+    "recall": 0.975,
+    "title": false
+  },
+  "issues--218-footnote-wrapper-text-lost": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--221-nextjs-noscript-images": {
+    "f1": 0.904,
+    "precision": 1,
+    "recall": 0.826,
+    "title": true
+  },
+  "issues--227-noscript-lazy-images": {
+    "f1": 0.943,
+    "precision": 0.954,
+    "recall": 0.934,
+    "title": true
+  },
+  "issues--232-dismiss-in-hidden-content": {
+    "f1": 0.938,
+    "precision": 1,
+    "recall": 0.885,
+    "title": true
+  },
+  "issues--254-empty-video": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--284-table-cell-header-scoring": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--285-tag-like-title-escaping": {
+    "f1": 0.962,
+    "precision": 0.929,
+    "recall": 1,
+    "title": true
+  },
+  "issues--286-generic-alt-image-dedup": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--296-oreilly-noteref-footnotes": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--300-nested-layout-tables": {
+    "f1": 0.922,
+    "precision": 0.957,
+    "recall": 0.89,
+    "title": true
+  },
+  "issues--360-with-ad-content": {
+    "f1": 0.989,
+    "precision": 1,
+    "recall": 0.978,
+    "title": true
+  },
+  "issues--361-escaped-id": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--361-shadow-selector-stability": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--361-special-class-selectors": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--361-tailwind-ancestor": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--366-mixed-numbers": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--366-screen-reader-links": {
+    "f1": 0.893,
+    "precision": 0.964,
+    "recall": 0.833,
+    "title": true
+  },
+  "issues--374-explicit-image-sources": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--374-image-source": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--374-invalid-lazy-source": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--374-lazy-source-precedence": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--374-lazy-srcset-placeholder": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--374-unrelated-image-metadata": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--444-inline-related-term": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--445-comment-analysis": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--463-hashtag-title": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--464-french-punctuation-spacing": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--470-author-share-tokens-inside-code": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--473-code-line-breaks": {
+    "f1": 0.991,
+    "precision": 1,
+    "recall": 0.982,
+    "title": true
+  },
+  "issues--488-sphinx-cross-references": {
+    "f1": 0.986,
+    "precision": 0.974,
+    "recall": 1,
+    "title": true
+  },
+  "issues--footnote-id-with-quote": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--header-with-subtitle-p": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "author": true,
+    "published": true,
+    "title": true
+  },
+  "issues--header-wraps-content": {
+    "f1": 0.99,
+    "precision": 0.981,
+    "recall": 1,
+    "author": true,
+    "title": true
+  },
+  "issues--pascalcase-section-id-partial-match": {
+    "f1": 0.977,
+    "precision": 0.955,
+    "recall": 1,
+    "title": true
+  },
+  "issues--preferred-async-empty": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--react-streaming-ssr-colon-id": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "issues--sidebar-toggle-checkbox": {
+    "f1": 0.968,
+    "precision": 1,
+    "recall": 0.94,
+    "title": true
+  },
+  "issues--span-with-block-children-and-schema": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "author": true,
+    "published": true,
+    "title": true
+  },
+  "math--empty-elements": {
+    "f1": 0.959,
+    "precision": 1,
+    "recall": 0.922,
+    "title": true
+  },
+  "math--equation-table-mathml": {
+    "f1": 0.976,
+    "precision": 0.955,
+    "recall": 1,
+    "title": true
+  },
+  "math--katex-centraliser": {
+    "f1": 0.821,
+    "precision": 0.697,
+    "recall": 1,
+    "title": true
+  },
+  "math--mathjax-chtml-no-assistive": {
+    "f1": 0.867,
+    "precision": 0.899,
+    "recall": 0.838,
+    "title": true
+  },
+  "math--mathjax-svg": {
+    "f1": 0.857,
+    "precision": 0.955,
+    "recall": 0.778,
+    "title": true
+  },
+  "math--mathjax-tagged-equation": {
+    "f1": 0.957,
+    "precision": 1,
+    "recall": 0.918,
+    "title": true
+  },
+  "math--mathjax-tex-scripts": {
+    "f1": 0.644,
+    "precision": 1,
+    "recall": 0.475,
+    "title": true
+  },
+  "math--raw-latex": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "math--small-equation-image": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "math--temml": {
+    "f1": 0.808,
+    "precision": 0.879,
+    "recall": 0.748,
+    "title": true
+  },
+  "metadata--295-header-date-above-title": {
+    "f1": 0.959,
+    "precision": 0.922,
+    "recall": 1,
+    "published": false,
+    "title": true
+  },
+  "metadata--295-suggested-post-date": {
+    "f1": 0.972,
+    "precision": 0.947,
+    "recall": 1,
+    "published": false,
+    "title": true
+  },
+  "metadata--author-by-prefix-and-url": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "author": false,
+    "title": true
+  },
+  "metadata--date-adjacent-category-link": {
+    "f1": 0.99,
+    "precision": 0.982,
+    "recall": 1,
+    "published": true,
+    "title": true
+  },
+  "metadata--email-style-header-block": {
+    "f1": 0.971,
+    "precision": 0.944,
+    "recall": 1,
+    "title": true
+  },
+  "metadata--h1-sibling-byline": {
+    "f1": 0.94,
+    "precision": 0.887,
+    "recall": 1,
+    "author": false,
+    "published": false,
+    "title": true
+  },
+  "metadata--multi-script-values": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "author": true,
+    "published": true,
+    "title": true
+  },
+  "metadata--placeholder-author-and-duplicate-published": {
+    "f1": 0.991,
+    "precision": 0.982,
+    "recall": 1,
+    "published": true,
+    "title": true
+  },
+  "metadata--placeholder-values": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "published": true,
+    "title": true
+  },
+  "metadata--rel-author-in-bio-container": {
+    "f1": 0.817,
+    "precision": 0.691,
+    "recall": 1,
+    "author": true,
+    "published": false,
+    "title": true
+  },
+  "related--inline-related-stories-block": {
+    "f1": 0.984,
+    "precision": 0.969,
+    "recall": 1,
+    "author": true,
+    "title": true
+  },
+  "scoring--related-posts-byline": {
+    "f1": 0.983,
+    "precision": 0.967,
+    "recall": 1,
+    "author": true,
+    "published": true,
+    "title": true
+  },
+  "scoring--table-with-links": {
+    "f1": 0.993,
+    "precision": 1,
+    "recall": 0.987,
+    "title": true
+  },
+  "security--markdown-image-escaping": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "security--math-literal-text": {
+    "f1": 0.923,
+    "precision": 0.889,
+    "recall": 0.96,
+    "title": true
+  },
+  "selectors--data-date-content": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "published": true,
+    "title": true
+  },
+  "selectors--logo-substring-wrapper": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "author": true,
+    "title": true
+  },
+  "small-images--svg-icon-viewbox": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "standardize--span-data-as-paragraph": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "table-layout--blogger-two-column": {
+    "f1": 0.978,
+    "precision": 0.958,
+    "recall": 1,
+    "published": false,
+    "title": true
+  },
+  "table-layout--peripheral-tables": {
+    "f1": 0.998,
+    "precision": 1,
+    "recall": 0.997,
+    "title": true
+  },
+  "table-layout--single-column": {
+    "f1": 1,
+    "precision": 1,
+    "recall": 1,
+    "title": true
+  },
+  "thin-section-before-see-also": {
+    "f1": 0.99,
+    "precision": 0.981,
+    "recall": 1,
+    "title": true
+  }
+}
