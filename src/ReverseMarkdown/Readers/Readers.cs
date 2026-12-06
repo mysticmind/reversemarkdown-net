@@ -469,15 +469,14 @@ namespace ReverseMarkdown.Readers
         }
     }
 
-    /// <summary>Inline code reader for <c>code</c> (or inline math when class contains "math").</summary>
+    /// <summary>Inline code reader for <c>code</c> (or inline math when it has the class "math").</summary>
     public sealed class CodeReader : IMdReader
     {
         public void Read(IElement element, ReaderContext ctx)
         {
-            var cls = element.GetAttribute("class") ?? string.Empty;
-            if (cls.Contains("math"))
+            if (MathHelper.IsMath(element))
             {
-                ctx.Emit(MathHelper.Build(element, cls));
+                ctx.Emit(MathHelper.Build(element));
                 return;
             }
 
@@ -490,10 +489,9 @@ namespace ReverseMarkdown.Readers
     {
         public void Read(IElement element, ReaderContext ctx)
         {
-            var cls = element.GetAttribute("class") ?? string.Empty;
-            if (cls.Contains("math"))
+            if (MathHelper.IsMath(element))
             {
-                ctx.Emit(MathHelper.Build(element, cls));
+                ctx.Emit(MathHelper.Build(element));
                 return;
             }
 
@@ -1133,9 +1131,13 @@ namespace ReverseMarkdown.Readers
     /// <summary>Builds <see cref="MdMath"/> from a math element, stripping any TeX delimiters.</summary>
     internal static class MathHelper
     {
-        public static MdMath Build(IElement element, string cls)
+        // Pandoc's convention: class "math" plus "inline" or "display". Whole class names only, so
+        // KaTeX's "katex-mathml" wrapper or a "mathematics" section is not taken for math.
+        public static bool IsMath(IElement element) => element.ClassList.Contains("math");
+
+        public static MdMath Build(IElement element)
         {
-            var display = cls.Contains("display");
+            var display = element.ClassList.Contains("display");
             return new MdMath(StripDelimiters(element.TextContent.Trim()), display)
             {
                 SourceTag = element.LocalName,

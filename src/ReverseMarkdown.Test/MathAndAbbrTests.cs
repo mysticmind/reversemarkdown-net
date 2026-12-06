@@ -33,6 +33,25 @@ namespace ReverseMarkdown.Test
             Assert.Equal(expected, Render("<p><span class=\"math display\">\\[a^2\\]</span></p>", flavor));
         }
 
+        // "math" must be a whole class name: KaTeX wraps its MathML copy in "katex-mathml",
+        // and classes such as "mathematics" or "math-note" are not math elements.
+        [Theory]
+        // A classed span is a Pandoc bracketed span, not math.
+        [InlineData("<p>x <span class=\"katex-mathml\">a</span> y</p>", "x [a]{.katex-mathml} y")]
+        [InlineData("<p>x <span class=\"mathematics\">a</span> y</p>", "x [a]{.mathematics} y")]
+        [InlineData("<p>x <code class=\"math-note\">a</code> y</p>", "x `a` y")]
+        public void Class_merely_containing_math_is_not_math(string html, string expected)
+        {
+            Assert.Equal(expected, Render(html, Config.MarkdownFlavor.Pandoc));
+        }
+
+        // Likewise "display" must be a whole class name to make math display math.
+        [Fact]
+        public void Display_must_be_a_whole_class_name()
+        {
+            Assert.Equal("x $a$ y", Render("<p>x <span class=\"math inline displayed-later\">a</span> y</p>", Config.MarkdownFlavor.Pandoc));
+        }
+
         [Fact]
         public void Math_in_code_element_is_detected()
         {
