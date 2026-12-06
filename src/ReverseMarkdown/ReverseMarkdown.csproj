@@ -47,4 +47,8 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.300" PrivateAssets="all" />
   </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="ReverseMarkdown.Test" />
+  </ItemGroup>
+
 </Project>
