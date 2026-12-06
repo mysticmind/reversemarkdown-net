@@ -3,7 +3,9 @@
 [![Build status](https://github.com/mysticmind/reversemarkdown-net/actions/workflows/ci.yaml/badge.svg)](https://github.com/mysticmind/reversemarkdown-net/actions/workflows/ci.yaml) [![NuGet Version](https://badgen.net/nuget/v/reversemarkdown)](https://www.nuget.org/packages/ReverseMarkdown/) [![Docs](https://img.shields.io/badge/docs-vitepress-brightgreen)](https://mysticmind.github.io/reversemarkdown-net/)
 
 Fast, spec-compliant HTML to Markdown converter for .NET, built on AngleSharp's HTML5 parser, with
-seven output flavors and a preprocessing pipeline for real-world HTML. Its companion package,
+seven output flavors and a preprocessing pipeline for real-world HTML. It is
+[trimming and Native AOT ready](https://mysticmind.github.io/reversemarkdown-net/guide/supported-frameworks#trimming-and-native-aot).
+Its companion package,
 **ReverseMarkdown.Readability**, extracts just the article from a web page, like Firefox Reader View.
 
 📖 [Documentation](https://mysticmind.github.io/reversemarkdown-net/) · Using v5? See the [v5 docs](https://github.com/mysticmind/reversemarkdown-net/blob/5.x/README.md).
