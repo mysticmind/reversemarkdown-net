@@ -14,6 +14,8 @@ env:
 jobs:
   job:
     strategy:
+      # Run every platform to completion, but let any failure fail the workflow.
+      fail-fast: false
       matrix:
         include:
           - os: ubuntu-latest
@@ -23,7 +25,6 @@ jobs:
           #- os: macos-latest
           #  artifact-name: Darwin
     runs-on: ${{ matrix.os }}
-    continue-on-error: true
     steps:
       - name: checkout repo
         uses: actions/checkout@v5
