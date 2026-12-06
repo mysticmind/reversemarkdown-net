@@ -139,6 +139,31 @@ public class ExtractMainContentTests
     }
 
     [Fact]
+    public void Output_uses_one_line_ending_throughout()
+    {
+        // Code blocks are rebuilt line by line; with CRLF output (the Windows default) no bare LF
+        // may slip through from that or any other step.
+        var crlf = new Converter(new Config
+        {
+            Flavor = Config.MarkdownFlavor.GitHub,
+            Formatting = { OutputLineEnding = "\r\n" },
+        });
+        const string html = """
+            <html><body><article><p>This paragraph is here so that the article has enough ordinary prose to be chosen as the main content.</p>
+            <pre><code class="language-js">if (x) {
+                run();
+            }</code></pre>
+            <p>Then a footnote<sup><a href="#footnote-1">1</a></sup>.</p>
+            <div class="footnotes"><div><sup id="footnote-1">1</sup><p>The note.</p></div></div></article></body></html>
+            """;
+
+        var markdown = crlf.ExtractMainContent(html).Markdown;
+
+        Assert.Contains("\r\n", markdown);
+        Assert.DoesNotMatch("(?<!\r)\n", markdown);
+    }
+
+    [Fact]
     public void Diagnostics_are_null_by_default()
     {
         Assert.Null(Converter.ExtractMainContent(Article).Diagnostics);

@@ -7,8 +7,9 @@ public class FootnoteTests
     private const string Filler =
         "<p>This paragraph is here so that the article has enough ordinary prose to be chosen as the main content of the page.</p>";
 
+    // The converter writes Environment.NewLine (CRLF on Windows); expectations use "\n".
     private static string Extract(string body, string after = "") =>
-        GitHub.ExtractMainContent($"<html><body><article>{Filler}{body}</article>{after}</body></html>").Markdown;
+        GitHub.ExtractMainContent($"<html><body><article>{Filler}{body}</article>{after}</body></html>").Markdown.ReplaceLineEndings("\n");
 
     [Fact]
     public void Data_definition_points_at_a_hidden_note()

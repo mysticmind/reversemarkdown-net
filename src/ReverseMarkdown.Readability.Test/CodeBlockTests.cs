@@ -7,8 +7,9 @@ public class CodeBlockTests
     private const string Filler =
         "<p>This paragraph is here so that the article has enough ordinary prose to be chosen as the main content of the page.</p>";
 
+    // The converter writes Environment.NewLine (CRLF on Windows); expectations use "\n".
     private static string Extract(string body) =>
-        GitHub.ExtractMainContent($"<html><body><article>{Filler}{body}<p>And the article continues after the code.</p></article></body></html>").Markdown;
+        GitHub.ExtractMainContent($"<html><body><article>{Filler}{body}<p>And the article continues after the code.</p></article></body></html>").Markdown.ReplaceLineEndings("\n");
 
     [Fact]
     public void Line_number_spans_are_dropped()

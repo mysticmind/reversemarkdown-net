@@ -7,8 +7,9 @@ public class MathTests
     private const string Filler =
         "<p>This paragraph is here so that the article has enough ordinary prose to be chosen as the main content of the page.</p>";
 
+    // The converter writes Environment.NewLine (CRLF on Windows); expectations use "\n".
     private static string Extract(string body) =>
-        GitHub.ExtractMainContent($"<html><body><article>{Filler}{body}</article></body></html>").Markdown;
+        GitHub.ExtractMainContent($"<html><body><article>{Filler}{body}</article></body></html>").Markdown.ReplaceLineEndings("\n");
 
     [Fact]
     public void Katex_uses_the_tex_annotation_once()
