@@ -26,6 +26,9 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ReverseMarkdown.Readability\ReverseMarkdown.Readability.csproj" />
+    <!-- The documentation samples are asserted here, so the outputs shown in the docs cannot
+         drift from what the code actually produces. -->
+    <ProjectReference Include="..\..\samples\ReverseMarkdown.Readability.Samples\ReverseMarkdown.Readability.Samples.csproj" />
   </ItemGroup>
 
   <!-- The fixture corpus is read from the source folder (see FixtureTests), so expected files can

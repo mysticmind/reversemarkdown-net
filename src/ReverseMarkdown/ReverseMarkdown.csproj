@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Description>ReverseMarkdown is a Html to Markdown converter library in c#</Description>
+    <Description>Fast, spec-compliant HTML to Markdown converter for .NET, with seven output flavors (Default, GitHub, CommonMark, Slack, Telegram, MultiMarkdown, Pandoc), built on AngleSharp's HTML5 parser. For main-content extraction from web pages, see ReverseMarkdown.Readability.</Description>
     <VersionPrefix>6.4.0</VersionPrefix>
     <Authors>Babu Annamalai</Authors>
     <TargetFrameworks>netstandard2.0;net8.0;net9.0;net10.0</TargetFrameworks>

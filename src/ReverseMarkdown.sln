@@ -23,6 +23,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReverseMarkdown.Readability
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReverseMarkdown.Readability.Test", "ReverseMarkdown.Readability.Test\ReverseMarkdown.Readability.Test.csproj", "{50D48E0B-02CE-4617-B73A-2C03BD063E24}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReverseMarkdown.Readability.Samples", "..\samples\ReverseMarkdown.Readability.Samples\ReverseMarkdown.Readability.Samples.csproj", "{68FA7666-F5B1-4488-B420-C11B08CC4BB5}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -129,6 +131,18 @@ Global
 		{50D48E0B-02CE-4617-B73A-2C03BD063E24}.Release|x64.Build.0 = Release|Any CPU
 		{50D48E0B-02CE-4617-B73A-2C03BD063E24}.Release|x86.ActiveCfg = Release|Any CPU
 		{50D48E0B-02CE-4617-B73A-2C03BD063E24}.Release|x86.Build.0 = Release|Any CPU
+		{68FA7666-F5B1-4488-B420-C11B08CC4BB5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{68FA7666-F5B1-4488-B420-C11B08CC4BB5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{68FA7666-F5B1-4488-B420-C11B08CC4BB5}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{68FA7666-F5B1-4488-B420-C11B08CC4BB5}.Debug|x64.Build.0 = Debug|Any CPU
+		{68FA7666-F5B1-4488-B420-C11B08CC4BB5}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{68FA7666-F5B1-4488-B420-C11B08CC4BB5}.Debug|x86.Build.0 = Debug|Any CPU
+		{68FA7666-F5B1-4488-B420-C11B08CC4BB5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{68FA7666-F5B1-4488-B420-C11B08CC4BB5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{68FA7666-F5B1-4488-B420-C11B08CC4BB5}.Release|x64.ActiveCfg = Release|Any CPU
+		{68FA7666-F5B1-4488-B420-C11B08CC4BB5}.Release|x64.Build.0 = Release|Any CPU
+		{68FA7666-F5B1-4488-B420-C11B08CC4BB5}.Release|x86.ActiveCfg = Release|Any CPU
+		{68FA7666-F5B1-4488-B420-C11B08CC4BB5}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -137,6 +151,7 @@ Global
 		{6A948013-0503-4274-9148-B7A1A661E08F} = {5D20AA90-6969-D8BD-9DCD-8634F4692FDA}
 		{ED60D6C0-1D69-4C65-90EA-E92CC5C0D605} = {5D20AA90-6969-D8BD-9DCD-8634F4692FDA}
 		{922AB4EF-4061-4A54-A37B-972A367B4BE8} = {07C2787E-EAC7-C090-1BA3-A61EC2A24D84}
+		{68FA7666-F5B1-4488-B420-C11B08CC4BB5} = {5D20AA90-6969-D8BD-9DCD-8634F4692FDA}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {478AE4EC-DF7B-46D4-9350-862EA335D02F}

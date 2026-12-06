@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Documentation samples for ReverseMarkdown.Readability. Multi-targeted so the Readability
+         test project can reference it and assert the outputs the doc snippets claim. -->
+    <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <NoWarn>CS0219;CS0168;CS8321;CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ReverseMarkdown.Readability\ReverseMarkdown.Readability.csproj" />
+  </ItemGroup>
+
+</Project>
