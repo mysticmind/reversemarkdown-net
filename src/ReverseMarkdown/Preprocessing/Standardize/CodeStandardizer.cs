@@ -5,7 +5,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using AngleSharp.Dom;
 
-namespace ReverseMarkdown.Readability.Internal;
+namespace ReverseMarkdown.Preprocessing;
 
 // Rewrites syntax-highlighter output (Prism, highlight.js, Pygments, Rouge, Chroma, Hexo,
 // react-syntax-highlighter, CodeMirror, Shiki...) into plain <pre><code class="language-x">:
@@ -38,13 +38,10 @@ internal static class CodeStandardizer
         "div", "p", "li", "tr", "table", "tbody", "ul", "ol",
     };
 
-    public static void Apply(IDocument document)
+    public static void Apply(IElement root)
     {
-        var body = document.Body;
-        if (body is null)
-        {
-            return;
-        }
+        var document = root.Owner!;
+        var body = root;
 
         // Code blocks are usually <pre>; some generators (Writerside) use a div with a language.
         var blocks = body.QuerySelectorAll("pre")
@@ -80,6 +77,11 @@ internal static class CodeStandardizer
             newPre.AppendChild(code);
             widget.Parent!.ReplaceChild(newPre, widget);
         }
+
+        foreach (var pre in root.QuerySelectorAll("[" + Marker + "]").ToList())
+        {
+            pre.RemoveAttribute(Marker);
+        }
     }
 
     // The element to replace: the <pre>, or a wrapper around it holding only code UI (a toolbar
@@ -102,7 +104,7 @@ internal static class CodeStandardizer
                (current == pre ? parent.LocalName is not ("td" or "th" or "li" or "dd") : current.LocalName is not ("td" or "th" or "tr" or "li" or "dd")))
         {
             var others = parent.Children.Where(c => c != current).ToList();
-            var otherText = others.Sum(o => DomUtil.CollapseWhitespace(o.TextContent).Length);
+            var otherText = others.Sum(o => StandardizeDom.CollapseWhitespace(o.TextContent).Length);
             if (others.Any(o => o.LocalName is "p" or "h1" or "h2" or "h3" or "h4" or "h5" or "h6" or "pre" or "blockquote" ||
                                 o.QuerySelector("p, h1, h2, h3, h4, h5, h6, pre, blockquote, table, img") is not null) ||
                 otherText > 30 ||
@@ -318,10 +320,10 @@ internal static class CodeStandardizer
     }
 
     private static bool IsGutter(IElement element) =>
-        DomUtil.ClassAndIdNames(element).Any(GutterNames.Contains) ||
+        StandardizeDom.ClassAndIdNames(element).Any(GutterNames.Contains) ||
         element.ClassList.Any(c => c.EndsWith("line-number", StringComparison.OrdinalIgnoreCase) ||
                                    c.EndsWith("line-numbers", StringComparison.OrdinalIgnoreCase)) ||
-        (element.LocalName == "td" && DomUtil.ClassAndIdNames(element).Any(n => n.Contains("gutter", StringComparison.Ordinal) || n.Contains("lineno", StringComparison.Ordinal)));
+        (element.LocalName == "td" && StandardizeDom.ClassAndIdNames(element).Any(n => n.Contains("gutter", StringComparison.Ordinal) || n.Contains("lineno", StringComparison.Ordinal)));
 
     private static string? InlineStyleValue(IElement element, string property) =>
         ReverseMarkdown.Preprocessing.InlineStyle.Get(element, property)?.Trim().ToLowerInvariant();

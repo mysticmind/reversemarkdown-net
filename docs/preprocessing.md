@@ -295,6 +295,62 @@ The safe ordering, reading the cascade before removing anything:
 
 snippet: sample_preprocess_css_hidden
 
+## Standardizing generator markup
+
+Math renderers, syntax highlighters and footnote plugins each wrap their content in their own
+markup, which has no direct Markdown form. These steps rewrite it into the shapes the converter
+reads, so math, code and footnotes come through cleanly whichever tool produced the page.
+
+::: tip Order matters
+Add `StandardizeMath()` and `StandardizeFootnotes()` **before** `RemoveScripts()` and
+`RemoveHidden()`: MathJax keeps its TeX source in `<script>` elements, KaTeX hides its MathML copy,
+and inline footnotes are usually hidden until clicked.
+:::
+
+### StandardizeMath
+
+Rewrites math from KaTeX, MathJax 2 and 3, MathML, Wikipedia, Hurmet, `data-latex`-style attributes
+and LaTeX image services (codecogs, Google Charts) into LaTeX that every flavor with math support
+writes as math. The whole rendered widget is replaced, so a formula a page shows twice (the rendered
+HTML plus a MathML copy) comes out once. MathML without a TeX source is converted to LaTeX.
+
+snippet: sample_step_standardizemath
+
+### StandardizeCodeBlocks
+
+Rewrites syntax-highlighter output (Prism, highlight.js, Pygments, Rouge, Chroma, Hexo,
+react-syntax-highlighter, CodeMirror, Shiki and others) into a plain code block: the code text line
+by line, without line-number gutters, toolbars, language labels or copy buttons. The language is
+kept from `language-x` classes, `data-lang` or the toolbar label.
+
+snippet: sample_step_standardizecodeblocks
+
+### StandardizeFootnotes
+
+Rewrites footnote markup the converter does not recognize into `[^1]` references and definitions:
+numbered links to definitions in a footnotes block (Substack style), LaTeXML (arXiv) inline notes,
+`data-definition` references to hidden notes, and bare `<sup>1</sup>` references whose notes sit in
+a labelled footnotes block or sidenote asides. A bare `<sup>` only counts when a note with its
+number exists, so `x<sup>2</sup>` stays a superscript.
+
+snippet: sample_step_standardizefootnotes
+
+### RestructureBlockLinks
+
+A link that wraps blocks, typically a card around a heading and a summary, has no Markdown form.
+The link moves onto the heading inside it and the rest becomes plain content. A block-wrapping link
+without a heading is unwrapped.
+
+snippet: sample_step_restructureblocklinks
+
+### RemoveHeadingPermalinks
+
+Removes permalinks: links to a place on the same page that hold only an icon or a mark (`#`, `¶`,
+`§`, 🔗 or nothing visible), inside a heading or with a `permalink`, `anchor` or `headerlink` class.
+Pass the page's URL to also recognize absolute links back to it.
+
+snippet: sample_step_removeheadingpermalinks
+
 ## Rewriting URLs
 
 `ResolveRelativeUrls(baseUrl)` turns relative `href`, `src` and `poster` values into absolute URLs,

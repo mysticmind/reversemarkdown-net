@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using AngleSharp.Dom;
 
-namespace ReverseMarkdown.Readability.Internal;
+namespace ReverseMarkdown.Preprocessing;
 
 // Converts presentation MathML to LaTeX, for pages that ship MathML without a TeX source. Covers
 // the elements that make up everyday formulas: tokens, rows, sub- and superscripts, fractions,

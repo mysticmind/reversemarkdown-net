@@ -135,6 +135,26 @@ namespace ReverseMarkdown.Test
         // ---- Coverage guards ----
 
         // Every sample method asserted above.
+        // ---- Standardizing generator markup ----
+
+        [Fact]
+        public void StandardizeMath_sample() => Assert.Equal("Area: \\(\\pi r^2\\)", Norm(PreprocessingSteps.StandardizeMath()));
+
+        [Fact]
+        public void StandardizeCodeBlocks_sample() =>
+            Assert.Equal("```\nimport os\nprint(os.name)\n```", Norm(PreprocessingSteps.StandardizeCodeBlocks()));
+
+        [Fact]
+        public void StandardizeFootnotes_sample() =>
+            Assert.Equal("A claim[^1].\n\n[^1]: The source.", Norm(PreprocessingSteps.StandardizeFootnotes()));
+
+        [Fact]
+        public void RestructureBlockLinks_sample() =>
+            Assert.Equal("### [First post](/posts/1)\n\nA short summary.", Norm(PreprocessingSteps.RestructureBlockLinks()));
+
+        [Fact]
+        public void RemoveHeadingPermalinks_sample() => Assert.Equal("## Install", Norm(PreprocessingSteps.RemoveHeadingPermalinks()));
+
         private static readonly string[] AssertedSamples =
         [
             "ConvertInlineStylesToTags", "InlineStyleHelper", "KeepOnly", "Remove", "RemoveAttributes",
@@ -142,7 +162,8 @@ namespace ReverseMarkdown.Test
             "RemoveScripts", "RemoveStyleSheets", "RemoveStyles", "RemoveWhere", "Rename",
             "ReplaceTextOrdinal", "ReplaceTextRegex", "ReplaceWith", "ReplaceWithText",
             "ResolveRelativeUrls", "SimplifyTableCellHtml", "TableCellScopedCleanup", "Transform",
-            "Unwrap", "Wrap"
+            "Unwrap", "Wrap", "StandardizeMath", "StandardizeCodeBlocks", "StandardizeFootnotes",
+            "RestructureBlockLinks", "RemoveHeadingPermalinks"
         ];
 
         // Every HtmlPreprocessor helper that a worked example above demonstrates.
@@ -151,7 +172,9 @@ namespace ReverseMarkdown.Test
             "ConvertInlineStylesToTags", "KeepOnly", "Remove", "RemoveAttributes", "RemoveClasses",
             "RemoveComments", "RemoveEmptyElements", "RemoveHidden", "RemoveInlineStyles", "RemoveScripts",
             "RemoveStyleSheets", "RemoveStyles", "RemoveWhere", "Rename", "ReplaceText", "ReplaceWith",
-            "ReplaceWithText", "ResolveRelativeUrls", "SimplifyTableCellHtml", "Transform", "Unwrap", "Wrap"
+            "ReplaceWithText", "ResolveRelativeUrls", "SimplifyTableCellHtml", "Transform", "Unwrap", "Wrap",
+            "StandardizeMath", "StandardizeCodeBlocks", "StandardizeFootnotes", "RestructureBlockLinks",
+            "RemoveHeadingPermalinks"
         ];
 
         [Fact]
