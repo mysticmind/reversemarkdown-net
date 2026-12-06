@@ -187,14 +187,13 @@ namespace ReverseMarkdown.Readers
                 case MdLineBreak:
                     return true;
                 case IInlineSink:
-                    var children = new List<MdNode>(node.EnumerateChildren());
-                    if (atEnd)
+                    // Walked in place: this runs for every inline emitted after a block boundary,
+                    // and copying a large container's children each time made it quadratic.
+                    var children = node.EnumerateChildren() as IReadOnlyList<MdNode>
+                                   ?? new List<MdNode>(node.EnumerateChildren());
+                    for (var i = 0; i < children.Count; i++)
                     {
-                        children.Reverse();
-                    }
-
-                    foreach (var child in children)
-                    {
+                        var child = children[atEnd ? children.Count - 1 - i : i];
                         if (EdgeIsWhitespace(child, atEnd) is { } edge)
                         {
                             return edge;

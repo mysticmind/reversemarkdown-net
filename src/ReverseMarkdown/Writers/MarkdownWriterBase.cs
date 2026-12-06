@@ -20,7 +20,11 @@ namespace ReverseMarkdown.Writers
 
         protected Config Config { get; }
 
-        protected StringBuilder Buffer { get; } = new();
+        // The buffer the current render writes to. Each Capture swaps in a builder of its own,
+        // so taking the captured text back out never has to truncate the large outer buffer.
+        protected StringBuilder Buffer => _buffer;
+
+        private StringBuilder _buffer = new();
 
         // Flavor-overridable seams.
         protected virtual string StrongDelimiter => "**";
@@ -821,21 +825,32 @@ namespace ReverseMarkdown.Writers
 
         protected bool AtWhitespaceBoundary()
         {
-            if (Buffer.Length == 0)
+            // An empty capture buffer continues whatever its enclosing renders wrote last.
+            if (Buffer.Length > 0)
             {
-                return true;
+                return IsBoundary(Buffer[^1]);
             }
 
-            var last = Buffer[^1];
-            return last == ' ' || last == '\n';
+            for (var i = _captureDepth - 1; i >= 0; i--)
+            {
+                var outer = _outerBuffers[i];
+                if (outer.Length > 0)
+                {
+                    return IsBoundary(outer[^1]);
+                }
+            }
+
+            return true;
+
+            static bool IsBoundary(char last) => last == ' ' || last == '\n';
         }
 
         private protected void TrimTrailingSpaces()
         {
-            // Never trim below the current capture's start: whitespace before it (such as the
-            // blank line separating sibling blocks) belongs to the enclosing render, not to
-            // this node, and removing it would leave the capture with a negative length.
-            while (Buffer.Length > _captureFloor && (Buffer[^1] == ' ' || Buffer[^1] == '\n'))
+            // A capture renders into a buffer of its own, so this never reaches whitespace before
+            // the capture's start (such as the blank line separating sibling blocks), which
+            // belongs to the enclosing render.
+            while (Buffer.Length > 0 && (Buffer[^1] == ' ' || Buffer[^1] == '\n'))
             {
                 Buffer.Length--;
             }
@@ -921,29 +936,38 @@ namespace ReverseMarkdown.Writers
             return sb.ToString();
         }
 
-        // Offset in Buffer where the innermost active Capture began; text below it is off limits
-        // to trimming while that capture renders. Zero when no capture is in progress.
-        private int _captureFloor;
+        // Buffers of the renders enclosing the active captures, outermost first, and the
+        // builders the captures render into, kept per nesting depth for reuse.
+        private readonly List<StringBuilder> _outerBuffers = new();
+        private readonly List<StringBuilder> _captureBuffers = new();
+        private int _captureDepth;
 
         /// <summary>Render via <paramref name="render"/> and return the produced text without
         /// leaving it in the buffer — used for post-processing (e.g. blockquote line prefixes).</summary>
         protected string Capture(System.Action render)
         {
-            var start = Buffer.Length;
-            var outerFloor = _captureFloor;
-            _captureFloor = start;
+            if (_captureDepth == _captureBuffers.Count)
+            {
+                _captureBuffers.Add(new StringBuilder());
+                _outerBuffers.Add(null!);
+            }
+
+            var capture = _captureBuffers[_captureDepth];
+            capture.Clear();
+            _outerBuffers[_captureDepth] = _buffer;
+            _captureDepth++;
+            _buffer = capture;
             try
             {
                 render();
             }
             finally
             {
-                _captureFloor = outerFloor;
+                _captureDepth--;
+                _buffer = _outerBuffers[_captureDepth];
             }
 
-            var text = Buffer.ToString(start, Buffer.Length - start);
-            Buffer.Length = start;
-            return text;
+            return capture.ToString();
         }
 
         /// <summary>
