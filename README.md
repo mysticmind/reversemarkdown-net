@@ -2,7 +2,9 @@
 
 [![Build status](https://github.com/mysticmind/reversemarkdown-net/actions/workflows/ci.yaml/badge.svg)](https://github.com/mysticmind/reversemarkdown-net/actions/workflows/ci.yaml) [![NuGet Version](https://badgen.net/nuget/v/reversemarkdown)](https://www.nuget.org/packages/ReverseMarkdown/) [![Docs](https://img.shields.io/badge/docs-vitepress-brightgreen)](https://mysticmind.github.io/reversemarkdown-net/)
 
-Fast, spec-compliant HTML to Markdown converter for .NET, built on AngleSharp's HTML5 parser.
+Fast, spec-compliant HTML to Markdown converter for .NET, built on AngleSharp's HTML5 parser, with
+seven output flavors and a preprocessing pipeline for real-world HTML. Its companion package,
+**ReverseMarkdown.Readability**, extracts just the article from a web page, like Firefox Reader View.
 
 📖 [Documentation](https://mysticmind.github.io/reversemarkdown-net/) · Using v5? See the [v5 docs](https://github.com/mysticmind/reversemarkdown-net/blob/5.x/README.md).
 
@@ -10,13 +12,23 @@ Find it useful? [Sponsor ReverseMarkdown ❤](https://github.com/sponsors/mystic
 
 [![GitHub Sponsor](https://img.shields.io/static/v1?label=GitHub%20Sponsor&message=%E2%9D%A4&logo=GitHub)](https://github.com/sponsors/mysticmind)
 
+## Packages
+
+| Package | What it does |
+|---|---|
+| [ReverseMarkdown](https://www.nuget.org/packages/ReverseMarkdown/) | Converts HTML to Markdown in seven flavors. |
+| [ReverseMarkdown.Readability](https://www.nuget.org/packages/ReverseMarkdown.Readability/) (preview) | Extracts the main content of a web page as Markdown, with title, author and date. |
+
 ## Install
 
 ```bash
 dotnet add package ReverseMarkdown
+dotnet add package ReverseMarkdown.Readability --prerelease   # optional: main-content extraction
 ```
 
 ## Quick start
+
+Convert HTML to Markdown:
 
 ```cs
 var converter = new ReverseMarkdown.Converter();
@@ -25,17 +37,17 @@ string markdown = converter.Convert("<p>This is <strong>bold</strong> and <a hre
 // This is **bold** and [a link](https://example.com).
 ```
 
-Choose an output flavor (GitHub, CommonMark, Slack, Pandoc and more) with
-`new Converter(new Config { Flavor = Config.MarkdownFlavor.GitHub })`. See
-[Getting Started](https://mysticmind.github.io/reversemarkdown-net/guide/getting-started) for configuration,
-`TextWriter` output and [HTML preprocessing](https://mysticmind.github.io/reversemarkdown-net/preprocessing).
+Extract just the article from a whole web page:
 
-## Features
+```cs
+using ReverseMarkdown.Readability;
 
-- **Seven flavors**: Default, GitHub, CommonMark, Slack, Telegram, MultiMarkdown and Pandoc.
-- **Spec-compliant and fast**: 100% CommonMark/GFM round-trips, 2–2.6× faster than v5, Native AOT ready.
-- **Extensible**: [HTML preprocessing](https://mysticmind.github.io/reversemarkdown-net/preprocessing), custom readers and a Markdown DOM.
-- **Main-content extraction** (preview): [ReverseMarkdown.Readability](https://mysticmind.github.io/reversemarkdown-net/readability) gets just the article from a web page, with title, author and date, like Firefox Reader View.
+var article = converter.ExtractMainContent(pageHtml);
+
+Console.WriteLine(article.Title);    // Five Caching Strategies
+Console.WriteLine(article.Author);   // Priya Raman
+Console.WriteLine(article.Markdown); // the article, without navigation, sidebars, ads or footers
+```
 
 ## Sponsors
 
@@ -52,6 +64,80 @@ ReverseMarkdown is sponsored by [Byteful](https://byteful.com/?utm_source=github
 
 **Your logo here?** [Become a sponsor](https://github.com/sponsors/mysticmind).
 
+## ReverseMarkdown
+
+### Flavors
+
+Choose the output with `new Config { Flavor = Config.MarkdownFlavor.GitHub }`. See [Flavors](https://mysticmind.github.io/reversemarkdown-net/flavors/).
+
+| Flavor | Produces |
+|---|---|
+| `Default` | Clean, general-purpose Markdown |
+| `GitHub` | GitHub Flavored Markdown: pipe tables, task lists, `~~` strikethrough, autolinks, `$` math |
+| `CommonMark` | CommonMark, round-trip faithful (100% against cmark-gfm) |
+| `Slack` | Slack mrkdwn: `*bold*`, `_italic_`, `~strike~`, `•` bullets |
+| `Telegram` | Telegram MarkdownV2 with its escaping rules |
+| `MultiMarkdown` | MultiMarkdown: metadata, footnotes, definition lists, math |
+| `Pandoc` | Pandoc Markdown: front matter, footnotes, definition lists, math, fenced divs |
+
+### What it converts
+
+- **Text and structure**: headings, paragraphs, emphasis, block quotes, nested and task lists,
+  horizontal rules, line breaks, with Markdown-significant characters escaped correctly.
+- **Tables**: pipe tables with alignment, captions and header detection; nested tables and lists in
+  cells are handled by [configurable rules](https://mysticmind.github.io/reversemarkdown-net/configuration#tables).
+- **Links and images**: smart `href` handling, URI-scheme allow-lists, and base64 images included,
+  skipped or saved to disk.
+- **Code**: inline code and fenced blocks with the language kept from `language-x` classes.
+- **Footnotes, math, abbreviations and definition lists** in the flavors that support them.
+- **Unknown tags**: passed through, dropped, unwrapped or reported, your choice.
+
+All options are in the [configuration reference](https://mysticmind.github.io/reversemarkdown-net/configuration).
+
+### Preprocessing real-world HTML
+
+`Config.Preprocess` is a chainable pipeline that shapes the HTML before it converts: remove or
+unwrap elements, rename or replace them, strip styles, scripts and attributes, recover formatting
+from inline CSS (Word and Outlook exports), and resolve relative URLs. Standardizing steps rewrite
+generator markup into clean Markdown: `StandardizeMath()` (KaTeX, MathJax, MathML),
+`StandardizeCodeBlocks()` (syntax highlighters, without line numbers), `StandardizeFootnotes()`
+(Substack, arXiv and other plugins), `RestructureBlockLinks()` and `RemoveHeadingPermalinks()`.
+See [HTML Preprocessing](https://mysticmind.github.io/reversemarkdown-net/preprocessing).
+
+### Extending and output
+
+- **Markdown DOM**: `Parse` gives a mutable Markdown DOM to reshape before `Render`.
+- **Custom readers and tag aliases** for elements you want converted your way. See [Extending](https://mysticmind.github.io/reversemarkdown-net/extending).
+- **Streaming**: write straight to a `TextWriter` or file, sync or async, without building the
+  whole string. See [Getting Started](https://mysticmind.github.io/reversemarkdown-net/guide/getting-started).
+
+### Performance and platforms
+
+Roughly **2 to 2.6× faster** than v5 with about **2.7× less memory** ([benchmarks](https://mysticmind.github.io/reversemarkdown-net/guide/performance)).
+Targets `netstandard2.0`, `net8.0`, `net9.0` and `net10.0`, so it runs on .NET Framework 4.6.1+,
+.NET Core, Mono and Unity, and is [trimming and Native AOT ready](https://mysticmind.github.io/reversemarkdown-net/guide/supported-frameworks#trimming-and-native-aot).
+
+## ReverseMarkdown.Readability
+
+> **Preview.** The API may change before 1.0, and extraction results improve between versions.
+
+`converter.ExtractMainContent(html)` returns the main content of a web page and its metadata, in
+the spirit of Firefox Reader View (Readability) and Defuddle, written from scratch on AngleSharp and
+ReverseMarkdown. It runs in .NET with no browser or JavaScript runtime.
+
+- **Clean content**: the article without navigation, sidebars, ads, share bars, cookie banners,
+  author boxes or "related posts". Math, footnotes and code blocks from common generators come out
+  clean, and links always come out as Markdown, whatever the flavor.
+- **Metadata**: `Title`, `Author`, `Description`, `SiteName`, `Published`, `Language`, `Image`,
+  `Favicon`, `Domain` and `WordCount`, read from OpenGraph, JSON-LD and meta tags, or from the byline
+  and date next to the headline. Pandoc and MultiMarkdown output includes them as front matter.
+- **Steering**: `ContentSelector` names the content outright, `RemoveSelectors` and `KeepSelectors`
+  adjust what is removed, and each removal pass can be switched off.
+- **Diagnostics**: see which element was chosen and every element removed, with the reason.
+- **Quality**: tested against all 250 pages of Defuddle's test corpus, at a mean content F1 of 96%.
+
+See [Extract main content](https://mysticmind.github.io/reversemarkdown-net/readability).
+
 ## Documentation
 
 The full guide lives at **[mysticmind.github.io/reversemarkdown-net](https://mysticmind.github.io/reversemarkdown-net/)**:
@@ -62,6 +148,7 @@ The full guide lives at **[mysticmind.github.io/reversemarkdown-net](https://mys
 - [Configuration reference](https://mysticmind.github.io/reversemarkdown-net/configuration)
 - [HTML Preprocessing](https://mysticmind.github.io/reversemarkdown-net/preprocessing)
 - [Extending (custom readers, recipes)](https://mysticmind.github.io/reversemarkdown-net/extending)
+- [Extract main content (ReverseMarkdown.Readability)](https://mysticmind.github.io/reversemarkdown-net/readability)
 - [Migrating from v5](https://mysticmind.github.io/reversemarkdown-net/migration)
 
 ## Acknowledgements
