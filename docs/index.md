@@ -34,6 +34,10 @@ features:
     details: Convert and Render can write straight to a file or any other TextWriter, skipping the full-size output string on large documents.
     link: /guide/getting-started#writing-to-a-textwriter
     linkText: How to use it
+  - title: Main-content extraction
+    details: The ReverseMarkdown.Readability package gets just the article from a web page, with title, author and date, like Firefox Reader View. Preview.
+    link: /readability
+    linkText: Extract main content
   - title: Fast and lean
     details: Roughly 2 to 2.6× faster than v5 with about 2.7× less memory. 6.3.0 cuts allocations by up to 58% on real-world pages.
     link: /guide/performance

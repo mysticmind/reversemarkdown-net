@@ -48,6 +48,7 @@ export default defineConfig({
       { text: 'Configuration', link: '/configuration' },
       { text: 'Preprocessing', link: '/preprocessing' },
       { text: 'Extending', link: '/extending' },
+      { text: 'Readability', link: '/readability' },
       { text: 'Migrate from v5', link: '/migration' },
       { text: 'NuGet', link: 'https://www.nuget.org/packages/ReverseMarkdown/' },
     ],
@@ -71,6 +72,12 @@ export default defineConfig({
           { text: 'Telegram', link: '/flavors/telegram' },
           { text: 'MultiMarkdown', link: '/flavors/multimarkdown' },
           { text: 'Pandoc', link: '/flavors/pandoc' },
+        ],
+      },
+      {
+        text: 'Readability (preview)',
+        items: [
+          { text: 'Extract main content', link: '/readability' },
         ],
       },
       {

@@ -35,6 +35,7 @@ Choose an output flavor (GitHub, CommonMark, Slack, Pandoc and more) with
 - **Seven flavors**: Default, GitHub, CommonMark, Slack, Telegram, MultiMarkdown and Pandoc.
 - **Spec-compliant and fast**: 100% CommonMark/GFM round-trips, 2–2.6× faster than v5, Native AOT ready.
 - **Extensible**: [HTML preprocessing](https://mysticmind.github.io/reversemarkdown-net/preprocessing), custom readers and a Markdown DOM.
+- **Main-content extraction** (preview): [ReverseMarkdown.Readability](https://mysticmind.github.io/reversemarkdown-net/readability) gets just the article from a web page, with title, author and date, like Firefox Reader View.
 
 ## Sponsors
 
