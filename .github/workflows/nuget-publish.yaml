@@ -26,8 +26,12 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
+      # Both packages ship together: ReverseMarkdown.Readability depends on the ReverseMarkdown
+      # version it was built with.
       - name: Run Pack
-        run: dotnet pack src/ReverseMarkdown/ReverseMarkdown.csproj -c Release
+        run: |
+          dotnet pack src/ReverseMarkdown/ReverseMarkdown.csproj -c Release -o artifacts
+          dotnet pack src/ReverseMarkdown.Readability/ReverseMarkdown.Readability.csproj -c Release -o artifacts
         shell: bash
 
       # Trusted Publishing: exchange the GitHub OIDC token for a short-lived
@@ -41,8 +45,11 @@ jobs:
         with:
           user: ${{ secrets.NUGET_USER }} # nuget.org username (profile name), NOT an email address
 
+      # Core first, then the packages that depend on it, so a dependency is never missing.
+      # --skip-duplicate makes re-runs safe when a version is already published.
       - name: Publish to NuGet
         run: |
-          find . -name '*.nupkg' -exec dotnet nuget push "{}" -s https://api.nuget.org/v3/index.json -k ${{ steps.login.outputs.NUGET_API_KEY }} --skip-duplicate \;
-          # find . -name '*.snupkg' -exec dotnet nuget push "{}" -s https://api.nuget.org/v3/index.json -k ${{ steps.login.outputs.NUGET_API_KEY }} \;
+          push() { dotnet nuget push "$1" -s https://api.nuget.org/v3/index.json -k ${{ steps.login.outputs.NUGET_API_KEY }} --skip-duplicate; }
+          for package in artifacts/ReverseMarkdown.[0-9]*.nupkg; do push "$package"; done
+          for package in artifacts/ReverseMarkdown.Readability.[0-9]*.nupkg; do push "$package"; done
         shell: bash
