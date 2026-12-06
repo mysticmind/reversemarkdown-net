@@ -44,16 +44,8 @@ With `HttpClient`, pass the page's URL as `BaseUrl` so its relative links and im
 
 snippet: sample_readability_fetch
 
-To go through a proxy, or to identify your client, configure the `HttpClient`:
-
-snippet: sample_readability_fetch_proxy
-
-A few things worth knowing when fetching:
-
-- **JavaScript-rendered pages** return little more than an empty shell to a plain request. Render
-  them in a headless browser (such as Playwright for .NET) and pass its page content instead.
-- **Identify your client** with a `User-Agent`, and respect each site's `robots.txt` and terms.
-- **Reuse one `HttpClient`** across requests rather than creating one per page.
+For going through a proxy, identifying your client, and pages that render with JavaScript, see
+[Converting a web page](/guide/getting-started#converting-a-web-page), which applies here too.
 
 ## Metadata
 

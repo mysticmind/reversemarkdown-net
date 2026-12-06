@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 using ReverseMarkdown;
@@ -167,22 +166,5 @@ public static class ReadabilitySamples
         });
         #endregion
         return article;
-    }
-
-    public static HttpClient CreateProxyClient()
-    {
-        #region sample_readability_fetch_proxy
-        var http = new HttpClient(new HttpClientHandler
-        {
-            Proxy = new WebProxy("http://proxy.example.com:8080")
-            {
-                Credentials = new NetworkCredential("user", "password"),
-            },
-            UseProxy = true,
-            AutomaticDecompression = DecompressionMethods.All,
-        });
-        http.DefaultRequestHeaders.UserAgent.ParseAdd("MyApp/1.0 (+https://example.com/bot)");
-        #endregion
-        return http;
     }
 }
