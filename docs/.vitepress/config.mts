@@ -100,7 +100,7 @@ export default defineConfig({
     },
     footer: {
       message: 'Released under the MIT License.',
-      copyright: 'Copyright © Babu Annamalai',
+      copyright: 'Copyright © 2015-2026 Babu Annamalai',
     },
   },
 })

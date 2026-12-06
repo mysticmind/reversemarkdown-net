@@ -160,4 +160,4 @@ The full guide lives at **[mysticmind.github.io/reversemarkdown-net](https://mys
 
 ## License
 
-[MIT License](https://github.com/mysticmind/reversemarkdown-net/blob/master/LICENSE). Copyright © Babu Annamalai.
+[MIT License](https://github.com/mysticmind/reversemarkdown-net/blob/master/LICENSE). Copyright © 2015-2026 Babu Annamalai.
