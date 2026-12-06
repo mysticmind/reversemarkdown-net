@@ -44,6 +44,41 @@ public class SampleTests
         "description: A practical tour of five caching strategies.\n---\n\n" + Body,
         Norm(ReadabilitySamples.FrontMatter()));
 
+    // Serves the sample page for any request, so the fetch sample runs without a network.
+    private sealed class PageHandler : HttpMessageHandler
+    {
+        public Uri? RequestedUrl { get; private set; }
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            RequestedUrl = request.RequestUri;
+            return Task.FromResult(new HttpResponseMessage(System.Net.HttpStatusCode.OK)
+            {
+                Content = new StringContent(ReadabilitySamples.Page, System.Text.Encoding.UTF8, "text/html"),
+            });
+        }
+    }
+
+    [Fact]
+    public async Task FetchAndExtract_fetches_the_page_and_resolves_links_against_it()
+    {
+        var handler = new PageHandler();
+
+        var article = await ReadabilitySamples.FetchAndExtract(new HttpClient(handler));
+
+        Assert.Equal("https://blog.example.com/posts/caching", handler.RequestedUrl!.AbsoluteUri);
+        Assert.Equal("Five Caching Strategies", article.Title);
+        Assert.Contains("[database](https://blog.example.com/glossary/database)", article.Markdown);
+    }
+
+    [Fact]
+    public void CreateProxyClient_uses_the_proxy()
+    {
+        using var http = ReadabilitySamples.CreateProxyClient();
+
+        Assert.Contains("MyApp/1.0", http.DefaultRequestHeaders.UserAgent.ToString());
+    }
+
     [Fact]
     public void Every_sample_is_asserted()
     {
