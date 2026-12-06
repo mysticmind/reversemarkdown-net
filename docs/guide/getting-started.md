@@ -72,5 +72,32 @@ Parsing and rendering still run synchronously before the first write; only the o
 asynchronous. The output is identical to the other overloads, and `RenderAsync` covers a document
 you have already parsed.
 
+## Converting a web page
+
+The converter takes HTML you already have. Fetching it is up to you: a plain HTTP request, a
+headless browser for pages that render with JavaScript, a crawler, a proxy service or a cache. With
+`HttpClient`, a few preprocessing steps make a fetched page convert well:
+
+snippet: sample_convert_webpage
+
+`ResolveRelativeUrls` takes the page's URL, so links and images keep working once the Markdown is out
+of the page. The [standardizing steps](/preprocessing#standardizing-generator-markup) turn math,
+syntax-highlighted code and footnote plugins into clean Markdown; add them before `RemoveScripts`,
+since MathJax keeps its source in scripts.
+
+To go through a proxy, or to identify your client, configure the `HttpClient`:
+
+snippet: sample_http_client_proxy
+
+A few things worth knowing when fetching:
+
+- **JavaScript-rendered pages** return little more than an empty shell to a plain request. Render
+  them in a headless browser (such as Playwright for .NET) and convert its page content instead.
+- **Identify your client** with a `User-Agent`, and respect each site's `robots.txt` and terms.
+- **Reuse one `HttpClient`** across requests rather than creating one per page.
+
+This converts the whole page, navigation and footer included. To get just the article, with its
+title, author and date, see [Extract main content](/readability).
+
 See [Configuration](/configuration) for the full option reference and [Flavors](/flavors/) for the
 available output flavors.

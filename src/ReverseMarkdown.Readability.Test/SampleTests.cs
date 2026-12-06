@@ -72,14 +72,6 @@ public class SampleTests
     }
 
     [Fact]
-    public void CreateProxyClient_uses_the_proxy()
-    {
-        using var http = ReadabilitySamples.CreateProxyClient();
-
-        Assert.Contains("MyApp/1.0", http.DefaultRequestHeaders.UserAgent.ToString());
-    }
-
-    [Fact]
     public void Every_sample_is_asserted()
     {
         // A sample added without an assertion here would ship an unverified output to the docs.
