@@ -222,6 +222,9 @@ namespace ReverseMarkdown.Readers
 
         // Drop trailing whitespace newlines from the last text run of a closing implicit
         // paragraph; that whitespace separated it from a sibling block and is not content.
+        // Shared, since TrimEnd with listed characters allocates the array on every call.
+        private static readonly char[] TrailingWhitespace = { ' ', '\t', '\r', '\n' };
+
         private static void TrimTrailingWhitespace(MdParagraph? paragraph)
         {
             if (paragraph is null || paragraph.Children.Count == 0)
@@ -231,7 +234,7 @@ namespace ReverseMarkdown.Readers
 
             if (paragraph.Children[^1] is MdText text)
             {
-                text.Value = text.Value.TrimEnd(' ', '\t', '\r', '\n');
+                text.Value = text.Value.TrimEnd(TrailingWhitespace);
             }
         }
 

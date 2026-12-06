@@ -666,7 +666,8 @@ namespace ReverseMarkdown.Writers
         /// </summary>
         protected void WriteItemBlocks(IEnumerable<MdBlock> blocks, bool tight = true)
         {
-            var list = blocks.ToList();
+            // Item children are already a list; copy only other sequences.
+            var list = blocks as IReadOnlyList<MdBlock> ?? blocks.ToList();
             for (var i = 0; i < list.Count; i++)
             {
                 if (i > 0)
@@ -736,31 +737,43 @@ namespace ReverseMarkdown.Writers
                 }
             });
 
-            var core = inner.Trim(' ', '\t', '\r', '\n');
-            if (core.Length == 0)
+            // Index scans rather than Trim/TrimStart/TrimEnd: this runs for every emphasis and
+            // link, and each of those calls allocated a string and a char array.
+            var start = 0;
+            while (start < inner.Length && IsWrapWhitespace(inner[start]))
+            {
+                start++;
+            }
+
+            if (start == inner.Length)
             {
                 Buffer.Append(inner);
                 return;
             }
 
+            var end = inner.Length;
+            while (IsWrapWhitespace(inner[end - 1]))
+            {
+                end--;
+            }
+
             // Leading/trailing whitespace shifts outside the delimiters, but a run containing a
             // newline (e.g. a leading/trailing <br> inside the emphasis) is dropped rather than
             // shifted — emphasis delimiters can't abut a line break.
-            var leadingWs = inner.Substring(0, inner.Length - inner.TrimStart(' ', '\t', '\r', '\n').Length);
-            var trailingWs = inner.Substring(inner.TrimEnd(' ', '\t', '\r', '\n').Length);
-
-            if (leadingWs.Length > 0 && !leadingWs.Contains('\n'))
+            if (start > 0 && inner.IndexOf('\n', 0, start) < 0)
             {
                 Buffer.Append(' ');
             }
 
-            Buffer.Append(delimiter).Append(core).Append(delimiter);
+            Buffer.Append(delimiter).Append(inner, start, end - start).Append(delimiter);
 
-            if (trailingWs.Length > 0 && !trailingWs.Contains('\n'))
+            if (end < inner.Length && inner.IndexOf('\n', end) < 0)
             {
                 Buffer.Append(' ');
             }
         }
+
+        private static bool IsWrapWhitespace(char c) => c is ' ' or '\t' or '\r' or '\n';
 
         /// <summary>Write text content with HTML-style whitespace collapsing: runs of
         /// whitespace (incl. newlines/tabs from source indentation) become a single space, and
