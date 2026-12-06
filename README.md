@@ -153,7 +153,10 @@ The full guide lives at **[mysticmind.github.io/reversemarkdown-net](https://mys
 
 ## Acknowledgements
 
-Inspired by the Ruby converter [xijo/reverse_markdown](https://github.com/xijo/reverse_markdown).
+- A very early version of ReverseMarkdown drew on ideas from the Ruby converter [xijo/reverse_markdown](https://github.com/xijo/reverse_markdown), which also gave it its name.
+- HTML parsing is done by [AngleSharp](https://anglesharp.github.io/).
+- Conversion is tested against the [CommonMark spec](https://spec.commonmark.org/), [cmark-gfm](https://github.com/github/cmark-gfm) and [pandoc](https://pandoc.org/).
+- ReverseMarkdown.Readability follows the approach of [Mozilla Readability](https://github.com/mozilla/readability) (Firefox Reader View) and [Defuddle](https://github.com/kepano/defuddle), whose test corpus it is measured against.
 
 ## License
 
