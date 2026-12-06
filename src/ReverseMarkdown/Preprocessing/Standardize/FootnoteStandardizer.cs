@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using AngleSharp.Dom;
 
-namespace ReverseMarkdown.Readability.Internal;
+namespace ReverseMarkdown.Preprocessing;
 
 // Rewrites footnote markup the converter does not recognize into the shape it does:
 // <a href="#fn-N">N</a> references and a <section class="footnotes"> list of <li id="fn-N">.
@@ -11,30 +11,27 @@ namespace ReverseMarkdown.Readability.Internal;
 // clicked or hovered.
 internal static class FootnoteStandardizer
 {
-    public static void Apply(IDocument document)
+    public static void Apply(IElement root)
     {
-        if (document.Body is null)
-        {
-            return;
-        }
+        var document = root.Owner!;
 
         // LaTeXML repeats a footnote's mark wherever it is cited again; the note itself is elsewhere.
-        foreach (var mark in document.QuerySelectorAll(".ltx_note.ltx_role_footnotemark").ToList())
+        foreach (var mark in root.QuerySelectorAll(".ltx_note.ltx_role_footnotemark").ToList())
         {
             mark.Remove();
         }
 
-        InlineNotes(document, ".ltx_note.ltx_role_footnote", ".ltx_note_mark", ".ltx_note_content", ".ltx_note_mark, .ltx_tag");
-        DataDefinitionNotes(document);
-        LinkedNotes(document);
-        NumberedNotes(document);
+        InlineNotes(document, root, ".ltx_note.ltx_role_footnote", ".ltx_note_mark", ".ltx_note_content", ".ltx_note_mark, .ltx_tag");
+        DataDefinitionNotes(document, root);
+        LinkedNotes(document, root);
+        NumberedNotes(document, root);
     }
 
     // Numbered links to an element inside a footnotes block, in a shape the converter does not
     // know (it reads #fn... links): <a href="#footnote-1">1</a> pointing at the definition.
-    private static void LinkedNotes(IDocument document)
+    private static void LinkedNotes(IDocument document, IElement root)
     {
-        var body = document.Body!;
+        var body = root;
         var blocks = LabelledBlocks(body);
         if (blocks.Count == 0)
         {
@@ -90,7 +87,7 @@ internal static class FootnoteStandardizer
             // The same note shown inline as a sidenote, right after the reference.
             var reference = link.ParentElement is { LocalName: "sup" } wrapper && wrapper.Children.Length == 1 ? wrapper : link;
             if (reference.NextElementSibling is { } next &&
-                DomUtil.ClassAndIdNames(next).Any(n => n.Contains("sidenote", StringComparison.Ordinal) || n.Contains("marginnote", StringComparison.Ordinal)))
+                StandardizeDom.ClassAndIdNames(next).Any(n => n.Contains("sidenote", StringComparison.Ordinal) || n.Contains("marginnote", StringComparison.Ordinal)))
             {
                 next.Remove();
             }
@@ -103,7 +100,7 @@ internal static class FootnoteStandardizer
             block.Remove();
         }
 
-        AppendSection(document, container, notes);
+        AppendSection(document, container, notes, root);
     }
 
     // An <li id> in a footnotes section the converter already reads (class "footnotes" or
@@ -117,7 +114,7 @@ internal static class FootnoteStandardizer
     private static IElement Definition(IElement target, IElement block, List<IElement> targets)
     {
         var item = target;
-        while (item != block && item.LocalName != "li" && item.ParentElement is { } parent && block.Contains(parent) &&
+        while (item != block && item.LocalName != "li" && item.ParentElement is { } parent && parent != block && block.Contains(parent) &&
                !targets.Any(t => t != target && parent.Contains(t)))
         {
             item = parent;
@@ -153,6 +150,20 @@ internal static class FootnoteStandardizer
         return copy.InnerHtml.Trim();
     }
 
+    // A definition copied from the page keeps the page's wrappers (<div class="footnote-body">),
+    // which some flavors write as fenced divs or raw HTML inside the note. They carry nothing for
+    // the note, so they are unwrapped, innermost first; math spans stay.
+    private static void UnwrapDefinitionWrappers(IElement item)
+    {
+        foreach (var wrapper in item.QuerySelectorAll("div, span").Reverse().ToList())
+        {
+            if (!wrapper.ClassList.Contains("math"))
+            {
+                StandardizeDom.Unwrap(wrapper);
+            }
+        }
+    }
+
     private static int Depth(IElement element)
     {
         var depth = 0;
@@ -165,9 +176,9 @@ internal static class FootnoteStandardizer
     }
 
     // <span data-definition="id">*</span> referencing a (usually hidden) element with that id.
-    private static void DataDefinitionNotes(IDocument document)
+    private static void DataDefinitionNotes(IDocument document, IElement root)
     {
-        var references = document.Body!.QuerySelectorAll("[data-definition], [data-footnote-id]").ToList();
+        var references = root.QuerySelectorAll("[data-definition], [data-footnote-id]").ToList();
         var notes = new List<(string Key, string Html)>();
         IElement? container = null;
         foreach (var reference in references)
@@ -186,15 +197,15 @@ internal static class FootnoteStandardizer
             ReplaceWithReference(document, reference, key);
         }
 
-        AppendSection(document, container, notes);
+        AppendSection(document, container, notes, root);
     }
 
     // Bare numbered references (<sup>1</sup>, no link) whose notes sit elsewhere: in a block
     // labelled as footnotes (often outside the article), or in sidenote <aside>s. A <sup> only
     // counts as a reference when a note with its number exists, so x<sup>2</sup> stays math.
-    private static void NumberedNotes(IDocument document)
+    private static void NumberedNotes(IDocument document, IElement root)
     {
-        var body = document.Body!;
+        var body = root;
         var definitions = new Dictionary<string, string>(StringComparer.Ordinal);
         var consumed = new List<IElement>();
 
@@ -251,7 +262,7 @@ internal static class FootnoteStandardizer
             block.Remove();
         }
 
-        AppendSection(document, container, notes);
+        AppendSection(document, container, notes, root);
     }
 
     // Blocks that hold notes: sidenote asides, and elements labelled as footnotes or notes by
@@ -268,7 +279,7 @@ internal static class FootnoteStandardizer
         foreach (var element in body.QuerySelectorAll("aside, div, section, footer, ol"))
         {
             var labelled = element.LocalName == "aside" ||
-                           DomUtil.ClassAndIdNames(element)
+                           StandardizeDom.ClassAndIdNames(element)
                                // State classes describe the page, not the block: "has-sidenotes".
                                .Where(n => !n.StartsWith("has-", StringComparison.Ordinal) && !n.StartsWith("with-", StringComparison.Ordinal) &&
                                            !n.StartsWith("is-", StringComparison.Ordinal))
@@ -364,7 +375,7 @@ internal static class FootnoteStandardizer
         element.Parent!.ReplaceChild(reference, element);
     }
 
-    private static void AppendSection(IDocument document, IElement? container, List<(string Key, string Html)> notes)
+    private static void AppendSection(IDocument document, IElement? container, List<(string Key, string Html)> notes, IElement root)
     {
         if (notes.Count == 0)
         {
@@ -379,18 +390,19 @@ internal static class FootnoteStandardizer
             var item = document.CreateElement("li");
             item.SetAttribute("id", "fn-" + key);
             item.InnerHtml = html;
+            UnwrapDefinitionWrappers(item);
             list.AppendChild(item);
         }
 
         section.AppendChild(list);
-        (container ?? document.Body!).AppendChild(section);
+        (container ?? root).AppendChild(section);
     }
 
     // LaTeXML (arXiv) writes each footnote inline: a visible mark, then the note itself hidden in
     // a sibling span. The same note can be referenced more than once with the same mark.
-    private static void InlineNotes(IDocument document, string noteSelector, string markSelector, string contentSelector, string removeFromContent)
+    private static void InlineNotes(IDocument document, IElement root, string noteSelector, string markSelector, string contentSelector, string removeFromContent)
     {
-        var notes = document.QuerySelectorAll(noteSelector).ToList();
+        var notes = root.QuerySelectorAll(noteSelector).ToList();
         if (notes.Count == 0)
         {
             return;
@@ -452,10 +464,11 @@ internal static class FootnoteStandardizer
             var item = document.CreateElement("li");
             item.SetAttribute("id", "fn-" + key);
             item.InnerHtml = definitions[key];
+            UnwrapDefinitionWrappers(item);
             list.AppendChild(item);
         }
 
         section.AppendChild(list);
-        (container ?? document.Body!).AppendChild(section);
+        (container ?? root).AppendChild(section);
     }
 }

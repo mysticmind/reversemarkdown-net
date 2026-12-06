@@ -372,4 +372,87 @@ public static class PreprocessingSteps
         #endregion
         return markdown;
     }
+
+    // ---- Standardizing generator markup ----
+
+    public static string StandardizeMath()
+    {
+        #region sample_step_standardizemath
+        var config = new Config();
+        config.Preprocess.StandardizeMath();
+
+        // KaTeX output: a MathML copy with the TeX source, plus the rendered HTML.
+        var markdown = new Converter(config).Convert(
+            "<p>Area: <span class=\"katex\"><span class=\"katex-mathml\"><math><semantics>" +
+            "<mrow><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></mrow>" +
+            "<annotation encoding=\"application/x-tex\">\\pi r^2</annotation></semantics></math></span>" +
+            "<span class=\"katex-html\" aria-hidden=\"true\">πr2</span></span></p>");
+        // Area: \(\pi r^2\)
+        #endregion
+        return markdown;
+    }
+
+    public static string StandardizeCodeBlocks()
+    {
+        #region sample_step_standardizecodeblocks
+        var config = new Config();
+        config.Preprocess.StandardizeCodeBlocks();
+
+        // Pygments output with a line-number gutter.
+        var markdown = new Converter(config).Convert(
+            "<div class=\"highlight\"><pre><span class=\"lineno\">1</span><span class=\"kn\">import</span> os\n" +
+            "<span class=\"lineno\">2</span>print(os.name)</pre></div>");
+        // ```
+        // import os
+        // print(os.name)
+        // ```
+        #endregion
+        return markdown;
+    }
+
+    public static string StandardizeFootnotes()
+    {
+        #region sample_step_standardizefootnotes
+        var config = new Config();
+        config.Preprocess.StandardizeFootnotes();
+
+        // Substack-style notes: a numbered link to a definition in a footnotes block.
+        var markdown = new Converter(config).Convert(
+            "<p>A claim<sup><a href=\"#footnote-1\">1</a></sup>.</p>" +
+            "<div class=\"footnotes\"><div><sup id=\"footnote-1\">1</sup><p>The source.</p></div></div>");
+        // A claim[^1].
+        //
+        // [^1]: The source.
+        #endregion
+        return markdown;
+    }
+
+    public static string RestructureBlockLinks()
+    {
+        #region sample_step_restructureblocklinks
+        var config = new Config();
+        config.Preprocess.RestructureBlockLinks();
+
+        // A card: one link wrapping a heading and a summary.
+        var markdown = new Converter(config).Convert(
+            "<a href=\"/posts/1\"><h3>First post</h3><p>A short summary.</p></a>");
+        // ### [First post](/posts/1)
+        //
+        // A short summary.
+        #endregion
+        return markdown;
+    }
+
+    public static string RemoveHeadingPermalinks()
+    {
+        #region sample_step_removeheadingpermalinks
+        var config = new Config();
+        config.Preprocess.RemoveHeadingPermalinks();
+
+        var markdown = new Converter(config).Convert(
+            "<h2 id=\"install\">Install <a class=\"anchor\" href=\"#install\">#</a></h2>");
+        // ## Install
+        #endregion
+        return markdown;
+    }
 }

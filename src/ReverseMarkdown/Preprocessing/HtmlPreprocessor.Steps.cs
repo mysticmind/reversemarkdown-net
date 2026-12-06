@@ -611,6 +611,73 @@ public sealed partial class HtmlPreprocessor
         });
     }
 
+    // ---- Standardizing generator markup ----
+
+    /// <summary>
+    /// Rewrites math from KaTeX, MathJax 2 and 3, MathML, Wikipedia, Hurmet, <c>data-latex</c> style
+    /// attributes and LaTeX image services (codecogs, Google Charts) into
+    /// <c>&lt;span class="math inline|display"&gt;</c> holding LaTeX, which every flavor that has math
+    /// writes as math. The whole rendered widget is replaced, so a formula a page shows twice (the
+    /// rendered HTML plus a MathML copy) comes out once. MathML without a TeX source is converted to
+    /// LaTeX.
+    /// </summary>
+    /// <remarks>
+    /// Add it before <see cref="RemoveScripts"/> and <see cref="RemoveHidden"/>: MathJax 2 keeps the
+    /// TeX in <c>&lt;script type="math/tex"&gt;</c> and KaTeX hides its MathML copy.
+    /// </remarks>
+    public HtmlPreprocessor StandardizeMath() =>
+        Add("StandardizeMath()", MathStandardizer.Apply);
+
+    /// <summary>
+    /// Rewrites syntax-highlighter output (Prism, highlight.js, Pygments, Rouge, Chroma, Hexo,
+    /// react-syntax-highlighter, CodeMirror, Shiki and others) into plain
+    /// <c>&lt;pre&gt;&lt;code class="language-x"&gt;</c>: the code text line by line, without
+    /// line-number gutters, toolbars, language labels or copy buttons. The language is kept from
+    /// <c>language-x</c> classes, <c>data-lang</c> or the toolbar label.
+    /// </summary>
+    public HtmlPreprocessor StandardizeCodeBlocks() =>
+        Add("StandardizeCodeBlocks()", CodeStandardizer.Apply);
+
+    /// <summary>
+    /// Rewrites footnote markup the converter does not recognize into the shape it reads, so the
+    /// flavors with footnotes write <c>[^1]</c> references and definitions. Covers numbered links to
+    /// definitions in any footnotes block (Substack style), LaTeXML (arXiv) inline notes,
+    /// <c>data-definition</c> references to hidden notes, and bare <c>&lt;sup&gt;1&lt;/sup&gt;</c>
+    /// references whose notes sit in a labelled footnotes block or sidenote asides. A bare
+    /// <c>&lt;sup&gt;</c> only counts when a note with its number exists, so <c>x&lt;sup&gt;2&lt;/sup&gt;</c>
+    /// stays a superscript.
+    /// </summary>
+    /// <remarks>Add it before <see cref="RemoveHidden"/>: inline notes are usually hidden until clicked.</remarks>
+    public HtmlPreprocessor StandardizeFootnotes() =>
+        Add("StandardizeFootnotes()", FootnoteStandardizer.Apply);
+
+    /// <summary>
+    /// Restructures links that wrap blocks, such as a card <c>&lt;a&gt;&lt;h3&gt;Title&lt;/h3&gt;&lt;p&gt;Summary&lt;/p&gt;&lt;/a&gt;</c>,
+    /// which have no Markdown form: the link moves onto the heading inside it and the rest becomes
+    /// plain content. A block-wrapping link without a heading is unwrapped.
+    /// </summary>
+    public HtmlPreprocessor RestructureBlockLinks() =>
+        Add("RestructureBlockLinks()", LinkStandardizer.RestructureBlockLinks);
+
+    /// <summary>
+    /// Removes heading permalinks: links to a place on the same page that hold only an icon or a mark
+    /// (<c>#</c>, <c>¶</c>, <c>§</c>, 🔗 or nothing visible), inside a heading or with a
+    /// <c>permalink</c>, <c>anchor</c> or <c>headerlink</c> class.
+    /// </summary>
+    /// <param name="pageUrl">The page's own URL, to recognize absolute links back to it. Optional:
+    /// <c>#anchor</c> links are recognized without it.</param>
+    public HtmlPreprocessor RemoveHeadingPermalinks(string? pageUrl = null)
+    {
+        Uri? page = null;
+        if (pageUrl is not null && !Uri.TryCreate(pageUrl, UriKind.Absolute, out page))
+        {
+            throw new ArgumentException("The page URL must be absolute.", nameof(pageUrl));
+        }
+
+        return Add(page is null ? "RemoveHeadingPermalinks()" : $"RemoveHeadingPermalinks({page})",
+            root => LinkStandardizer.RemoveHeadingPermalinks(root, page));
+    }
+
     // ---- Shared implementation ----
 
     private HtmlPreprocessor AddTextReplacement(string name, Func<string, string> replace)

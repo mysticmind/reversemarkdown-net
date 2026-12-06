@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using AngleSharp.Dom;
 
-namespace ReverseMarkdown.Readability.Internal;
+namespace ReverseMarkdown.Preprocessing;
 
 // Rewrites every way a page renders math (KaTeX, MathJax 2 and 3, MathML, Wikipedia, Hurmet,
 // LaTeX image services, data attributes) into the one shape the converter reads as math:
@@ -24,16 +24,12 @@ internal static class MathStandardizer
     private static readonly Regex CodecogsUrl = new(@"latex\.codecogs\.com/[a-z]+(?:\.(?:image|latex))?\?(.+)$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
     private static readonly Regex GoogleChartUrl = new(@"chart\.apis\.google\.com/chart\?(?:.*&)?cht=tx&(?:.*&)?chl=([^&]+)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
-    public static void Apply(IDocument document)
+    public static void Apply(IElement root)
     {
-        var body = document.Body;
-        if (body is null)
-        {
-            return;
-        }
+        var body = root;
 
         // MathJax 2: the TeX lives in a script next to the rendered output.
-        foreach (var script in document.QuerySelectorAll("script[type^='math/tex' i]").ToList())
+        foreach (var script in root.QuerySelectorAll("script[type^='math/tex' i]").ToList())
         {
             var display = (script.GetAttribute("type") ?? "").Contains("mode=display", StringComparison.OrdinalIgnoreCase);
             RemoveMathJaxRendering(script);
@@ -74,9 +70,14 @@ internal static class MathStandardizer
             if (latex is not null)
             {
                 var display = image.ParentElement is { } parent && parent.Children.Length == 1 &&
-                              parent.LocalName is "p" or "div" or "center" && DomUtil.CollapseWhitespace(parent.TextContent).Length == 0;
+                              parent.LocalName is "p" or "div" or "center" && StandardizeDom.CollapseWhitespace(parent.TextContent).Length == 0;
                 Replace(image, latex, display);
             }
+        }
+
+        foreach (var span in root.QuerySelectorAll("[" + Marker + "]").ToList())
+        {
+            span.RemoveAttribute(Marker);
         }
     }
 
