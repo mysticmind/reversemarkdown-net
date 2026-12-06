@@ -52,7 +52,7 @@ Console.WriteLine(article.Markdown); // the article, without navigation, sidebar
 ## Sponsors
 
 Built and maintained in my spare time. [Sponsoring](https://github.com/sponsors/mysticmind) keeps it fast
-and up to date; Silver sponsors and above get their logo here and on NuGet.
+and up to date; Silver sponsors and above get their logo here.
 
 ### Founding sponsor
 
