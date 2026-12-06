@@ -102,7 +102,7 @@ namespace ReverseMarkdown.Readers
 
             // Footnote back-reference (↩ link inside a definition): suppress entirely.
             if (cls.Contains("footnote-back") || href.StartsWith("#fnref", StringComparison.OrdinalIgnoreCase)
-                || FootnoteHelper.IsBackArrow(element.TextContent))
+                || FootnoteHelper.IsBackArrow(element))
             {
                 return;
             }
@@ -1168,6 +1168,39 @@ namespace ReverseMarkdown.Readers
     /// <summary>Footnote id/key helpers shared by the anchor and section readers.</summary>
     internal static class FootnoteHelper
     {
+        // Whether the element's text is a back arrow, without building its whole TextContent:
+        // every link is checked, and the arrow is at most two characters, so the scan stops as
+        // soon as the text is longer than that.
+        public static bool IsBackArrow(IElement element)
+        {
+            char first = default, second = default;
+            var count = 0;
+            foreach (var node in element.GetDescendants())
+            {
+                if (node is not IText text)
+                {
+                    continue;
+                }
+
+                foreach (var c in text.Data)
+                {
+                    if (char.IsWhiteSpace(c))
+                    {
+                        continue;
+                    }
+
+                    switch (count++)
+                    {
+                        case 0: first = c; break;
+                        case 1: second = c; break;
+                        default: return false;
+                    }
+                }
+            }
+
+            return first == '\u21a9' && (count == 1 || second == '\ufe0e');
+        }
+
         public static bool IsBackArrow(string text)
         {
             var t = text.Trim();

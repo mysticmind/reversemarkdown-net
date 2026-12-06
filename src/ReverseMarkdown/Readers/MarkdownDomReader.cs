@@ -249,11 +249,11 @@ namespace ReverseMarkdown.Readers
             // or one with element children still passes through raw — those weird cases need it).
             // Convert <a> to a markdown link only when its text is URL-like (the case the GFM
             // autolinker would otherwise re-link); other <a> stay raw so weird hrefs round-trip.
-            var anchorText = element.TextContent;
+            // TextContent walks the whole subtree, so it is read only for the text-only <a> that
+            // needs it; reading it for every element made conversion O(size x depth).
             var gfmTextOnlyAnchor = tag == "a" && _config.Flavor == Config.MarkdownFlavor.GitHub &&
                                     element.Children.Length == 0 &&
-                                    !string.IsNullOrWhiteSpace(anchorText) &&
-                                    (anchorText.Contains("://") || anchorText.Contains('@') || anchorText.Contains("www."));
+                                    IsUrlLikeText(element.TextContent);
             // MultiMarkdown converts plain emphasis (em/i/strong/b with no attributes) to clean
             // markdown so its text-derived heading ids match; only tags it lacks markdown for, or
             // ones carrying attributes, pass through raw. CommonMark/GFM pass all of them through.
@@ -406,6 +406,11 @@ namespace ReverseMarkdown.Readers
             html = html.Replace("<tbody>", string.Empty).Replace("</tbody>", string.Empty);
             return html.Trim();
         }
+
+        // Text the GFM autolinker would turn into a link of its own.
+        private static bool IsUrlLikeText(string text) =>
+            !string.IsNullOrWhiteSpace(text) &&
+            (text.Contains("://") || text.Contains('@') || text.Contains("www."));
 
         // The element's serialized start tag (e.g. <a href="...">), taken verbatim from
         // AngleSharp's OuterHtml so attribute quoting/escaping is exactly preserved.
