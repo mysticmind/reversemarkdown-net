@@ -24,6 +24,14 @@ internal static class MainContentExtractor
 
     private sealed record Settings(bool Hidden, bool Exact, bool Partial, bool LowScore);
 
+    // The core preprocessing steps the extractor builds on. Stateless, so shared across threads.
+    private static readonly HtmlPreprocessor Standardize = new HtmlPreprocessor()
+        .StandardizeMath()
+        .StandardizeFootnotes()
+        .StandardizeCodeBlocks();
+
+    private static readonly HtmlPreprocessor BlockLinks = new HtmlPreprocessor().RestructureBlockLinks();
+
     private sealed class Run
     {
         public IElement Content = null!;
@@ -143,10 +151,9 @@ internal static class MainContentExtractor
             .SelectMany(s => body.QuerySelectorAll(s))
             .ToList();
 
-        // Before anything is removed: MathJax keeps its TeX in scripts, KaTeX hides its MathML.
-        MathStandardizer.Apply(document);
-        FootnoteStandardizer.Apply(document);
-        CodeStandardizer.Apply(document);
+        // Before anything is removed: MathJax keeps its TeX in scripts, KaTeX hides its MathML,
+        // and inline footnotes are hidden until clicked.
+        Standardize.Apply(document.DocumentElement!);
 
         foreach (var element in document.QuerySelectorAll(Patterns.AlwaysRemove).ToList())
         {
@@ -177,13 +184,13 @@ internal static class MainContentExtractor
         var listing = IsListing(run.Content);
         if (listing)
         {
-            RestructureCardLinks(run.Content);
+            BlockLinks.Apply(run.Content);
         }
 
         Clean(run, run.Content, options, settings, metadata, keep);
         if (!listing)
         {
-            RestructureCardLinks(run.Content);
+            BlockLinks.Apply(run.Content);
         }
         Normalize(run.Content, options, metadata.BaseUrl);
         run.Words = DomUtil.CountWords(DomUtil.Text(run.Content));
@@ -847,7 +854,7 @@ internal static class MainContentExtractor
             }
         }
 
-        RemovePermalinkIcons(content, baseUrl);
+        new HtmlPreprocessor().RemoveHeadingPermalinks(baseUrl?.AbsoluteUri).Apply(content);
         CollapseWhitespace(content);
 
         // Twice, because emptying a child can leave its parent empty.
@@ -1023,35 +1030,6 @@ internal static class MainContentExtractor
         return cards > 0 && cards >= DomUtil.CountWords(content) * 0.5;
     }
 
-    // A card wrapped in one link (<a><h3>Title</h3><p>Summary</p></a>) has no Markdown form: a
-    // link cannot hold blocks. The link moves onto the heading and the rest becomes plain text, as
-    // a reader would see it. Done before cleaning, since a fully linked card scores as navigation.
-    private static void RestructureCardLinks(IElement content)
-    {
-        foreach (var link in content.QuerySelectorAll("a[href]").ToList())
-        {
-            if (link.ParentElement is null || !link.Children.Any(c => DomUtil.IsBlock(c) || c.LocalName is "h1" or "h2" or "h3" or "h4" or "h5" or "h6"))
-            {
-                continue;
-            }
-
-            var heading = link.QuerySelector("h1, h2, h3, h4, h5, h6");
-            if (heading is not null && heading.QuerySelector("a") is null)
-            {
-                var inner = link.Owner!.CreateElement("a");
-                inner.SetAttribute("href", link.GetAttribute("href")!);
-                while (heading.FirstChild is { } child)
-                {
-                    inner.AppendChild(child);
-                }
-
-                heading.AppendChild(inner);
-            }
-
-            DomUtil.Unwrap(link);
-        }
-    }
-
     // Outside <pre>, HTML renders any run of spaces, tabs and newlines as one space. Source
     // indentation left as is reaches the converter, which escapes it at a line start (&#9;).
     private static void CollapseWhitespace(IElement content)
@@ -1086,32 +1064,6 @@ internal static class MainContentExtractor
 
     // Spaces, tabs and line breaks; not the non-breaking space, which is deliberate.
     private static readonly System.Text.RegularExpressions.Regex WhitespaceRun = new("[ \t\r\n\f]+");
-
-    // Heading permalinks: a link to a place on the same page holding only an icon or a mark
-    // (#, ¶, §, 🔗). They are navigation chrome inside the heading text.
-    private static void RemovePermalinkIcons(IElement content, Uri? baseUrl)
-    {
-        foreach (var link in content.QuerySelectorAll("a[href]").ToList())
-        {
-            var href = link.GetAttribute("href")!;
-            var samePage = href.StartsWith("#", StringComparison.Ordinal) ||
-                           (baseUrl is not null && Uri.TryCreate(href, UriKind.Absolute, out var target) &&
-                            target.Fragment.Length > 1 &&
-                            string.Equals(target.GetLeftPart(UriPartial.Path), baseUrl.GetLeftPart(UriPartial.Path), StringComparison.OrdinalIgnoreCase)) ||
-                           (link.ClassList.Any(c => c.Contains("permalink", StringComparison.OrdinalIgnoreCase) ||
-                                                    c.Contains("anchor", StringComparison.OrdinalIgnoreCase)) && href.Contains('#'));
-            if (!samePage || link.QuerySelector("img") is not null)
-            {
-                continue;
-            }
-
-            var text = link.TextContent.Trim();
-            if (text.Length == 0 || text is "#" or "\u00b6" or "\u00a7" or "\ud83d\udd17" or "\u2693" or "link")
-            {
-                link.Remove();
-            }
-        }
-    }
 
     // Whether an element sits among words: a sibling text node or inline element has text.
     private static bool InRunningText(IElement element)

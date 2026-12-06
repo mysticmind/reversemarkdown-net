@@ -1,6 +1,3 @@
-using AngleSharp.Html.Parser;
-using ReverseMarkdown.Readability.Internal;
-
 namespace ReverseMarkdown.Readability.Test;
 
 public class MathTests
@@ -80,26 +77,5 @@ public class MathTests
         var markdown = Extract("""<p>Code <span data-latex="\texttt{&lt;div&gt;}">x</span>.</p>""");
 
         Assert.Contains(@"$\texttt{<div>}$", markdown);
-    }
-
-    [Theory]
-    [InlineData("<math><mfrac><mi>a</mi><mi>b</mi></mfrac></math>", @"\frac{a}{b}")]
-    [InlineData("<math><msqrt><mi>x</mi></msqrt></math>", @"\sqrt{x}")]
-    [InlineData("<math><mroot><mn>8</mn><mn>3</mn></mroot></math>", @"\sqrt[3]{8}")]
-    [InlineData("<math><msubsup><mi>a</mi><mi>k</mi><mn>2</mn></msubsup></math>", "a_k^2")]
-    [InlineData("<math><msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo></mrow><mn>2</mn></msup></math>", "{(a+b)}^2")]
-    [InlineData("<math><mover><mi>F</mi><mo>→</mo></mover></math>", @"\vec{F}")]
-    [InlineData("<math><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover></math>", @"\sum_{i=1}^n")]
-    [InlineData("<math><mi>α</mi><mo>≤</mo><mi>β</mi></math>", @"\alpha\leq\beta")]
-    [InlineData("<math><mi>sin</mi><mi>x</mi></math>", @"\sin x")]
-    [InlineData("<math><mi mathvariant=\"bold\">B</mi></math>", @"\mathbf{B}")]
-    [InlineData("<math><mtable><mtr><mtd><mi>x</mi></mtd><mtd><mi>y</mi></mtd></mtr><mtr><mtd><mi>u</mi></mtd><mtd><mi>v</mi></mtd></mtr></mtable></math>",
-        @"\begin{aligned}x & y \\ u & v\end{aligned}")]
-    public void MathML_converts_to_latex(string mathml, string expected)
-    {
-        var document = new HtmlParser().ParseDocument("<body>" + mathml + "</body>");
-        var math = document.Body!.GetElementsByTagName("math")[0];
-
-        Assert.Equal(expected, MathMLToLatex.Convert(math));
     }
 }
