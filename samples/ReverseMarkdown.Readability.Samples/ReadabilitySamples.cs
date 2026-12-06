@@ -1,5 +1,8 @@
 using System;
 using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Threading.Tasks;
 using ReverseMarkdown;
 using ReverseMarkdown.Readability;
 
@@ -149,5 +152,37 @@ public static class ReadabilitySamples
         // ...
         #endregion
         return markdown;
+    }
+
+    // Fetching takes an HttpClient so the sample runs offline in tests, against a fake handler.
+    public static async Task<MainContent> FetchAndExtract(HttpClient http)
+    {
+        #region sample_readability_fetch
+        var url = "https://blog.example.com/posts/caching";
+        var html = await http.GetStringAsync(url);
+
+        var article = new Converter().ExtractMainContent(html, new ExtractOptions
+        {
+            BaseUrl = new Uri(url), // the page's own URL, to resolve its relative links and images
+        });
+        #endregion
+        return article;
+    }
+
+    public static HttpClient CreateProxyClient()
+    {
+        #region sample_readability_fetch_proxy
+        var http = new HttpClient(new HttpClientHandler
+        {
+            Proxy = new WebProxy("http://proxy.example.com:8080")
+            {
+                Credentials = new NetworkCredential("user", "password"),
+            },
+            UseProxy = true,
+            AutomaticDecompression = DecompressionMethods.All,
+        });
+        http.DefaultRequestHeaders.UserAgent.ParseAdd("MyApp/1.0 (+https://example.com/bot)");
+        #endregion
+        return http;
     }
 }

@@ -32,6 +32,29 @@ repeats it is dropped from the content.
 Links and emphasis always come out as Markdown, even in the GitHub and CommonMark flavors, whose
 default for ordinary conversion is to keep inline tags as HTML.
 
+## Fetching a page
+
+`ExtractMainContent` takes the page's HTML rather than a URL. Getting the HTML is a separate job
+with many valid answers (a plain HTTP request, a headless browser for pages that render with
+JavaScript, a crawler, a proxy service, a cache or an archive), so it stays yours to choose. It also
+keeps extraction free of network calls: synchronous, deterministic and safe to run on untrusted
+input.
+
+With `HttpClient`, pass the page's URL as `BaseUrl` so its relative links and images resolve:
+
+snippet: sample_readability_fetch
+
+To go through a proxy, or to identify your client, configure the `HttpClient`:
+
+snippet: sample_readability_fetch_proxy
+
+A few things worth knowing when fetching:
+
+- **JavaScript-rendered pages** return little more than an empty shell to a plain request. Render
+  them in a headless browser (such as Playwright for .NET) and pass its page content instead.
+- **Identify your client** with a `User-Agent`, and respect each site's `robots.txt` and terms.
+- **Reuse one `HttpClient`** across requests rather than creating one per page.
+
 ## Metadata
 
 The page's metadata comes back alongside the content. Each field is read from the most specific
