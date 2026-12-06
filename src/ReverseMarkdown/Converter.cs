@@ -8,6 +8,7 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using AngleSharp;
+using ReverseMarkdown.Helpers;
 using AngleSharp.Html.Parser;
 using ReverseMarkdown.Dom;
 using ReverseMarkdown.Readers;
@@ -31,7 +32,7 @@ namespace ReverseMarkdown {
         public Converter(Config config)
         {
             Config = config;
-            _htmlParser = new HtmlParser();
+            _htmlParser = HtmlParserFactory.Create();
             _markdownDomReader = new MarkdownDomReader(config);
         }
 
@@ -70,7 +71,7 @@ namespace ReverseMarkdown {
         public Converter(Config config, params Assembly[]? additionalAssemblies)
         {
             Config = config;
-            _htmlParser = new HtmlParser();
+            _htmlParser = HtmlParserFactory.Create();
             _markdownDomReader = additionalAssemblies is { Length: > 0 }
                 ? new MarkdownDomReader(config, additionalAssemblies)
                 : new MarkdownDomReader(config);
