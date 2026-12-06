@@ -17,13 +17,13 @@ Find it useful? [Sponsor ReverseMarkdown ❤](https://github.com/sponsors/mystic
 | Package | What it does |
 |---|---|
 | [ReverseMarkdown](https://www.nuget.org/packages/ReverseMarkdown/) | Converts HTML to Markdown in seven flavors. |
-| [ReverseMarkdown.Readability](https://www.nuget.org/packages/ReverseMarkdown.Readability/) (preview) | Extracts the main content of a web page as Markdown, with title, author and date. |
+| [ReverseMarkdown.Readability](https://www.nuget.org/packages/ReverseMarkdown.Readability/) (0.x) | Extracts the main content of a web page as Markdown, with title, author and date. |
 
 ## Install
 
 ```bash
 dotnet add package ReverseMarkdown
-dotnet add package ReverseMarkdown.Readability --prerelease   # optional: main-content extraction
+dotnet add package ReverseMarkdown.Readability   # optional: main-content extraction
 ```
 
 ## Quick start
@@ -119,7 +119,7 @@ Targets `netstandard2.0`, `net8.0`, `net9.0` and `net10.0`, so it runs on .NET F
 
 ## ReverseMarkdown.Readability
 
-> **Preview.** The API may change before 1.0, and extraction results improve between versions.
+> **Early version (0.x).** The API may change before 1.0, and extraction results improve between versions.
 
 `converter.ExtractMainContent(html)` returns the main content of a web page and its metadata, in
 the spirit of Firefox Reader View (Readability) and Defuddle, written from scratch on AngleSharp and

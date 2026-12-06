@@ -5,8 +5,8 @@ navigation, ads, sidebars, cookie banners and other page furniture, as clean Mar
 the page's title, author, publication date and other metadata. It works like Firefox Reader View
 (Readability) and Defuddle, written from scratch on AngleSharp and ReverseMarkdown.
 
-::: warning Preview
-ReverseMarkdown.Readability is a preview (0.x). The API may change before 1.0, and extraction
+::: warning Early version
+ReverseMarkdown.Readability is an early version (0.x). The API may change before 1.0, and extraction
 results improve between versions.
 :::
 
@@ -15,7 +15,7 @@ results improve between versions.
 It is a separate package that builds on ReverseMarkdown:
 
 ```bash
-dotnet add package ReverseMarkdown.Readability --prerelease
+dotnet add package ReverseMarkdown.Readability
 ```
 
 ## Quick start

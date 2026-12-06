@@ -75,7 +75,7 @@ export default defineConfig({
         ],
       },
       {
-        text: 'Readability (preview)',
+        text: 'Readability',
         items: [
           { text: 'Extract main content', link: '/readability' },
         ],

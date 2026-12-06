@@ -35,7 +35,7 @@ features:
     link: /guide/getting-started#writing-to-a-textwriter
     linkText: How to use it
   - title: Main-content extraction
-    details: The ReverseMarkdown.Readability package gets just the article from a web page, with title, author and date, like Firefox Reader View. Preview.
+    details: The ReverseMarkdown.Readability package gets just the article from a web page, with title, author and date, like Firefox Reader View.
     link: /readability
     linkText: Extract main content
   - title: Fast and lean
