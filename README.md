@@ -58,7 +58,7 @@ and up to date; Silver sponsors and above get their logo here and on NuGet.
 
 ReverseMarkdown is sponsored by [Byteful](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=reversemarkdown_net_github_sponsorship).
 
-[![Sponsor advertisement: Byteful, ethically sourced proxies, built in the UK. Use code REVERSEMD10 for 10% off.](https://raw.githubusercontent.com/mysticmind/reversemarkdown-net/master/assets/sponsors/byteful-728.png)](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=reversemarkdown_net_github_sponsorship)
+[![Sponsor advertisement: Byteful, ethically sourced proxies, built in the UK. Use code REVERSEMD10 for 10% off.](https://raw.githubusercontent.com/mysticmind/reversemarkdown-net/master/assets/sponsors/slot-1.png)](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=reversemarkdown_net_github_sponsorship)
 
 *Sponsored. Claims in the banner are Byteful's own.*
 
