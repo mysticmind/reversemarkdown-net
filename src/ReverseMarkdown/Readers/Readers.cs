@@ -1175,30 +1175,40 @@ namespace ReverseMarkdown.Readers
         {
             char first = default, second = default;
             var count = 0;
-            foreach (var node in element.GetDescendants())
+            return Scan(element, ref first, ref second, ref count) &&
+                   first == '\u21a9' && (count == 1 || second == '\ufe0e');
+        }
+
+        // Collects the first two visible characters below node; false as soon as there is a third.
+        // Walks ChildNodes directly: GetDescendants allocates an iterator stack for every link.
+        private static bool Scan(INode node, ref char first, ref char second, ref int count)
+        {
+            foreach (var child in node.ChildNodes)
             {
-                if (node is not IText text)
+                if (child is IText text)
                 {
-                    continue;
+                    foreach (var c in text.Data)
+                    {
+                        if (char.IsWhiteSpace(c))
+                        {
+                            continue;
+                        }
+
+                        switch (count++)
+                        {
+                            case 0: first = c; break;
+                            case 1: second = c; break;
+                            default: return false;
+                        }
+                    }
                 }
-
-                foreach (var c in text.Data)
+                else if (child.HasChildNodes && !Scan(child, ref first, ref second, ref count))
                 {
-                    if (char.IsWhiteSpace(c))
-                    {
-                        continue;
-                    }
-
-                    switch (count++)
-                    {
-                        case 0: first = c; break;
-                        case 1: second = c; break;
-                        default: return false;
-                    }
+                    return false;
                 }
             }
 
-            return first == '\u21a9' && (count == 1 || second == '\ufe0e');
+            return true;
         }
 
         public static bool IsBackArrow(string text)
