@@ -27,7 +27,7 @@
   <!-- JSON-LD (schema.org) metadata is read with System.Text.Json's JsonDocument, which is
        reflection-free and AOT-safe. It is in the box from net8.0 on. -->
   <ItemGroup Condition="$(TargetFramework.StartsWith('netstandard'))">
-    <PackageReference Include="System.Text.Json" Version="10.0.6" />
+    <PackageReference Include="System.Text.Json" Version="10.0.16" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="ReverseMarkdown.Readability.Test" />
