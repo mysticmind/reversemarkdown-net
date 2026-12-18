@@ -35,8 +35,8 @@ features:
     link: /guide/getting-started#writing-to-a-textwriter
     linkText: How to use it
   - title: Main-content extraction
-    details: The ReverseMarkdown.Readability package gets just the article from a web page, with title, author and date, like Firefox Reader View.
-    link: /readability
+    details: The ReverseMarkdown.Readability package gets just the article from a web page, with title, author and date, like Firefox Reader View. It now lives in its own repository.
+    link: https://mysticmind.github.io/reversemarkdown-readability/
     linkText: Extract main content
   - title: Fast and lean
     details: Roughly 2 to 2.6× faster than v5 with about 2.7× less memory. 6.3.0 cuts allocations by up to 58% on real-world pages.

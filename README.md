@@ -6,7 +6,8 @@ Fast, spec-compliant HTML to Markdown converter for .NET, built on AngleSharp's 
 seven output flavors and a preprocessing pipeline for real-world HTML. It is
 [trimming and Native AOT ready](https://mysticmind.github.io/reversemarkdown-net/guide/supported-frameworks#trimming-and-native-aot).
 Its companion package,
-**ReverseMarkdown.Readability**, extracts just the article from a web page, like Firefox Reader View.
+**[ReverseMarkdown.Readability](https://github.com/mysticmind/reversemarkdown-readability)**, extracts just the article from a web page, like Firefox Reader View;
+it has moved out to its own repository.
 
 📖 [Documentation](https://mysticmind.github.io/reversemarkdown-net/) · Using v5? See the [v5 docs](https://github.com/mysticmind/reversemarkdown-net/blob/5.x/README.md).
 
@@ -19,7 +20,7 @@ Find it useful? [Sponsor ReverseMarkdown ❤](https://github.com/sponsors/mystic
 | Package | What it does |
 |---|---|
 | [ReverseMarkdown](https://www.nuget.org/packages/ReverseMarkdown/) | Converts HTML to Markdown in seven flavors. |
-| [ReverseMarkdown.Readability](https://www.nuget.org/packages/ReverseMarkdown.Readability/) (0.x) | Extracts the main content of a web page as Markdown, with title, author and date. |
+| [ReverseMarkdown.Readability](https://www.nuget.org/packages/ReverseMarkdown.Readability/) (0.x) | Extracts the main content of a web page as Markdown, with title, author and date. Moved to its own repository: [reversemarkdown-readability](https://github.com/mysticmind/reversemarkdown-readability) · [Docs](https://mysticmind.github.io/reversemarkdown-readability/) |
 
 ## Install
 
@@ -121,10 +122,14 @@ Targets `netstandard2.0`, `net8.0`, `net9.0` and `net10.0`, so it runs on .NET F
 
 ## ReverseMarkdown.Readability
 
+> **Moved: ReverseMarkdown.Readability has moved out of this repository to its own repository,
+> [mysticmind/reversemarkdown-readability](https://github.com/mysticmind/reversemarkdown-readability).** Its code, issues, releases and
+> [documentation](https://mysticmind.github.io/reversemarkdown-readability/) live there now. The NuGet package name is unchanged.
+
 > **Early version (0.x).** The API may change before 1.0, and extraction results improve between versions.
 
 `converter.ExtractMainContent(html)` returns the main content of a web page and its metadata, in
-the spirit of Firefox Reader View (Readability) and Defuddle, written from scratch on AngleSharp and
+the spirit of Firefox Reader View ([Readability](https://github.com/mozilla/readability)) and [Defuddle](https://github.com/kepano/defuddle), written from scratch on AngleSharp and
 ReverseMarkdown. It runs in .NET with no browser or JavaScript runtime.
 
 - **Clean content**: the article without navigation, sidebars, ads, share bars, cookie banners,
@@ -138,7 +143,7 @@ ReverseMarkdown. It runs in .NET with no browser or JavaScript runtime.
 - **Diagnostics**: see which element was chosen and every element removed, with the reason.
 - **Quality**: tested against all 250 pages of Defuddle's test corpus, at a mean content F1 of 96%.
 
-See [Extract main content](https://mysticmind.github.io/reversemarkdown-net/readability).
+See the [ReverseMarkdown.Readability documentation](https://mysticmind.github.io/reversemarkdown-readability/) to get started.
 
 ## Documentation
 
@@ -150,7 +155,7 @@ The full guide lives at **[mysticmind.github.io/reversemarkdown-net](https://mys
 - [Configuration reference](https://mysticmind.github.io/reversemarkdown-net/configuration)
 - [HTML Preprocessing](https://mysticmind.github.io/reversemarkdown-net/preprocessing)
 - [Extending (custom readers, recipes)](https://mysticmind.github.io/reversemarkdown-net/extending)
-- [Extract main content (ReverseMarkdown.Readability)](https://mysticmind.github.io/reversemarkdown-net/readability)
+- [ReverseMarkdown.Readability: extract main content](https://mysticmind.github.io/reversemarkdown-readability/) (separate site)
 - [Migrating from v5](https://mysticmind.github.io/reversemarkdown-net/migration)
 
 ## Acknowledgements
@@ -158,7 +163,6 @@ The full guide lives at **[mysticmind.github.io/reversemarkdown-net](https://mys
 - A very early version of ReverseMarkdown drew on ideas from the Ruby converter [xijo/reverse_markdown](https://github.com/xijo/reverse_markdown), which also gave it its name.
 - HTML parsing is done by [AngleSharp](https://anglesharp.github.io/).
 - Conversion is tested against the [CommonMark spec](https://spec.commonmark.org/), [cmark-gfm](https://github.com/github/cmark-gfm) and [pandoc](https://pandoc.org/).
-- ReverseMarkdown.Readability follows the approach of [Mozilla Readability](https://github.com/mozilla/readability) (Firefox Reader View) and [Defuddle](https://github.com/kepano/defuddle), whose test corpus it is measured against.
 
 ## License
 
