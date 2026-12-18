@@ -97,7 +97,8 @@ A few things worth knowing when fetching:
 - **Reuse one `HttpClient`** across requests rather than creating one per page.
 
 This converts the whole page, navigation and footer included. To get just the article, with its
-title, author and date, see [Extract main content](/readability).
+title, author and date, see
+[ReverseMarkdown.Readability](https://mysticmind.github.io/reversemarkdown-readability/guide/getting-started).
 
 See [Configuration](/configuration) for the full option reference and [Flavors](/flavors/) for the
 available output flavors.

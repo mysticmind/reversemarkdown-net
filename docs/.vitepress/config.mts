@@ -48,7 +48,8 @@ export default defineConfig({
       { text: 'Configuration', link: '/configuration' },
       { text: 'Preprocessing', link: '/preprocessing' },
       { text: 'Extending', link: '/extending' },
-      { text: 'Readability', link: '/readability' },
+      // ReverseMarkdown.Readability has its own repository and docs site.
+      { text: 'Readability', link: 'https://mysticmind.github.io/reversemarkdown-readability/' },
       { text: 'Migrate from v5', link: '/migration' },
       { text: 'NuGet', link: 'https://www.nuget.org/packages/ReverseMarkdown/' },
     ],
@@ -77,7 +78,8 @@ export default defineConfig({
       {
         text: 'Readability',
         items: [
-          { text: 'Extract main content', link: '/readability' },
+          { text: 'Extract main content', link: 'https://mysticmind.github.io/reversemarkdown-readability/guide/getting-started' },
+          { text: 'GitHub repository', link: 'https://github.com/mysticmind/reversemarkdown-readability' },
         ],
       },
       {

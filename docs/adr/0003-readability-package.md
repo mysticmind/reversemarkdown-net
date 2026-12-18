@@ -3,6 +3,10 @@
 - Status: **Accepted**
 - Date: 2026-12-06
 - Context branch: `feat/readability`
+- Update 2026-12-18: the package moved to its own repository,
+  [mysticmind/reversemarkdown-readability](https://github.com/mysticmind/reversemarkdown-readability), released and documented separately. The
+  decision to make it a separate package stands; the notes below on releasing both packages
+  together describe the period it lived here.
 
 ## Context
 
