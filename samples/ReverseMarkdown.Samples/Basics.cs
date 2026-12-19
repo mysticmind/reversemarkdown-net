@@ -1,4 +1,6 @@
+using System;
 using System.IO;
+using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using ReverseMarkdown;
@@ -40,6 +42,29 @@ public static class Basics
 
         var converter = new Converter(config);
         #endregion
+    }
+
+    public static string ReadFromStream()
+    {
+        #region sample_read_from_stream
+        var converter = new Converter();
+
+        // The encoding comes from the page itself: byte order mark, then <meta charset>.
+        using var file = File.OpenRead("page.html");
+        var markdown = converter.Convert(file);
+        #endregion
+        return markdown;
+    }
+
+    public static async Task<string> ReadFromHttp(HttpClient http, Uri url)
+    {
+        #region sample_read_from_http
+        var converter = new Converter();
+
+        using var body = await http.GetStreamAsync(url);
+        var markdown = await converter.ConvertAsync(body);
+        #endregion
+        return markdown;
     }
 
     public static void StreamToWriter(string html)

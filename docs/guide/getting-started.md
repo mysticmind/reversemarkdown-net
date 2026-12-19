@@ -33,6 +33,26 @@ grouped options such as `Links`, `Formatting`, and `Tags`:
 
 snippet: sample_with_config
 
+## Reading from a stream
+
+`Convert` also takes a `Stream`, such as a file or an HTTP response body. The bytes are decoded the
+way a browser decodes them: from a byte order mark, then a `<meta charset>` or `http-equiv`
+declaration, falling back to UTF-8. That gets pages in other encodings right where reading them into
+a string yourself would guess wrong.
+
+snippet: sample_read_from_stream
+
+`ConvertAsync` reads the stream without blocking:
+
+snippet: sample_read_from_http
+
+The result is the same as converting the decoded string, preprocessing steps included. `Parse` has
+the same overloads. The stream is read to the end and left open. Decoding takes one extra parse, so
+a stream costs about 15% more than a string you already have.
+
+Pages in legacy encodings such as windows-1252 or Shift_JIS need the code page encodings registered
+once on .NET (not .NET Framework): `Encoding.RegisterProvider(CodePagesEncodingProvider.Instance)`.
+
 ## Writing to a TextWriter
 
 `Convert` returns the Markdown as a string. When the output is headed for a file or any other
@@ -45,8 +65,8 @@ The output is identical to the string overload, including trimming and the confi
 an internal buffer, but it skips the full-size copies the string overload makes to produce the final
 string, which matters on large documents.
 
-Only the output side streams. The HTML input is still a string, and it is parsed into an in-memory
-document before anything is written.
+The input, string or [stream](#reading-from-a-stream), is parsed into an in-memory document before
+anything is written.
 
 The converter writes to the writer but does not flush, close or dispose it; that stays with the
 caller (the `using` above does it for a file).

@@ -140,6 +140,66 @@ namespace ReverseMarkdown {
         }
 
         /// <summary>
+        /// Converts HTML read from <paramref name="html"/>, as <see cref="Convert(string)"/> does.
+        /// The text encoding is detected the way a browser does it: from a byte order mark, then a
+        /// <c>&lt;meta charset&gt;</c> or <c>http-equiv</c> declaration, falling back to UTF-8. The
+        /// stream is read to the end and left open.
+        /// </summary>
+        /// <remarks>Pages in legacy encodings such as windows-1252 or Shift_JIS need
+        /// <c>System.Text.Encoding.CodePages</c> registered on .NET (not .NET Framework):
+        /// <c>Encoding.RegisterProvider(CodePagesEncodingProvider.Instance)</c>.</remarks>
+        public string Convert(Stream html) => Convert(ReadHtml(html));
+
+        /// <summary>
+        /// Reads HTML from <paramref name="html"/> without blocking and converts it, as
+        /// <see cref="Convert(Stream)"/> does.
+        /// </summary>
+        public async Task<string> ConvertAsync(Stream html, CancellationToken cancellationToken = default) =>
+            Convert(await ReadHtmlAsync(html, cancellationToken).ConfigureAwait(false));
+
+        /// <summary>
+        /// Parses HTML read from <paramref name="html"/>, as <see cref="Parse(string)"/> does, with
+        /// the encoding detected as <see cref="Convert(Stream)"/> describes.
+        /// </summary>
+        public MarkdownDocument Parse(Stream html) => Parse(ReadHtml(html));
+
+        /// <summary>
+        /// Parses HTML read from <paramref name="html"/>, as <see cref="Parse(string, ParseOptions)"/>
+        /// does, with the encoding detected as <see cref="Convert(Stream)"/> describes.
+        /// </summary>
+        public MarkdownDocument Parse(Stream html, ParseOptions options) => Parse(ReadHtml(html), options);
+
+        // AngleSharp decodes the bytes as a browser would (byte order mark, then a meta charset
+        // declaration, then UTF-8) and keeps the decoded text, which then takes the string path so
+        // text preprocessing steps and the flavor checks see exactly what they would for a string.
+        private string ReadHtml(Stream html)
+        {
+            RequireReadable(html);
+            return _htmlParser.ParseDocument(html).Source.Text;
+        }
+
+        private async Task<string> ReadHtmlAsync(Stream html, CancellationToken cancellationToken)
+        {
+            RequireReadable(html);
+            var document = await _htmlParser.ParseDocumentAsync(html, cancellationToken).ConfigureAwait(false);
+            cancellationToken.ThrowIfCancellationRequested();
+            return document.Source.Text;
+        }
+
+        private static void RequireReadable(Stream html)
+        {
+            if (html is null)
+            {
+                throw new ArgumentNullException(nameof(html));
+            }
+
+            if (!html.CanRead)
+            {
+                throw new ArgumentException("The stream cannot be read.", nameof(html));
+            }
+        }
+
+        /// <summary>
         /// Applies the configured <see cref="Config.Preprocess"/> steps to <paramref name="html"/>
         /// and returns the transformed HTML. <see cref="Convert"/> and <see cref="Parse(string)"/>
         /// do this for you; call it directly to inspect, cache or further process the preprocessed
