@@ -60,7 +60,7 @@ snippet: sample_step_removeempty
 
 ## Transforming elements and content
 
-At a glance: [`Rename`](#rename) | [`Unwrap`](#unwrap) | [`Wrap`](#wrap) |
+At a glance: [`Rename`](#rename) | [`ShiftHeadings`](#shiftheadings) | [`Unwrap`](#unwrap) | [`Wrap`](#wrap) |
 [`ReplaceWith`](#replacewith) | [`ReplaceWithText`](#replacewithtext) | [`Transform`](#transform) |
 [`ReplaceText`](#replacetext)
 
@@ -69,6 +69,15 @@ At a glance: [`Rename`](#rename) | [`Unwrap`](#unwrap) | [`Wrap`](#wrap) |
 `Rename(selector, tagName)` changes the tag, keeping attributes and children.
 
 snippet: sample_step_rename
+
+### ShiftHeadings
+
+`ShiftHeadings(offset)` moves every heading down (a positive offset) or up (a negative one) by that
+many levels, stopping at `h6` and `h1`; the offset is from -5 to 5. Use it to fit converted HTML
+under a heading of your own: `ShiftHeadings(1)` turns the page's `h1` into `##`. Unlike
+`Rename("h1", "h2")`, every level moves, so the outline keeps its shape.
+
+snippet: sample_step_shiftheadings
 
 ### Unwrap
 

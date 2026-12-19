@@ -120,6 +120,45 @@ namespace ReverseMarkdown.Test
         // ---- Element and content transformation ----
 
         [Fact]
+        public void ShiftHeadings_moves_every_level_down_and_stops_at_h6()
+        {
+            var md = Convert(
+                "<h1 id=\"a\">One</h1><h2>Two</h2><h5>Five</h5><h6>Six</h6>",
+                p => p.ShiftHeadings(2));
+
+            Assert.Equal("### One\n\n#### Two\n\n###### Five\n\n###### Six", md);
+        }
+
+        [Fact]
+        public void ShiftHeadings_moves_up_and_stops_at_h1()
+        {
+            var md = Convert("<h1>One</h1><h3>Three</h3>", p => p.ShiftHeadings(-1));
+
+            Assert.Equal("# One\n\n## Three", md);
+        }
+
+        [Fact]
+        public void ShiftHeadings_keeps_attributes_and_inline_content()
+        {
+            var config = new Config();
+            config.Preprocess.ShiftHeadings(1);
+
+            var html = new Converter(config).Preprocess("<h1 id=\"top\" class=\"title\">Hello <em>world</em></h1>");
+
+            Assert.Contains("<h2 id=\"top\" class=\"title\">Hello <em>world</em></h2>", html);
+        }
+
+        [Fact]
+        public void ShiftHeadings_zero_changes_nothing() =>
+            Assert.Equal("# One", Convert("<h1>One</h1>", p => p.ShiftHeadings(0)));
+
+        [Theory]
+        [InlineData(6)]
+        [InlineData(-6)]
+        public void ShiftHeadings_rejects_offsets_outside_minus_five_to_five(int offset) =>
+            Assert.Throws<System.ArgumentOutOfRangeException>(() => new Config().Preprocess.ShiftHeadings(offset));
+
+        [Fact]
         public void Rename_changes_the_tag_and_keeps_attributes_and_children()
         {
             var md = Convert(
