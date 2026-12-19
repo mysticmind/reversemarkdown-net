@@ -362,12 +362,22 @@ snippet: sample_step_removeheadingpermalinks
 
 ## Rewriting URLs
 
-`ResolveRelativeUrls(baseUrl)` turns relative `href`, `src` and `poster` values into absolute URLs,
-so links and images survive out of their original page. Absolute URLs (including `data:` and
+`ResolveRelativeUrls(baseUrl)` turns relative URLs into absolute ones, so links and images survive
+out of their original page. It covers `href`, `src`, `poster`, every candidate in `srcset`, and the
+lazy-loading attributes images keep their real address in (`data-src`, `data-srcset`,
+`data-original`, `data-lazy-src`, `data-original-src`). Absolute URLs (including `data:` and
 `mailto:`) and in-page `#anchor` references are left alone; protocol-relative `//host/path` values
 pick up the base scheme.
 
 snippet: sample_step_resolverelativeurls
+
+`RewriteUrls(rewrite)` calls your function for every URL in the same attributes and puts back what
+it returns; return `null` to keep a URL. The function gets the URL as written, the element and the
+attribute it came from. A `srcset` comes one candidate at a time, without its `640w` or `2x`
+descriptor, which is kept. Add it after `ResolveRelativeUrls` to work with absolute URLs. Use it to
+point images at local copies, add tracking parameters, or swap a CDN host:
+
+snippet: sample_step_rewriteurls
 
 A fuller extraction pipeline, converting just the article body of a scraped page:
 

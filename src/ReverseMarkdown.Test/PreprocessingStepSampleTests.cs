@@ -121,6 +121,10 @@ namespace ReverseMarkdown.Test
                 Norm(PreprocessingSteps.ResolveRelativeUrls()));
 
         [Fact]
+        public void RewriteUrls_sample() =>
+            Assert.Equal("![photo](images/photo.png) [home](https://example.com/)", Norm(PreprocessingSteps.RewriteUrls()));
+
+        [Fact]
         public void CellListHandling_sample() =>
             Assert.Equal(
                 "| Steps |\n| --- |\n| 1. **Submit** the request<br>2. Wait for approval |",
@@ -167,7 +171,7 @@ namespace ReverseMarkdown.Test
             "ReplaceTextOrdinal", "ReplaceTextRegex", "ReplaceWith", "ReplaceWithText",
             "ResolveRelativeUrls", "SimplifyTableCellHtml", "TableCellScopedCleanup", "Transform",
             "Unwrap", "Wrap", "StandardizeMath", "StandardizeCodeBlocks", "StandardizeFootnotes",
-            "RestructureBlockLinks", "RemoveHeadingPermalinks", "ShiftHeadings"
+            "RestructureBlockLinks", "RemoveHeadingPermalinks", "ShiftHeadings", "RewriteUrls"
         ];
 
         // Every HtmlPreprocessor helper that a worked example above demonstrates.
@@ -178,7 +182,7 @@ namespace ReverseMarkdown.Test
             "RemoveStyleSheets", "RemoveStyles", "RemoveWhere", "Rename", "ReplaceText", "ReplaceWith",
             "ReplaceWithText", "ResolveRelativeUrls", "SimplifyTableCellHtml", "Transform", "Unwrap", "Wrap",
             "StandardizeMath", "StandardizeCodeBlocks", "StandardizeFootnotes", "RestructureBlockLinks",
-            "RemoveHeadingPermalinks", "ShiftHeadings"
+            "RemoveHeadingPermalinks", "ShiftHeadings", "RewriteUrls"
         ];
 
         [Fact]

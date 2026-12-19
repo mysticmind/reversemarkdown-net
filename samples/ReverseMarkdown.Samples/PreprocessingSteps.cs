@@ -387,6 +387,23 @@ public static class PreprocessingSteps
         return markdown;
     }
 
+    public static string RewriteUrls()
+    {
+        #region sample_step_rewriteurls
+        var config = new Config();
+        config.Preprocess.RewriteUrls(url =>
+            url.Element.LocalName == "img"
+                ? "images/" + url.Url.Substring(url.Url.LastIndexOf('/') + 1)
+                : null); // null keeps the URL as it is
+
+        var markdown = new Converter(config).Convert(
+            "<p><img src=\"https://cdn.example.com/a/photo.png\" alt=\"photo\"> " +
+            "<a href=\"https://example.com/\">home</a></p>");
+        // ![photo](images/photo.png) [home](https://example.com/)
+        #endregion
+        return markdown;
+    }
+
     // ---- Standardizing generator markup ----
 
     public static string StandardizeMath()

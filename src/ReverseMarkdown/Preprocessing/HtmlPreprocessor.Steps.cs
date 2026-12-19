@@ -627,10 +627,12 @@ public sealed partial class HtmlPreprocessor
     // ---- URLs ----
 
     /// <summary>
-    /// Rewrites relative <c>href</c>, <c>src</c> and <c>poster</c> values into absolute URLs against
-    /// <paramref name="baseUrl"/>, so links and images survive out of their original page. Absolute
-    /// URLs (including <c>data:</c> and <c>mailto:</c>) and in-page <c>#anchor</c> references are
-    /// left alone.
+    /// Rewrites relative URLs into absolute URLs against <paramref name="baseUrl"/>, so links and
+    /// images survive out of their original page: <c>href</c>, <c>src</c>, <c>poster</c>, every
+    /// candidate in <c>srcset</c>, and the lazy-loading attributes images keep their real address in
+    /// (<c>data-src</c>, <c>data-srcset</c>, <c>data-original</c>, <c>data-lazy-src</c>,
+    /// <c>data-original-src</c>). Absolute URLs (including <c>data:</c> and <c>mailto:</c>) and
+    /// in-page <c>#anchor</c> references are left alone.
     /// </summary>
     public HtmlPreprocessor ResolveRelativeUrls(string baseUrl)
     {
@@ -640,14 +642,86 @@ public sealed partial class HtmlPreprocessor
         }
 
         return Add($"ResolveRelativeUrls({baseUri})", root =>
+            ForEachUrl(root, (_, _, url) => Resolve(url, baseUri)));
+    }
+
+    /// <summary>
+    /// Calls <paramref name="rewrite"/> for every URL in the document and puts back what it returns,
+    /// or keeps the URL when it returns <c>null</c>. It sees the same attributes as
+    /// <see cref="ResolveRelativeUrls"/>, every candidate of a <c>srcset</c> on its own, and every
+    /// value as written, <c>#anchor</c> and <c>data:</c> included. Use it to point images at local
+    /// copies, add tracking parameters, or swap a CDN host.
+    /// </summary>
+    /// <remarks>Add it after <see cref="ResolveRelativeUrls"/> to get absolute URLs.</remarks>
+    public HtmlPreprocessor RewriteUrls(Func<UrlReference, string?> rewrite)
+    {
+        if (rewrite is null)
         {
-            foreach (var element in root.QuerySelectorAll("[href], [src], [poster]").ToList())
+            throw new ArgumentNullException(nameof(rewrite));
+        }
+
+        return Add("RewriteUrls()", root =>
+            ForEachUrl(root, (element, attribute, url) => rewrite(new UrlReference(element, attribute, url))));
+    }
+
+    private static readonly string[] UrlAttributes =
+        ["href", "src", "poster", "data-src", "data-original", "data-lazy-src", "data-original-src"];
+
+    private static readonly string[] SrcsetAttributes = ["srcset", "data-srcset"];
+
+    private static readonly string UrlSelector =
+        string.Join(", ", UrlAttributes.Concat(SrcsetAttributes).Select(a => "[" + a + "]"));
+
+    // Calls rewrite for each URL value; a non-null result replaces it.
+    private static void ForEachUrl(IElement root, Func<IElement, string, string, string?> rewrite)
+    {
+        foreach (var element in root.QuerySelectorAll(UrlSelector).ToList())
+        {
+            foreach (var attribute in UrlAttributes)
             {
-                ResolveAttribute(element, "href", baseUri);
-                ResolveAttribute(element, "src", baseUri);
-                ResolveAttribute(element, "poster", baseUri);
+                var value = element.GetAttribute(attribute);
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    continue;
+                }
+
+                var url = value!.Trim();
+                if (rewrite(element, attribute, url) is { } replaced && replaced != url)
+                {
+                    element.SetAttribute(attribute, replaced);
+                }
             }
-        });
+
+            foreach (var attribute in SrcsetAttributes)
+            {
+                var value = element.GetAttribute(attribute);
+                if (!string.IsNullOrWhiteSpace(value))
+                {
+                    element.SetAttribute(attribute, RewriteSrcset(value!, url => rewrite(element, attribute, url)));
+                }
+            }
+        }
+    }
+
+    // A srcset is a comma-separated list of "url [descriptor]" candidates.
+    private static string RewriteSrcset(string srcset, Func<string, string?> rewrite)
+    {
+        var candidates = srcset.Split(',');
+        for (var i = 0; i < candidates.Length; i++)
+        {
+            var candidate = candidates[i].Trim();
+            if (candidate.Length == 0)
+            {
+                continue;
+            }
+
+            var space = candidate.IndexOfAny([' ', '\t', '\n', '\r']);
+            var url = space < 0 ? candidate : candidate.Substring(0, space);
+            var descriptor = space < 0 ? "" : candidate.Substring(space);
+            candidates[i] = (rewrite(url) ?? url) + descriptor;
+        }
+
+        return string.Join(", ", candidates.Where(c => c.Trim().Length > 0));
     }
 
     // ---- Standardizing generator markup ----
@@ -786,12 +860,12 @@ public sealed partial class HtmlPreprocessor
         }
     }
 
-    private static void ResolveAttribute(IElement element, string name, Uri baseUri)
+    // The absolute form of a relative URL, or null to leave the value alone.
+    private static string? Resolve(string value, Uri baseUri)
     {
-        var value = element.GetAttribute(name);
-        if (string.IsNullOrWhiteSpace(value) || value!.StartsWith("#", StringComparison.Ordinal))
+        if (value.StartsWith("#", StringComparison.Ordinal))
         {
-            return;
+            return null;
         }
 
         // Already absolute (http:, data:, mailto:, tel: ...) - nothing to resolve. Tested by hand
@@ -799,13 +873,10 @@ public sealed partial class HtmlPreprocessor
         // path on Unix. Protocol-relative "//host/x" has no scheme and is resolved against the base.
         if (HasUriScheme(value))
         {
-            return;
+            return null;
         }
 
-        if (Uri.TryCreate(baseUri, value, out var resolved))
-        {
-            element.SetAttribute(name, resolved.ToString());
-        }
+        return Uri.TryCreate(baseUri, value, out var resolved) ? resolved.ToString() : null;
     }
 
     private static bool HasUriScheme(string value)
