@@ -97,6 +97,20 @@ public static class PreprocessingSteps
         return markdown;
     }
 
+    public static string ShiftHeadings()
+    {
+        #region sample_step_shiftheadings
+        var config = new Config();
+        config.Preprocess.ShiftHeadings(1);
+
+        var markdown = new Converter(config).Convert("<h1>Release notes</h1><h6>Fine print</h6>");
+        // ## Release notes
+        //
+        // ###### Fine print
+        #endregion
+        return markdown;
+    }
+
     public static string Unwrap()
     {
         #region sample_step_unwrap

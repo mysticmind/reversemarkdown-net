@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text.RegularExpressions;
 using AngleSharp.Dom;
@@ -167,27 +168,65 @@ public sealed partial class HtmlPreprocessor
         {
             foreach (var element in root.QuerySelectorAll(selector).ToList())
             {
-                var document = element.Owner;
-                var parent = element.Parent;
-                if (document is null || parent is null)
-                {
-                    continue;
-                }
-
-                var replacement = document.CreateElement(tagName);
-                foreach (var attribute in element.Attributes.ToList())
-                {
-                    replacement.SetAttribute(attribute.Name, attribute.Value);
-                }
-
-                foreach (var child in element.ChildNodes.ToArray())
-                {
-                    replacement.AppendChild(child);
-                }
-
-                parent.ReplaceChild(replacement, element);
+                RenameElement(element, tagName);
             }
         });
+    }
+
+    /// <summary>
+    /// Moves every heading down (a positive <paramref name="offset"/>) or up (a negative one) by that
+    /// many levels, stopping at <c>h6</c> and <c>h1</c>. Use it to fit converted HTML under a heading
+    /// of your own: an offset of 1 turns the page's <c>h1</c> into <c>##</c>.
+    /// </summary>
+    /// <param name="offset">From -5 to 5. 0 changes nothing.</param>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="offset"/> is outside -5 to 5.</exception>
+    public HtmlPreprocessor ShiftHeadings(int offset)
+    {
+        if (offset is < -5 or > 5)
+        {
+            throw new ArgumentOutOfRangeException(nameof(offset), offset, "The offset must be from -5 to 5.");
+        }
+
+        return Add($"ShiftHeadings({offset})", root =>
+        {
+            if (offset == 0)
+            {
+                return;
+            }
+
+            foreach (var heading in root.QuerySelectorAll("h1, h2, h3, h4, h5, h6").ToList())
+            {
+                var level = Math.Min(6, Math.Max(1, heading.LocalName[1] - '0' + offset));
+                var name = "h" + level.ToString(CultureInfo.InvariantCulture);
+                if (name != heading.LocalName)
+                {
+                    RenameElement(heading, name);
+                }
+            }
+        });
+    }
+
+    private static void RenameElement(IElement element, string tagName)
+    {
+        var document = element.Owner;
+        var parent = element.Parent;
+        if (document is null || parent is null)
+        {
+            return;
+        }
+
+        var replacement = document.CreateElement(tagName);
+        foreach (var attribute in element.Attributes.ToList())
+        {
+            replacement.SetAttribute(attribute.Name, attribute.Value);
+        }
+
+        foreach (var child in element.ChildNodes.ToArray())
+        {
+            replacement.AppendChild(child);
+        }
+
+        parent.ReplaceChild(replacement, element);
     }
 
     /// <summary>

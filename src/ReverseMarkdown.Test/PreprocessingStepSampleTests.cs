@@ -153,6 +153,10 @@ namespace ReverseMarkdown.Test
             Assert.Equal("### [First post](/posts/1)\n\nA short summary.", Norm(PreprocessingSteps.RestructureBlockLinks()));
 
         [Fact]
+        public void ShiftHeadings_sample() =>
+            Assert.Equal("## Release notes\n\n###### Fine print", Norm(PreprocessingSteps.ShiftHeadings()));
+
+        [Fact]
         public void RemoveHeadingPermalinks_sample() => Assert.Equal("## Install", Norm(PreprocessingSteps.RemoveHeadingPermalinks()));
 
         private static readonly string[] AssertedSamples =
@@ -163,7 +167,7 @@ namespace ReverseMarkdown.Test
             "ReplaceTextOrdinal", "ReplaceTextRegex", "ReplaceWith", "ReplaceWithText",
             "ResolveRelativeUrls", "SimplifyTableCellHtml", "TableCellScopedCleanup", "Transform",
             "Unwrap", "Wrap", "StandardizeMath", "StandardizeCodeBlocks", "StandardizeFootnotes",
-            "RestructureBlockLinks", "RemoveHeadingPermalinks"
+            "RestructureBlockLinks", "RemoveHeadingPermalinks", "ShiftHeadings"
         ];
 
         // Every HtmlPreprocessor helper that a worked example above demonstrates.
@@ -174,7 +178,7 @@ namespace ReverseMarkdown.Test
             "RemoveStyleSheets", "RemoveStyles", "RemoveWhere", "Rename", "ReplaceText", "ReplaceWith",
             "ReplaceWithText", "ResolveRelativeUrls", "SimplifyTableCellHtml", "Transform", "Unwrap", "Wrap",
             "StandardizeMath", "StandardizeCodeBlocks", "StandardizeFootnotes", "RestructureBlockLinks",
-            "RemoveHeadingPermalinks"
+            "RemoveHeadingPermalinks", "ShiftHeadings"
         ];
 
         [Fact]
