@@ -32,7 +32,7 @@
   </ItemGroup>
   <ItemGroup>
     <!-- v6 uses AngleSharp's HTML5-compliant parser. -->
-    <PackageReference Include="AngleSharp" Version="1.5.2" />
+    <PackageReference Include="AngleSharp" Version="1.11.2" />
     <!-- Source-only polyfills so modern BCL/LINQ/Regex APIs compile on netstandard2.0. -->
     <PackageReference Include="Polyfill" Version="10.11.2" PrivateAssets="all" />
   </ItemGroup>
