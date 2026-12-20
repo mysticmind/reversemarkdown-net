@@ -233,6 +233,16 @@ namespace ReverseMarkdown
             /// <summary>EXPERIMENTAL (v6): predicate filters run against every element before
             /// conversion; an element for which any predicate returns true is removed.</summary>
             public List<Func<IElement, bool>> ElementFilters { get; } = new();
+
+            /// <summary>
+            /// Convert declarative shadow DOM content (<c>&lt;template shadowrootmode&gt;</c>) as part
+            /// of the page. The parser attaches it as a shadow root, as browsers do, which leaves it
+            /// out of the output by default. When true, each shadow tree is put back in its host the
+            /// way a browser renders it: it replaces the host's children, and every
+            /// <c>&lt;slot&gt;</c> takes the children assigned to it, or its fallback content.
+            /// Default false.
+            /// </summary>
+            public bool IncludeShadowDom { get; set; }
         }
 
         /// <summary>Output formatting options.</summary>
