@@ -763,6 +763,79 @@ namespace ReverseMarkdown.Test
             Assert.Equal("[x](https://other.com/x) [top](#top) [mail](mailto:a@b.com)", md);
         }
 
+        [Fact]
+        public void ResolveRelativeUrls_resolves_every_srcset_candidate_and_lazy_attributes()
+        {
+            var config = new Config();
+            config.Preprocess.ResolveRelativeUrls("https://site.com/blog/post");
+
+            var html = new Converter(config).Preprocess(
+                "<img srcset=\"a.png 1x, /b.png 2x\" data-src=\"lazy.png\" data-srcset=\"c.png 640w,https://cdn.com/d.png 1280w\">" +
+                "<video poster=\"p.jpg\"><source src=\"v.mp4\"></video>");
+
+            Assert.Contains("srcset=\"https://site.com/blog/a.png 1x, https://site.com/b.png 2x\"", html);
+            Assert.Contains("data-src=\"https://site.com/blog/lazy.png\"", html);
+            Assert.Contains("data-srcset=\"https://site.com/blog/c.png 640w, https://cdn.com/d.png 1280w\"", html);
+            Assert.Contains("poster=\"https://site.com/blog/p.jpg\"", html);
+            Assert.Contains("src=\"https://site.com/blog/v.mp4\"", html);
+        }
+
+        [Fact]
+        public void ResolveRelativeUrls_makes_lazy_images_absolute_with_the_lazy_fallback()
+        {
+            var config = new Config { Images = { LazySrcFallback = true } };
+            config.Preprocess.ResolveRelativeUrls("https://site.com/");
+
+            var md = new Converter(config).Convert("<img src=\"data:image/gif;base64,R0lGOD\" data-src=\"/real.png\" alt=\"x\">");
+
+            Assert.Equal("![x](https://site.com/real.png)", Norm(md));
+        }
+
+        [Fact]
+        public void RewriteUrls_sees_each_url_with_its_element_and_attribute()
+        {
+            var seen = new System.Collections.Generic.List<string>();
+            var config = new Config();
+            config.Preprocess.RewriteUrls(u =>
+            {
+                seen.Add($"{u.Element.LocalName} {u.Attribute} {u.Url}");
+                return null;
+            });
+
+            new Converter(config).Convert(
+                "<p><a href=\"#top\">top</a> <img src=\" a.png \" srcset=\"a.png 1x, b.png 2x\"></p>");
+
+            Assert.Equal(
+                ["a href #top", "img src a.png", "img srcset a.png", "img srcset b.png"],
+                seen);
+        }
+
+        [Fact]
+        public void RewriteUrls_replaces_srcset_candidates_and_keeps_descriptors()
+        {
+            var config = new Config();
+            config.Preprocess.RewriteUrls(u => u.Attribute == "srcset" ? "local/" + u.Url : null);
+
+            var html = new Converter(config).Preprocess("<img src=\"a.png\" srcset=\"a.png 640w, b.png 1280w\">");
+
+            Assert.Contains("src=\"a.png\"", html);
+            Assert.Contains("srcset=\"local/a.png 640w, local/b.png 1280w\"", html);
+        }
+
+        [Fact]
+        public void RewriteUrls_runs_after_ResolveRelativeUrls_when_added_after_it()
+        {
+            var md = Convert(
+                "<p><a href=\"/docs\">docs</a></p>",
+                p => p.ResolveRelativeUrls("https://site.com/").RewriteUrls(u => u.Url + "?ref=md"));
+
+            Assert.Equal("[docs](https://site.com/docs?ref=md)", md);
+        }
+
+        [Fact]
+        public void RewriteUrls_requires_a_function() =>
+            Assert.Throws<System.ArgumentNullException>(() => new Config().Preprocess.RewriteUrls(null!));
+
         // ---- Pipeline semantics ----
 
         [Fact]
