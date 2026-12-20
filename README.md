@@ -57,7 +57,7 @@ Console.WriteLine(article.Markdown); // the article, without navigation, sidebar
 Built and maintained in my spare time. [Sponsoring](https://github.com/sponsors/mysticmind) keeps it fast
 and up to date; Silver sponsors and above get their logo here.
 
-### Founding sponsor
+### Featured sponsor
 
 ReverseMarkdown is sponsored by [Byteful](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=reversemarkdown_net_github_sponsorship).
 
