@@ -38,9 +38,31 @@ namespace ReverseMarkdown
         /// (<c>he&lt;strong&gt;ll&lt;/strong&gt;o</c> becomes <c>he **ll** o</c>). Default is false.</summary>
         public bool CommonMarkIntrawordEmphasisSpacing { get; set; } = false;
 
-        /// <summary>When CommonMark is selected, emit HTML for inline tags (em/strong/a/img) to
-        /// avoid delimiter edge cases. Default is true.</summary>
+        /// <summary>
+        /// In the CommonMark and GitHub flavors, keep inline elements (emphasis, strong, links,
+        /// strikethrough and the like) as raw HTML, which round-trips exactly and avoids delimiter
+        /// edge cases. Set it to false for readable Markdown: <c>**bold**</c>, <c>*em*</c>,
+        /// <c>[text](url)</c>, and <c>~~struck~~</c> in GitHub flavor. Elements the flavor has no
+        /// Markdown for, such as <c>sup</c>, <c>sub</c> and <c>kbd</c>, stay HTML either way. Default
+        /// is true.
+        /// </summary>
         public bool CommonMarkUseHtmlInlineTags { get; set; } = true;
+
+        /// <summary>
+        /// In the CommonMark and GitHub flavors, whether HTML blocks are kept as raw HTML instead of
+        /// converted: <see cref="Converter.Convert(string)"/> returns the input unchanged when it
+        /// starts as a CommonMark HTML block (a block tag such as <c>&lt;div&gt;</c> or
+        /// <c>&lt;h1&gt;</c>, a closing tag, <c>&lt;!</c> or <c>&lt;?</c>) or holds a comment or
+        /// CDATA section, and every <c>&lt;div&gt;</c> is written as raw HTML with its content. That
+        /// is valid Markdown, since both flavors allow raw HTML, and it is what an exact round-trip
+        /// of the CommonMark spec examples needs, but it converts little of a real page. <c>null</c>
+        /// (the default) means true for CommonMark, as in v5's CommonMark mode, and false for GitHub.
+        /// </summary>
+        public bool? CommonMarkPassThroughHtmlBlocks { get; set; }
+
+        internal bool PassesThroughHtmlBlocks(MarkdownFlavor flavor) =>
+            IsCommonMarkBased(flavor) &&
+            (CommonMarkPassThroughHtmlBlocks ?? flavor == MarkdownFlavor.CommonMark);
 
         /// <summary>
         /// Enables GitHub Flavored Markdown conversion on the default writer: br, pre → fenced code,

@@ -11,8 +11,14 @@ Options are organized into groups on `Config`. The former flat properties still 
 - **`GithubFlavored`** - GitHub-style conversion (br, pre → fenced code, task lists) on the
   default writer. Tables are always GFM regardless. Distinct from `Flavor = MarkdownFlavor.GitHub`
   (see [GitHub](/flavors/github)). Default `false`.
-- **`CommonMarkUseHtmlInlineTags`** - when the CommonMark flavor is selected, emit HTML for inline
-  tags to avoid delimiter edge cases. Default `true`.
+- **`CommonMarkUseHtmlInlineTags`** - in the CommonMark and GitHub flavors, emit HTML for inline
+  tags to avoid delimiter edge cases. Set it to `false` for readable Markdown (`**bold**`,
+  `[text](url)`); tags the flavor has no Markdown for, such as `sup` and `kbd`, stay HTML. Default
+  `true`.
+- **`CommonMarkPassThroughHtmlBlocks`** - in the CommonMark and GitHub flavors, keep HTML blocks as
+  raw HTML: `Convert` returns input that starts with a block tag or holds a comment unchanged, and
+  every `<div>` is written as raw HTML. Default `null`, which means `true` for CommonMark (an exact
+  round-trip of the spec) and `false` for GitHub (everything is converted).
 - **`CommonMarkIntrawordEmphasisSpacing`** - when the CommonMark flavor is selected, insert spaces
   to avoid intraword emphasis. Default `false`.
 

@@ -1006,8 +1006,9 @@ namespace ReverseMarkdown.Readers
                 return;
             }
 
-            // CommonMark: a <div> is a raw HTML block — emit it verbatim.
-            if (element.LocalName == "div" && Config.IsCommonMarkBased(ctx.Config.Flavor))
+            // CommonMark: a <div> is a raw HTML block - emit it verbatim, unless HTML blocks are
+            // converted (Config.CommonMarkPassThroughHtmlBlocks, off by default for GitHub).
+            if (element.LocalName == "div" && ctx.Config.PassesThroughHtmlBlocks(ctx.Config.Flavor))
             {
                 ctx.Emit(new MdHtmlBlock(element.OuterHtml) { SourceTag = element.LocalName });
                 return;
