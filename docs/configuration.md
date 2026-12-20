@@ -133,6 +133,19 @@ HTML pre-filtering (v6 Markdown DOM path).
 
 snippet: sample_html_filters
 
+- **`Html.IncludeShadowDom`** - convert declarative shadow DOM content (`<template
+  shadowrootmode>`) as part of the page. Default `false`.
+
+Since 6.5.0 the parser attaches `<template shadowrootmode>` as a shadow root, as browsers do, so its
+content is left out of the output; only the host's ordinary children are converted. Earlier versions
+copied the whole `<template>` through as raw HTML (or dropped it when unknown tags are bypassed).
+Turn `IncludeShadowDom` on to convert that content to Markdown, placed where a browser shows it: the
+shadow tree replaces the host's children, each `<slot>` takes the children assigned to it (or its
+fallback content), and children no slot takes are left out. Closed and nested shadow roots are
+included, and `Preprocess` steps see the composed content.
+
+snippet: sample_include_shadow_dom
+
 ## `Preprocess`
 
 An ordered pipeline of transformations applied to the source HTML before conversion: removing

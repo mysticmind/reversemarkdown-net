@@ -98,6 +98,22 @@ public static class Configuration
         return markdown;
     }
 
+    public static string IncludeShadowDom()
+    {
+        #region sample_include_shadow_dom
+        var config = new Config { Html = { IncludeShadowDom = true } };
+
+        var markdown = new Converter(config).Convert(
+            "<div><template shadowrootmode=\"open\">" +
+            "<h2>Card title</h2><slot></slot></template>" +
+            "<p>Slotted text</p></div>");
+        // ## Card title
+        //
+        // Slotted text
+        #endregion
+        return markdown;
+    }
+
     public static string FrontMatterFields()
     {
         #region sample_front_matter_fields

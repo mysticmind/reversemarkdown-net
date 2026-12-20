@@ -214,6 +214,7 @@ namespace ReverseMarkdown {
 
             var normalized = Config.Preprocess.ApplyText(html.ReplaceLineEndings("\n"));
             var document = _htmlParser.ParseDocument(Cleaner.FixUnclosedScriptStyle(normalized));
+            IncludeShadowDom(document);
             Config.Preprocess.Apply(document.DocumentElement!);
             EnsureDocumentStructure(document);
 
@@ -270,6 +271,8 @@ namespace ReverseMarkdown {
             var document = _htmlParser.ParseDocument(html);
             if (!alreadyPreprocessed)
             {
+                IncludeShadowDom(document);
+
                 // Runs against the document element so steps can reach both <head> (hoisted styles,
                 // scripts, metadata) and <body>.
                 Config.Preprocess.Apply(document.DocumentElement!);
@@ -289,6 +292,14 @@ namespace ReverseMarkdown {
             }
 
             return markdownDocument;
+        }
+
+        private void IncludeShadowDom(AngleSharp.Dom.IDocument document)
+        {
+            if (Config.Html.IncludeShadowDom)
+            {
+                Preprocessing.ShadowDom.Flatten(document);
+            }
         }
 
         // The built-in steps never detach <html>/<head>/<body>, but a custom step can. Fail with an
