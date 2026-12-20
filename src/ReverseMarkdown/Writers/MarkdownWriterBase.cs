@@ -43,7 +43,15 @@ namespace ReverseMarkdown.Writers
         internal StringBuilder WriteToBuffer(MarkdownDocument document)
         {
             Buffer.Clear();
-            WritePreamble(document);
+            if (FrontMatter.YamlFrontMatter.Instance.Write(Buffer, document.Meta.FrontMatter))
+            {
+                Buffer.Append('\n');
+            }
+            else
+            {
+                WritePreamble(document);
+            }
+
             Visit(document);
 
             // Footnote definitions are collected during reading and emitted at the document end.

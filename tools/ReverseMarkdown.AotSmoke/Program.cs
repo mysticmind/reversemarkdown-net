@@ -40,6 +40,20 @@ var ok =
     !md.Contains("spam") &&
     !md.Contains("track()");
 
+// Front matter (typed values through the YAML writer) and GitHub flavor HTML blocks.
+var github = new Converter(new Config { Flavor = Config.MarkdownFlavor.GitHub, FrontMatter = true });
+var page = github.Parse(
+    "<html><head><title>Notes</title><meta name=\"keywords\" content=\"a, b\"></head>" +
+    "<body><div><h2>Section</h2><p>Body</p></div></body></html>");
+page.Meta.FrontMatter.Add(new("draft", false));
+page.Meta.FrontMatter.Add(new("words", 2));
+var withFrontMatter = github.Render(page).Replace("\r\n", "\n");
+Console.WriteLine(withFrontMatter);
+
+ok = ok && withFrontMatter.StartsWith(
+    "---\ntitle: \"Notes\"\nkeywords:\n  - \"a\"\n  - \"b\"\ndraft: false\nwords: 2\n---\n\n## Section\n\nBody",
+    StringComparison.Ordinal);
+
 if (!ok)
 {
     Console.Error.WriteLine("AOT smoke FAILED: unexpected conversion output.");
