@@ -325,7 +325,7 @@ namespace ReverseMarkdown.Readers
 
             foreach (var attributeName in config.Images.LazySourceAttributes)
             {
-                var candidate = ExtractFirstUrl(element.GetAttribute(attributeName) ?? string.Empty);
+                var candidate = ExtractFirstUrl(attributeName, element.GetAttribute(attributeName) ?? string.Empty);
                 if (!string.IsNullOrEmpty(candidate) && !IsPlaceholderSource(candidate))
                 {
                     return candidate;
@@ -341,18 +341,22 @@ namespace ReverseMarkdown.Readers
                    src.TrimStart().StartsWith("data:", StringComparison.OrdinalIgnoreCase);
         }
 
-        // A srcset-style value is a comma-separated list of "url [descriptor]" candidates;
-        // take the first URL. For a plain src value this returns it unchanged.
-        private static string ExtractFirstUrl(string value)
+        // A srcset-style attribute holds "url [descriptor]" candidates; take the first URL. Any other
+        // attribute holds one URL, which may itself contain commas.
+        private static string ExtractFirstUrl(string attributeName, string value)
         {
             if (string.IsNullOrWhiteSpace(value))
             {
                 return string.Empty;
             }
 
-            var firstCandidate = value.Split(',')[0].Trim();
-            var spaceIndex = firstCandidate.IndexOf(' ');
-            return spaceIndex < 0 ? firstCandidate : firstCandidate.Substring(0, spaceIndex);
+            if (attributeName.IndexOf("srcset", StringComparison.OrdinalIgnoreCase) < 0)
+            {
+                return value.Trim();
+            }
+
+            var candidates = Preprocessing.Srcset.Parse(value);
+            return candidates.Count == 0 ? string.Empty : candidates[0].Url;
         }
     }
 
