@@ -136,7 +136,7 @@ namespace ReverseMarkdown {
                 }
             }
 
-            return Render(Parse(html, collectMetadata: EmitsMetadata(flavor), alreadyPreprocessed: preprocessed), flavor);
+            return Render(Parse(html, collectMetadata: EmitsMetadata(flavor) || Config.FrontMatter, alreadyPreprocessed: preprocessed), flavor);
         }
 
         /// <summary>
@@ -282,6 +282,10 @@ namespace ReverseMarkdown {
             if (collectMetadata)
             {
                 CollectMetadata(document, markdownDocument);
+                if (Config.FrontMatter)
+                {
+                    CollectFrontMatter(document, markdownDocument);
+                }
             }
 
             return markdownDocument;
@@ -325,6 +329,38 @@ namespace ReverseMarkdown {
                 if (!string.IsNullOrEmpty(name) && !string.IsNullOrEmpty(content))
                 {
                     markdownDocument.Meta.Metadata.Add(new(name, content));
+                }
+            }
+        }
+
+        // Config.FrontMatter: the page's title, author, description and keywords.
+        private static void CollectFrontMatter(AngleSharp.Dom.IDocument document, MarkdownDocument markdownDocument)
+        {
+            var frontMatter = markdownDocument.Meta.FrontMatter;
+            Add("title", document.Title);
+            Add("author", Meta("author"));
+            Add("description", Meta("description"));
+
+            var keywords = Meta("keywords")?
+                .Split(',')
+                .Select(k => k.Trim())
+                .Where(k => k.Length > 0)
+                .ToList();
+            if (keywords is { Count: > 0 })
+            {
+                frontMatter.Add(new("keywords", keywords));
+            }
+
+            string? Meta(string name) =>
+                document.Head?.QuerySelectorAll("meta[name]")
+                    .FirstOrDefault(m => string.Equals(m.GetAttribute("name"), name, StringComparison.OrdinalIgnoreCase))?
+                    .GetAttribute("content");
+
+            void Add(string key, string? value)
+            {
+                if (!string.IsNullOrWhiteSpace(value))
+                {
+                    frontMatter.Add(new(key, value!.Trim()));
                 }
             }
         }

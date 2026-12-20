@@ -1,3 +1,4 @@
+using System;
 using ReverseMarkdown;
 
 namespace Samples;
@@ -74,5 +75,48 @@ public static class Configuration
         config.Html.ElementFilters.Add(el => el.ClassList.Contains("tracking"));
         #endregion
         _ = config;
+    }
+
+    public static string FrontMatter()
+    {
+        #region sample_front_matter
+        var config = new Config { FrontMatter = true };
+
+        var markdown = new Converter(config).Convert(
+            "<html><head><title>Release notes</title>" +
+            "<meta name=\"keywords\" content=\"release, changelog\"></head>" +
+            "<body><p>What changed.</p></body></html>");
+        // ---
+        // title: "Release notes"
+        // keywords:
+        //   - "release"
+        //   - "changelog"
+        // ---
+        //
+        // What changed.
+        #endregion
+        return markdown;
+    }
+
+    public static string FrontMatterFields()
+    {
+        #region sample_front_matter_fields
+        var converter = new Converter();
+        var document = converter.Parse("<p>What changed.</p>");
+
+        document.Meta.FrontMatter.Add(new("title", "Release notes"));
+        document.Meta.FrontMatter.Add(new("date", new DateTime(2026, 12, 20)));
+        document.Meta.FrontMatter.Add(new("draft", false));
+
+        var markdown = converter.Render(document);
+        // ---
+        // title: "Release notes"
+        // date: "2026-12-20T00:00:00.0000000"
+        // draft: false
+        // ---
+        //
+        // What changed.
+        #endregion
+        return markdown;
     }
 }

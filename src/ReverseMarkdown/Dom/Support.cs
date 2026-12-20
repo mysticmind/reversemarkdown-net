@@ -74,6 +74,18 @@ namespace ReverseMarkdown.Dom
     public sealed class MdDocumentMeta
     {
         public IList<KeyValuePair<string, string>> Metadata { get; } = new List<KeyValuePair<string, string>>();
+
+        /// <summary>
+        /// Front matter written at the top of the Markdown in every flavor, as YAML between
+        /// <c>---</c> lines, when it has an entry with a value. Entries keep their order. Strings are
+        /// written quoted; numbers and booleans plain; <see cref="DateTime"/> and
+        /// <see cref="DateTimeOffset"/> as ISO 8601; any other sequence as a list. Entries with a
+        /// <c>null</c> value are skipped. When it is written, it replaces the
+        /// <see cref="Metadata"/> block of the MultiMarkdown and Pandoc flavors.
+        /// <see cref="Config.FrontMatter"/> fills it from the page; add, change or remove entries
+        /// between <see cref="Converter.Parse(string)"/> and <see cref="Converter.Render(MarkdownDocument)"/>.
+        /// </summary>
+        public IList<KeyValuePair<string, object?>> FrontMatter { get; } = new List<KeyValuePair<string, object?>>();
         public IDictionary<string, string> Abbreviations { get; } = new Dictionary<string, string>(StringComparer.Ordinal);
 
         /// <summary>Footnote definitions collected during reading, emitted at document end.</summary>

@@ -22,6 +22,25 @@ Options are organized into groups on `Config`. The former flat properties still 
 - **`CommonMarkIntrawordEmphasisSpacing`** - when the CommonMark flavor is selected, insert spaces
   to avoid intraword emphasis. Default `false`.
 
+## Front matter
+
+- **`FrontMatter`** - write YAML front matter at the top of the Markdown, in every flavor, from the
+  page's `<title>` and its `author`, `description` and `keywords` meta tags. Default `false`.
+
+snippet: sample_front_matter
+
+Strings are always quoted, so titles with colons or quotes stay valid YAML. A page without those
+fields gets no front matter. In MultiMarkdown and Pandoc, front matter replaces the flavor's own
+metadata block. In the CommonMark flavor, input that `Convert` passes through unchanged (see
+`CommonMarkPassThroughHtmlBlocks`) gets no front matter either.
+
+To choose the fields yourself, fill `Meta.FrontMatter` between `Parse` and `Render`. Entries are
+written in order: strings quoted, numbers and booleans plain, `DateTime` and `DateTimeOffset` as
+ISO 8601, any other sequence as a list, and `null` values skipped. It works with `FrontMatter` off,
+or on, to change what the page filled in.
+
+snippet: sample_front_matter_fields
+
 ## `Formatting`
 
 Output formatting.

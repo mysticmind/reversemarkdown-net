@@ -34,6 +34,16 @@ namespace ReverseMarkdown
             Pandoc
         }
 
+        /// <summary>
+        /// Writes YAML front matter at the top of the Markdown, in every flavor, from the page's
+        /// <c>&lt;title&gt;</c> and its <c>author</c>, <c>description</c> and <c>keywords</c> meta
+        /// tags (keywords as a list). Pages without them get no front matter. To choose the fields
+        /// yourself, leave it off and fill <see cref="MdDocumentMeta.FrontMatter"/> between
+        /// <see cref="Converter.Parse(string)"/> and <see cref="Converter.Render(MarkdownDocument)"/>.
+        /// Default false.
+        /// </summary>
+        public bool FrontMatter { get; set; }
+
         /// <summary>When CommonMark is selected, insert spaces to avoid intraword emphasis
         /// (<c>he&lt;strong&gt;ll&lt;/strong&gt;o</c> becomes <c>he **ll** o</c>). Default is false.</summary>
         public bool CommonMarkIntrawordEmphasisSpacing { get; set; } = false;
