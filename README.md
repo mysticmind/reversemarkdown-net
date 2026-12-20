@@ -93,6 +93,8 @@ Choose the output with `new Config { Flavor = Config.MarkdownFlavor.GitHub }`. S
   skipped or saved to disk.
 - **Code**: inline code and fenced blocks with the language kept from `language-x` classes.
 - **Footnotes, math, abbreviations and definition lists** in the flavors that support them.
+- **Front matter**: YAML front matter from the page's title, author, description and keywords, in
+  every flavor, or from fields you choose. See [Front matter](https://mysticmind.github.io/reversemarkdown-net/configuration#front-matter).
 - **Unknown tags**: passed through, dropped, unwrapped or reported, your choice.
 
 All options are in the [configuration reference](https://mysticmind.github.io/reversemarkdown-net/configuration).
@@ -101,18 +103,21 @@ All options are in the [configuration reference](https://mysticmind.github.io/re
 
 `Config.Preprocess` is a chainable pipeline that shapes the HTML before it converts: remove or
 unwrap elements, rename or replace them, strip styles, scripts and attributes, recover formatting
-from inline CSS (Word and Outlook exports), and resolve relative URLs. Standardizing steps rewrite
-generator markup into clean Markdown: `StandardizeMath()` (KaTeX, MathJax, MathML),
-`StandardizeCodeBlocks()` (syntax highlighters, without line numbers), `StandardizeFootnotes()`
-(Substack, arXiv and other plugins), `RestructureBlockLinks()` and `RemoveHeadingPermalinks()`.
+from inline CSS (Word and Outlook exports), shift heading levels with `ShiftHeadings()`, and resolve
+relative URLs, including `srcset` and lazy-loading attributes, or rewrite every URL your way with
+`RewriteUrls()`. Standardizing steps rewrite generator markup into clean Markdown: `StandardizeMath()`
+(KaTeX, MathJax, MathML), `StandardizeCodeBlocks()` (syntax highlighters, without line numbers),
+`StandardizeFootnotes()` (Substack, arXiv and other plugins), `RestructureBlockLinks()` and
+`RemoveHeadingPermalinks()`.
 See [HTML Preprocessing](https://mysticmind.github.io/reversemarkdown-net/preprocessing).
 
 ### Extending and output
 
 - **Markdown DOM**: `Parse` gives a mutable Markdown DOM to reshape before `Render`.
 - **Custom readers and tag aliases** for elements you want converted your way. See [Extending](https://mysticmind.github.io/reversemarkdown-net/extending).
-- **Streaming**: write straight to a `TextWriter` or file, sync or async, without building the
-  whole string. See [Getting Started](https://mysticmind.github.io/reversemarkdown-net/guide/getting-started).
+- **Streaming**: read HTML from a `Stream` with `Convert(Stream)` or `Parse(Stream)`, which detect
+  the encoding as a browser does, and write straight to a `TextWriter` or file, sync or async,
+  without building the whole string. See [Getting Started](https://mysticmind.github.io/reversemarkdown-net/guide/getting-started).
 
 ### Performance and platforms
 
