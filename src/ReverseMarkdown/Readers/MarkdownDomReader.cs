@@ -261,7 +261,12 @@ namespace ReverseMarkdown.Readers
             var mmdConvertsInline = _config.Flavor == Config.MarkdownFlavor.MultiMarkdown &&
                                     hasCleanMmdMarkdown && element.Attributes.Length == 0;
             var passthroughTag = InlineHtmlTags.Contains(tag) && !gfmTextOnlyAnchor && !mmdConvertsInline;
-            if (passthroughTag && ctx.PreferMarkdownInline)
+            // Markdown inline: ParseOptions.MarkdownInline, or CommonMarkUseHtmlInlineTags turned off
+            // in CommonMark or GitHub. Either way an element the flavor has no Markdown form for
+            // stays raw HTML rather than reaching a writer with syntax the flavor lacks (^sup^).
+            var markdownInline = ctx.PreferMarkdownInline ||
+                                 (!_config.CommonMarkUseHtmlInlineTags && Config.IsCommonMarkBased(_config.Flavor));
+            if (passthroughTag && markdownInline)
             {
                 // Markdown wherever the flavor has a form for the tag; raw HTML only where it has none.
                 passthroughTag = HtmlOnlyInlineTags.Contains(tag) ||
@@ -270,7 +275,7 @@ namespace ReverseMarkdown.Readers
 
             if (Config.PreservesInlineRawHtml(_config.Flavor) &&
                 !ctx.ForceMarkdownInline &&
-                _config.CommonMarkUseHtmlInlineTags &&
+                (_config.CommonMarkUseHtmlInlineTags || (markdownInline && Config.IsCommonMarkBased(_config.Flavor))) &&
                 passthroughTag)
             {
                 // For an INLINE element, keep the open/close tags raw but emit text content as

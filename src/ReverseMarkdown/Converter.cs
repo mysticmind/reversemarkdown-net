@@ -118,7 +118,7 @@ namespace ReverseMarkdown {
                 }
             }
 
-            if (Config.IsCommonMarkBased(flavor))
+            if (Config.PassesThroughHtmlBlocks(flavor))
             {
                 // CommonMark passes block-level / leading-close-tag / comment HTML through verbatim.
                 var normalized = html.ReplaceLineEndings("\n");

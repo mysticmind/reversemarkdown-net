@@ -38,7 +38,13 @@ namespace ReverseMarkdown.Test
             var examples = JsonSerializer.Deserialize<List<SpecExample>>(
                 File.ReadAllText(path), new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
 
-            var converter = new Converter(new Config { Flavor = Config.MarkdownFlavor.GitHub });
+            // The spec's raw-HTML examples round-trip only when HTML blocks pass through, which
+            // GitHub flavor no longer does by default.
+            var converter = new Converter(new Config
+            {
+                Flavor = Config.MarkdownFlavor.GitHub,
+                CommonMarkPassThroughHtmlBlocks = true,
+            });
             var angle = new AngleSharp.Html.Parser.HtmlParser();
 
             var pass = new Dictionary<string, int>();

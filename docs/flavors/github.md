@@ -14,6 +14,18 @@ Selects the dedicated, CommonMark-based **GitHub writer**. It is round-trip-fait
 
 snippet: sample_github_flavor
 
+Inline tags (`<b>`, `<em>`, `<a>`) are kept as HTML by default, which GitHub renders the same; set
+`CommonMarkUseHtmlInlineTags = false` to write them as `**bold**`, `*em*` and `[text](url)`. Blocks
+are converted by default: headings, paragraphs and lists inside `<div>`s become Markdown. For an exact
+round-trip of the GFM spec examples, which needs raw HTML blocks kept as they are, set
+`CommonMarkPassThroughHtmlBlocks = true`.
+
+::: info Changed in 6.5.0
+Before 6.5.0, `Convert` in this flavor returned its input unchanged when it started with a block tag
+such as `<div>` or `<h1>`, or held a comment anywhere, and wrote every `<div>` as raw HTML. Set
+`CommonMarkPassThroughHtmlBlocks = true` to keep that behavior.
+:::
+
 ### `GithubFlavored = true`
 
 A legacy switch that produces **clean GFM markdown on the default writer** - `<br>`, `<pre>` →
