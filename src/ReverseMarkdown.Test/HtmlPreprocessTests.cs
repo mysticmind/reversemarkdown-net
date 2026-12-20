@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Text.RegularExpressions;
 using AngleSharp.Dom;
 using ReverseMarkdown.Preprocessing;
@@ -820,6 +821,59 @@ namespace ReverseMarkdown.Test
 
             Assert.Contains("src=\"a.png\"", html);
             Assert.Contains("srcset=\"local/a.png 640w, local/b.png 1280w\"", html);
+        }
+
+        [Fact]
+        public void ResolveRelativeUrls_keeps_commas_inside_srcset_urls()
+        {
+            var config = new Config();
+            config.Preprocess.ResolveRelativeUrls("https://site.com/dir/");
+
+            var html = new Converter(config).Preprocess(
+                "<img src=\"a.png\" srcset=\"data:image/gif;base64,R0lGODlhAQAB 1w, " +
+                "/upload/w_300,c_fill/photo.jpg 300w, /upload/w_600,c_fill/photo.jpg 600w\">");
+
+            Assert.Contains(
+                "srcset=\"data:image/gif;base64,R0lGODlhAQAB 1w, " +
+                "https://site.com/upload/w_300,c_fill/photo.jpg 300w, " +
+                "https://site.com/upload/w_600,c_fill/photo.jpg 600w\"",
+                html);
+        }
+
+        [Theory]
+        // Commas end a candidate only after its URL ("a.png,") or after its descriptors.
+        [InlineData("a.png,b.png 2x", new[] { "a.png,b.png" })]
+        [InlineData("a.png, b.png 2x", new[] { "a.png", "b.png" })]
+        [InlineData("a.png 1x,b.png 2x", new[] { "a.png", "b.png" })]
+        [InlineData("  a.png 1x ,  b.png  ", new[] { "a.png", "b.png" })]
+        [InlineData("a.png,, ,b.png", new[] { "a.png", "b.png" })]
+        [InlineData("a.png (max-width: 1px, 2px) 1x, b.png", new[] { "a.png", "b.png" })]
+        [InlineData("data:image/png;base64,iVBOR= 1x", new[] { "data:image/png;base64,iVBOR=" })]
+        public void RewriteUrls_parses_srcset_as_the_html_spec_does(string srcset, string[] urls)
+        {
+            var seen = new System.Collections.Generic.List<string>();
+            var config = new Config();
+            config.Preprocess.RewriteUrls(u =>
+            {
+                seen.Add(u.Url);
+                return null;
+            });
+
+            new Converter(config).Preprocess("<img src=\"x.png\" srcset=\"" + srcset + "\">");
+
+            Assert.Equal(new[] { "x.png" }.Concat(urls), seen);
+        }
+
+        [Fact]
+        public void RewriteUrls_writes_srcset_back_with_its_descriptors()
+        {
+            var config = new Config();
+            config.Preprocess.RewriteUrls(u => u.Attribute == "srcset" ? "local/" + u.Url : null);
+
+            var html = new Converter(config).Preprocess(
+                "<img src=\"a.png\" srcset=\"w_1,c_2.png 1x,b.png  2x, c.png\">");
+
+            Assert.Contains("srcset=\"local/w_1,c_2.png 1x, local/b.png 2x, local/c.png\"", html);
         }
 
         [Fact]

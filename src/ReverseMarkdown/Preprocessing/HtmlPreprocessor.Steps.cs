@@ -703,26 +703,12 @@ public sealed partial class HtmlPreprocessor
         }
     }
 
-    // A srcset is a comma-separated list of "url [descriptor]" candidates.
-    private static string RewriteSrcset(string srcset, Func<string, string?> rewrite)
-    {
-        var candidates = srcset.Split(',');
-        for (var i = 0; i < candidates.Length; i++)
+    private static string RewriteSrcset(string srcset, Func<string, string?> rewrite) =>
+        string.Join(", ", Srcset.Parse(srcset).Select(c =>
         {
-            var candidate = candidates[i].Trim();
-            if (candidate.Length == 0)
-            {
-                continue;
-            }
-
-            var space = candidate.IndexOfAny([' ', '\t', '\n', '\r']);
-            var url = space < 0 ? candidate : candidate.Substring(0, space);
-            var descriptor = space < 0 ? "" : candidate.Substring(space);
-            candidates[i] = (rewrite(url) ?? url) + descriptor;
-        }
-
-        return string.Join(", ", candidates.Where(c => c.Trim().Length > 0));
-    }
+            var url = rewrite(c.Url) ?? c.Url;
+            return c.Descriptor.Length == 0 ? url : url + " " + c.Descriptor;
+        }));
 
     // ---- Standardizing generator markup ----
 

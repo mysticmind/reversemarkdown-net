@@ -58,5 +58,28 @@ namespace ReverseMarkdown.Test
 
             Assert.Equal("![](https://example.com/a.webp)", converter.Convert(html));
         }
+
+        [Fact]
+        public void WhenLazyImageSrcFallbackEnabled_AndDataSrcHasCommas_ThenTheWholeUrlIsUsed()
+        {
+            const string html =
+                "<img src=\"data:image/gif;base64,R0lGOD\" data-src=\"https://cdn.example.com/upload/w_300,c_fill/a.jpg\">";
+
+            var converter = new Converter(new Config { LazyImageSrcFallback = true });
+
+            Assert.Equal("![](https://cdn.example.com/upload/w_300,c_fill/a.jpg)", converter.Convert(html));
+        }
+
+        [Fact]
+        public void WhenLazyImageSrcFallbackEnabled_AndDataSrcsetUrlsHaveCommas_ThenTheFirstWholeUrlIsUsed()
+        {
+            const string html =
+                "<img src=\"data:image/gif;base64,R0lGOD\" " +
+                "data-srcset=\"https://cdn.example.com/w_300,c_fill/a.jpg 300w, https://cdn.example.com/w_600,c_fill/a.jpg 600w\">";
+
+            var converter = new Converter(new Config { LazyImageSrcFallback = true });
+
+            Assert.Equal("![](https://cdn.example.com/w_300,c_fill/a.jpg)", converter.Convert(html));
+        }
     }
 }
