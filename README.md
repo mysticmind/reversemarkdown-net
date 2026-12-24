@@ -20,7 +20,7 @@ Find it useful? [Sponsor ReverseMarkdown ❤](https://github.com/sponsors/mystic
 | Package | What it does |
 |---|---|
 | [ReverseMarkdown](https://www.nuget.org/packages/ReverseMarkdown/) | Converts HTML to Markdown in seven flavors. |
-| [ReverseMarkdown.Readability](https://www.nuget.org/packages/ReverseMarkdown.Readability/) (0.x) | Extracts the main content of a web page as Markdown, with title, author and date. Moved to its own repository: [reversemarkdown-readability](https://github.com/mysticmind/reversemarkdown-readability) · [Docs](https://mysticmind.github.io/reversemarkdown-readability/) |
+| [ReverseMarkdown.Readability](https://www.nuget.org/packages/ReverseMarkdown.Readability/) | Extracts the main content of a web page as Markdown, with title, author and date. Moved to its own repository: [reversemarkdown-readability](https://github.com/mysticmind/reversemarkdown-readability) · [Docs](https://mysticmind.github.io/reversemarkdown-readability/) |
 
 ## Install
 
@@ -130,8 +130,6 @@ Targets `netstandard2.0`, `net8.0`, `net9.0` and `net10.0`, so it runs on .NET F
 > **Moved: ReverseMarkdown.Readability has moved out of this repository to its own repository,
 > [mysticmind/reversemarkdown-readability](https://github.com/mysticmind/reversemarkdown-readability).** Its code, issues, releases and
 > [documentation](https://mysticmind.github.io/reversemarkdown-readability/) live there now. The NuGet package name is unchanged.
-
-> **Early version (0.x).** The API may change before 1.0, and extraction results improve between versions.
 
 `converter.ExtractMainContent(html)` returns the main content of a web page and its metadata, in
 the spirit of Firefox Reader View ([Readability](https://github.com/mozilla/readability)) and [Defuddle](https://github.com/kepano/defuddle), written from scratch on AngleSharp and
